@@ -1,5 +1,25 @@
 # Trạng thái dự án Hội An
 
+## Sửa theo [brief Muse](docs/qa/codex-brief-hoian-after-56022a6e-20261223.md) · hoian-24589b2763e1e288
+
+Giai đoạn 0 vẫn mở, chờ QA độc lập. [Preview QA](https://quannm198.github.io/hoi-an/?qa=1). Tọa độ dưới đây theo X/Z.
+
+- Cổng đông ở X19,64. Từ bến đi (18/2) → (18,7/17) → tăng X dọc sàn tới cổng tây X33,32 → (34,6/17) trên Nguyễn Thị Minh Khai. Với camera 95° ở X20,16, dùng S để tăng X. Đi ngược qua đầu đông thì giảm X xuống dưới 18,84.
+- Lượt về qua bờ tây trên Edge đi qua (36,90/17,01) → (34,60/14,52) → (32,70/14,51) → (32,72/2,02) → qua cầu nhỏ giảm X → (3,13/−0,21), hiện lại nút trò chuyện. [Ảnh bờ tây](docs/qa/west-quay.jpg) · [Ảnh về bến](docs/qa/return-dock.jpg).
+- Trước đây X < 16,4 làm chỉ dẫn quay về bến bất kể Z, còn đích X20 làm mũi tên đảo ngay trên sàn. Đã tách chỉ dẫn theo từng đoạn. Góc (15,80/21,07) là biên đường, thêm tường thấp và chỉ lối ra tăng X, giảm Z. Dời chậu và lùi mặt nhà để thông lối bờ tây. Không thay vị trí miếu đỏ.
+- Các mốc X18,87–19,61 ở dốc **đông**. Giữ khung góc 3 của sàn qua cả hai dốc, kể cả sau khi kéo camera. [Ảnh X19,44 Z16,97 Y0,14, camera 95°](docs/qa/east-ramp.jpg). Tự xoay lúc đi tới là chủ ý để hé mái, đã ngăn kích hoạt lại sau khi tới cổng đông. Camera vẫn có thể tránh vật cản.
+- Build và 7/7 kiểm thử đạt, gồm phép chiếu chân tại mốc Muse và đi theo mũi tên từ ngõ về bến. Playwright Edge cục bộ kiểm thoại E, V, tới cầu và về bến không tải lại trong lượt sau bước chuẩn bị offline. Giới hạn vẽ ngoài các khung chụp, chưa đo FPS. Mái hé có ảnh nhưng cần Muse chấm lại. Chưa kiểm độc lập trên điện thoại, UniKey, A3/W8 giữ thật, chưa thêm nhật ký phím. Chưa mở rộng nội dung.
+
+## Mẫu bàn giao QA và brief mở rộng
+
+Muse đã kết thúc QA bản `hoian-56022a6e6cf8a3e2` trên preview công khai. Về tận bến theo bờ kênh tại X3.37 Z-0.44, trong cùng một lượt, không tải lại hoặc dùng **Về đường đi**.
+
+- Đạt: dùng E qua đủ ba trang thoại, góc 3 thấy đủ chân trên sàn, đi được qua cổng và dốc tây theo hai chiều.
+- Lỗi: chân bị cắt ở mép khung hoặc banner khi lùi và xuống dốc. Muse ghi hai mốc X19.61 Z16.94 Y0.18 và X18.87 Z16.89 Y0.01.
+- Tuyến Nguyễn Thị Minh Khai chưa đạt. Chỉ dẫn đổi về tuyến bến–cầu nhỏ khi qua khe cát, rồi Muse kẹt ở ngõ Trần Phú tại X15.80 Z21.07. Muse thoát về phía đông và về bến theo bờ kênh. Tuyến về qua bờ tây Nguyễn Thị Minh Khai và lối ra đầu đông ngoài sàn vẫn chưa xác minh.
+
+Đã gửi Muse [phiếu bàn giao QA](docs/qa-handoff.md) và [mẫu brief mở rộng](docs/expansion-brief-template.md) để dùng từ vòng sau. Hai mẫu nằm trên GitHub tại commit `eae288b`.
+
 ## GitHub và preview QA
 
 Repo công khai [quannm198/hoi-an](https://github.com/quannm198/hoi-an) đã nhận mã game và workflow. [Bản preview](https://quannm198.github.io/hoi-an/?qa=1) đã xuất bản và hiện mã `hoian-56022a6e6cf8a3e2`. Đã gửi Muse link để chơi từ bến qua cầu tới bờ tây rồi về bến trong một lượt, không tải lại.

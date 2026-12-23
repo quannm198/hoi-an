@@ -2,7 +2,7 @@ import * as T from 'three'
 import './style.css'
 import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
-import {route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
+import {rampLength,guide,bridgeView,route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
 import {follow} from './player/camera'
 import {Journey} from './story/journey'
@@ -98,6 +98,7 @@ function begin(){
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  resize();window.addEventListener('resize',resize)
  cover.hidden=true;hud.hidden=false
+ let visitedWest=false, reachedPortal=false
  let crossingDirection=0, sideApproach=0, approachPresses=0, forwardPresses=0
  let lastApproachInput=0, approachYaw=0
  let previous=performance.now(), framedTurn=false, revealYaw=0, previousLook=0
@@ -138,7 +139,8 @@ function begin(){
   const inDialogue=modal==='story'
   // Frame the guided turn even when the player turns by strafing with a
   // fixed view across the canal. A manual look immediately returns control.
-  const atTurn=journey.stage==='guided' && p.x>=16.25 && p.x<=21.15 && p.z>=-.45 && p.z<15
+  if(journey.stage==='guided' && p.z>=15)reachedPortal=true
+  const atTurn=journey.stage==='guided' && !reachedPortal && p.x>=16.25 && p.x<=21.15 && p.z>=-.45 && p.z<15
   if(atTurn && !framedTurn){
    framedTurn=true
    previousLook=input.yaw
@@ -150,7 +152,8 @@ function begin(){
   const viewYaw=input.yaw+sightline*(1-T.MathUtils.smoothstep(p.z,13,15))
   const yaw=inDialogue?Math.atan2(p.x-npc.group.position.x,p.z-npc.group.position.z):viewYaw
   const pitch=inDialogue?(first?.53:.57):input.pitch
-  const covered=onBridgeDeck(p.x,p.z)
+  const deck=onBridgeDeck(p.x,p.z)
+  const covered=bridgeView(p.x,p.z)
   // Ease into a shoulder view along the turn so the wall masks the bridge
   // until the player approaches on the quay.
   const turn=inDialogue?0:Math.min(
@@ -188,17 +191,18 @@ function begin(){
   cameraMarker.hidden=first||inDialogue||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
   talk.hidden=!!modal||!near
-  const atBridge=covered && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
+  const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
-  const place=covered?'Chùa Cầu':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học':'Bến sông'
+  const place=deck?'Chùa Cầu':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học':'Bến sông'
   const placeText=el('place').querySelector('strong')!
   if(placeText.textContent!==place)placeText.textContent=place
-  const guided=journey.stage==='guided'
-  const waypoint=guided?(p.x<16.4?route.cornerA:p.z<5?route.revealB:route.entrance):route.ferryman
+  const arrived=journey.stage==='arrived'
+  if(arrived && p.x>=deckEdges[1]+rampLength && acrossBridge)visitedWest=true
+  const [waypoint,message]=journey.stage==='exploring' ? [route.ferryman,'Gặp bác lái đò ở bến sông'] : guide(p.x,p.z,arrived,visitedWest)
   const bearing=Math.atan2(waypoint[0]-p.x,waypoint[1]-p.z)-input.yaw-Math.PI
   const towardBoat=['↑','↗','→','↘','↓','↙','←','↖'][((Math.round(-bearing/(Math.PI/4))%8)+8)%8]
-  const hint=modal?'':atBridge&&journey.stage==='exploring'?'Bác lái đò ở bến sông có chuyện muốn kể.':journey.stage==='exploring'?'Gặp bác lái đò ở bến sông '+towardBoat:journey.stage==='guided'?(p.x<16.4?'Đi dọc bến tới cầu nhỏ':p.z<5?'Rẽ trước cầu nhỏ, theo bờ kênh':'Đi dọc bờ kênh tới Chùa Cầu')+' '+towardBoat:'' 
+  const hint=modal||(near&&arrived)?'':atBridge&&journey.stage==='exploring'?'Bác lái đò ở bến sông có chuyện muốn kể.':message+' '+towardBoat
   if(tip.textContent!==hint)tip.textContent=hint
   if(qa){
    const direction=camera.getWorldDirection(new T.Vector3())

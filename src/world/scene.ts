@@ -97,7 +97,7 @@ export function buildWorld(scene:T.Scene){
  for(let i=0;i<6;i++){
    const x=27+i*5.65
    if(i===3)continue // Street openings at the two bridgeheads.
-   house(x+(i===2?-1.35:i===4?1.35:0),i===2||i===4?.45:2.65,5.45,[0xd6a956,0xe4bd69,0xc89c54][i%3],i%3===1?1:2)
+   house(x+(i===2?-1.35:i===4?1.35:0),i===2||i===4?.45:1.85,5.45,[0xd6a956,0xe4bd69,0xc89c54][i%3],i%3===1?1:2)
    if(i===0)continue // Keep the riverside approach open at the canal mouth.
    // The quay frontage is a row of plaster gables with recessed shutters.
    const h=[4.8,4.5,3.35,0,3.6,4.2][i], z=26.6
@@ -138,7 +138,7 @@ export function buildWorld(scene:T.Scene){
  box(34,.93,23.93,3.63,.08,.42,0xb19969)
  for(let i=0;i<8;i++){
    const x=24.4+i*2.85
-   if(Math.abs(x-42)<3.8)continue // Leave the opposite landing open.
+   if(x<36 || Math.abs(x-42)<3.8)continue // Leave the opposite landing open.
    pot(x,6.12)
  }
  for(const x of [31,36,51]){
@@ -324,7 +324,12 @@ export function buildWorld(scene:T.Scene){
  box(20.49,2.96,5.85,1.02,.12,.40,0x86715b)
  obstacle(20.49,5.85,1.02,.40,3.02)
  // Three planters on the opposite stone quay, between the crossing and shrine.
- for(const z of [3.8,5.4,7.0])pot(32.9,z)
+ for(const z of [3.8,5.4,7,8.6,10.2])pot(31.65,z)
+ // Mark the two closed sides of the recessed corner off Tran Phu.
+ for(const [x,z,w,d] of [[15.74,20.1,.12,2.2],[16,21.26,.64,.12]]){
+   box(x,.32,z,w,.64,d,stone)
+   box(x,.68,z,w+.05,.09,d+.05,dark)
+ }
  // A planter across the blind alley reads as the end of the street.
  box(4.7,.31,16.875,.56,.62,1.9,stone)
  obstacle(4.7,16.875,.56,1.9,.62)

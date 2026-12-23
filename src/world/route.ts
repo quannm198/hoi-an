@@ -107,3 +107,27 @@ export function enterLanding(x:number,z:number,distance:number,inward:number,obs
   }
   return position
 }
+
+export function bridgeView(x:number,z:number){
+  return x>=eastEntrance-rampLength-.6 && x<=westEntrance+rampLength+.6 && Math.abs(z-bridgeCenter)<=deckHalfWidth
+}
+
+type Guide = [readonly number[],string]
+export function guide(x:number,z:number,arrived:boolean,visitedWest:boolean):Guide {
+  if(arrived && visitedWest){
+    if(x<21 && z<4.5)return [route.ferryman,'Đi dọc bến về gặp bác lái đò']
+    if(x<31.55 && z>4.5)return x<18.8 ? [route.cornerA,'Men theo bờ kênh về bến'] : [[18,17],'Qua cổng đông về bờ kênh']
+    if(x<31.55 || (x<=33 && z>=1.65 && z<=2.35))return [[18,2],'Qua cầu nhỏ về bến']
+    if(z>15 && x<34)return [[34.6,17],'Ra khỏi cổng tây']
+    if(z>14.8)return [[34.6,14.5],'Rẽ về phía cầu nhỏ']
+    if(z>11.8 && Math.abs(x-32.7)>.2)return [[32.7,Math.min(z,14.5)],'Men theo hàng chậu về cầu nhỏ']
+    return [[32.7,2],'Theo bờ kênh tới cầu nhỏ']
+  }
+  if(z>12 && x<18.3)return [[18.7,17],'Trở ra bờ kênh, tới cổng đông']
+  if(z>15 && Math.abs(z-17)<1.45 && x>=18.3)return [[34.6,17],'Qua Chùa Cầu sang Nguyễn Thị Minh Khai']
+  if(z>=12 && x>21 && x<33.4)return [[34.6,17],'Qua Chùa Cầu sang Nguyễn Thị Minh Khai']
+  if(z>=12)return [[18.7,17],'Đi tới cổng đông Chùa Cầu']
+  if(x<16.4 && z<5)return [route.cornerA,'Đi dọc bến tới cầu nhỏ']
+  if(z<5)return [x>21?route.cornerA:route.revealB,'Rẽ trước cầu nhỏ, theo bờ kênh']
+  return [[18.7,17],'Đi dọc bờ kênh tới Chùa Cầu']
+}
