@@ -1,3 +1,4 @@
+import {limitGpuDraws} from './ci-render.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
@@ -6,6 +7,7 @@ try{
  const ctx=await browser.newContext({deviceScaleFactor:process.env.CI?.35:1,viewport:{width:960,height:600}})
  const page=await ctx.newPage()
  page.setDefaultTimeout(15000)
+ if(process.env.CI)await limitGpuDraws(page)
  const errors=[];page.on('pageerror',e=>errors.push(String(e)))
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
  await mkdir('test-results',{recursive:true})

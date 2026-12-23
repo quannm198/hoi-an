@@ -1,9 +1,11 @@
+import {limitGpuDraws} from './ci-render.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',args:['--enable-unsafe-swiftshader']})
 try{
  const ctx=await browser.newContext({deviceScaleFactor:process.env.CI?.35:1,viewport:{width:844,height:390},isMobile:true,hasTouch:true})
  const p=await ctx.newPage(),url=process.env.GAME_URL||'http://127.0.0.1:4173/'
+ if(process.env.CI)await limitGpuDraws(p)
  await p.goto(url);await p.waitForFunction(()=>document.querySelector('#cache').textContent.startsWith('✓'))
  await ctx.setOffline(true);await p.reload();await p.clock.install();await p.clock.pauseAt(new Date(Date.now()+1000))
  await p.tap('#start');await p.clock.runFor(32)
