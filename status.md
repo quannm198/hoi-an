@@ -1,5 +1,17 @@
 # Trạng thái dự án Hội An
 
+## QA Chrome trên Windows · hoian-24589b2763e1e288
+
+Đã mở [game cục bộ](http://localhost:4193/?qa=1), xác nhận mã trên màn hình và gửi riêng tab game qua tiện ích Muse. Chờ kết quả giữ phím và QA hai dốc, tuyến bến → Chùa Cầu → Nguyễn Thị Minh Khai → cầu nhỏ → bến. Biên bản và brief tiếp tục lưu theo build trong `docs/qa/` trên GitHub.
+
+## Lượt Pages đã dừng · hoian-a6828241115c7dc7
+
+Muse xác nhận đã dừng lúc 17:39, chưa có tọa độ cuối hay biên bản. Không tính đạt. Job test của Actions kết thúc ở trạng thái cancelled. Nội dung dưới đây là lịch sử bàn giao.
+
+[Preview QA](https://quannm198.github.io/hoi-an/?qa=1) đã triển khai đúng commit `0f9299d`. Mã trên Pages khác mã build cục bộ bên dưới, cùng tệp JS và CSS. [Actions](https://github.com/quannm198/hoi-an/actions/runs/51277083250) đã đạt npm test, build và triển khai Pages. Khi bàn giao, Playwright trên Edge vẫn đang chạy.
+
+Đã gửi Muse yêu cầu chơi liên tục từ bến, thoại E đủ ba trang, qua Chùa Cầu tới nhãn Nguyễn Thị Minh Khai, men bờ tây qua cầu nhỏ về đến khi hiện Trò chuyện. Không tải lại hoặc dùng Về đường đi. Kiểm chân nhân vật góc 3 khi lùi xuống dốc đông và xuống dốc tây. Chờ biên bản độc lập trong docs/qa/.
+
 ## Sửa theo [brief Muse](docs/qa/codex-brief-hoian-after-56022a6e-20261223.md) · hoian-24589b2763e1e288
 
 Giai đoạn 0 vẫn mở, chờ QA độc lập. [Preview QA](https://quannm198.github.io/hoi-an/?qa=1). Tọa độ dưới đây theo X/Z.

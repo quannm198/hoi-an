@@ -1,12 +1,12 @@
 # Phiếu bàn giao QA Hội An cho Muse
 
-Sao chép phiếu này cho mỗi lần bàn giao và điền các mục theo bản dựng cần kiểm.
+Muse điều khiển riêng tab game localhost được đính kèm qua Chrome trên máy Windows của anh. Xác nhận mã trên màn hình và thử giữ phím trước khi đi trọn tuyến. Ghi riêng nhịp chạm và giữ phím. Nếu không điều khiển được tab, báo lại trước khi đổi môi trường. Lưu biên bản và brief theo mã build vào `docs/qa/` trên GitHub. Chỉ đính kèm ảnh vùng game.
 
 | Thông tin | Nội dung |
 | --- | --- |
 | Mã build trên màn hình mở đầu | |
 | Commit GitHub | |
-| Link preview có `?qa=1` | |
+| URL localhost có `?qa=1` và kết quả thử giữ phím | |
 | Thay đổi cần kiểm trong bản này | |
 | Các lỗi đã biết và vị trí tái hiện | |
 | Thiết bị, trình duyệt và cách điều khiển | |
