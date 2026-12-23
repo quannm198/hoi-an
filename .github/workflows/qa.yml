@@ -45,14 +45,9 @@ jobs:
           name: qa-screenshots
           path: test-results/
           if-no-files-found: ignore
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
-        with:
-          path: dist
 
   preview:
     if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
-    needs: test
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -63,6 +58,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
       - name: Deploy preview
         id: deploy
         uses: actions/deploy-pages@v4
