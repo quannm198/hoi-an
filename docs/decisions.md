@@ -1,0 +1,37 @@
+# Quyết định, đầu vào và đầu ra
+
+| Quyết định | Đầu vào | Đầu ra cần thấy | Trạng thái |
+|---|---|---|---|
+| D01 · Chơi đơn trên web | Chia sẻ bằng link cho người dùng Windows, Mac và điện thoại có mạng | Mở lần đầu qua HTTPS, tải đủ tài nguyên, sau đó chơi và mở lại offline trên cùng trình duyệt khi cache còn nguyên | Phạm vi bản đầu |
+| D02 · Một tuyến đi bộ | Bến sông, bác lái đò, chuyện phố cổ và lời chỉ đường | Người chơi tự tìm tới Chùa Cầu bằng các dấu mốc trong cảnh | Đã chốt |
+| D03 · Camera | Góc thứ ba mặc định, chuyển góc thứ nhất giữa chuyến | Đổi tại chỗ, giữ hướng nhìn và tiến độ | Đã chốt |
+| D04 · Mỹ thuật | Ba phác thảo, dãy nhà vàng, mái ngói, cầu có mái | Bến sông dễ nhận diện; ở góc rẽ thấy một đoạn mái rồi mới thấy cả cầu | Đã chốt |
+| D05 · Điều khiển | Phím mũi tên trên máy tính, cảm ứng trên điện thoại | Đề xuất V đổi góc, E nói chuyện; trên điện thoại dùng cần trái, vuốt phải để nhìn và hai nút tương ứng | Phím mũi tên đã chốt; ánh xạ còn lại do người lập kế hoạch đề xuất |
+| D06 · Công cụ | VS Code, Codex, Spec Kit, thiết bị có trình duyệt | Đề xuất Vite + TypeScript + Three.js, tài nguyên GLB đóng gói cùng game | Đã chốt VS Code, Spec Kit, TypeScript, Three.js và Vite |
+| D07 · Chơi cùng bạn | Người chơi cùng địa điểm thấy nhau, gửi lời mời đi cùng; khi có người nói với NPC, bạn đồng hành nhận lời mời | Người chấp nhận cùng nghe chuyện và nhận chỉ dẫn; người khác tiếp tục chuyến riêng | Để dành cho giai đoạn online |
+
+**Đầu vào khi sản xuất:** phác thảo trong `docs/art`, lời thoại tiếng Việt đã biên tập, hình tham chiếu kiến trúc có nguồn, mô hình và âm thanh có quyền sử dụng. Phác thảo xác định bố cục và phong cách; cần kiểm chứng tư liệu trước khi đưa chi tiết lịch sử vào lời bác.
+
+**Đầu ra khi bàn giao bản chơi:** bộ web tĩnh và link HTTPS, tuyến chơi trọn vẹn, bản ghi thử offline trên thiết bị thật, phản hồi về chỗ rẽ người thử dễ bỏ lỡ.
+
+Cảnh trong bản chơi dùng hình khối Three.js cho nhà, bờ đá, thuyền và cầu. Mặt nước phản chiếu trực tiếp cảnh 3D. Phác thảo chỉ xuất hiện ở màn hình mở đầu.
+
+## Tham chiếu tuyến bờ kênh
+
+Dựa vào ảnh Street View tháng 7/2021 anh gửi và [góc Chùa Cầu trong Google Maps](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=15.8769%2C108.3261&heading=0). Các dấu mốc đưa vào game gồm kênh hẹp với kè đá, lối đi rộng hơn ở bờ phải, dãy nhà vàng sát kè, hàng chậu cây và cầu gỗ có mái bắc ngang kênh. Có thể bước lên cầu nhỏ ở cửa kênh để nhìn mặt bên Chùa Cầu, rồi quay lại lối lát đá để đi tới đầu cầu. Tuyến từ bến sông được rút gọn theo bố cục của bản chơi.
+
+## D08 · Mở rộng khu vực mô phỏng Hội An
+
+Cập nhật 22/12/2026. Phạm vi và thứ tự các đợt mở rộng chờ anh chốt. Ghi các đề xuất vào [backlog](backlog.md). Bờ tây Nguyễn Thị Minh Khai hiện chỉ có tuyến qua cầu và quay lại, chưa có định hướng mở rộng. Bác lái đò vẫn ở trên sông và là điểm người chơi có thể đến trò chuyện.
+
+Khi bắt đầu đợt mở rộng, đối chiếu vị trí, các chỗ rẽ và lối nối đi bộ với bản đồ và ảnh đường phố. Giữ bố cục và thứ tự các mốc để người chơi nhận ra địa điểm. Khoảng cách trong game có thể rút gọn. Tiếp tục kiểm tra được hành trình bến sông → Chùa Cầu → Nguyễn Thị Minh Khai → quay lại trong một lượt chơi.
+
+## D09 · Bàn giao Muse và kết thúc phiên
+
+Sau khi gửi bản dựng cho Muse, ghi mã bản, giờ bàn giao và trạng thái chờ QA vào status.md rồi kết thúc phiên. Khi anh gọi, kiểm tra phản hồi của Muse cho đúng mã bản và cập nhật kết quả vào status.md.
+
+## D10 · Âm thanh và hoạt động khám phá · 15/12/2026
+
+Anh chốt dùng âm thanh nền nhẹ nhàng. Các vị trí trong cảnh có âm thanh môi trường riêng, phát theo tọa độ của người chơi. Bổ sung NPC tĩnh và nhiệm vụ nhỏ để người chơi có thêm hoạt động khi khám phá Hội An.
+
+Bỏ hai đề xuất tính năng dành cho người chơi gồm sưu tầm ký ức và chụp ảnh. Tiếp tục ưu tiên rà soát và sửa lỗi bản hiện tại trước khi triển khai các phần đã chốt.

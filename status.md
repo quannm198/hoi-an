@@ -1,0 +1,215 @@
+# Trạng thái dự án Hội An
+
+## GitHub và preview QA
+
+Repo công khai [quannm198/hoi-an](https://github.com/quannm198/hoi-an) đã nhận mã game và workflow. [Bản preview](https://quannm198.github.io/hoi-an/?qa=1) đã xuất bản và hiện mã `hoian-56022a6e6cf8a3e2`. Đã gửi Muse link để chơi từ bến qua cầu tới bờ tây rồi về bến trong một lượt, không tải lại.
+
+[Lượt GitHub Actions](https://github.com/quannm198/hoi-an/actions/runs/51230187100) đã xuất bản thành công. Job kiểm thử đã qua bài offline, phần hành trình Playwright đang chạy tại thời điểm bàn giao. Preview QA xuất bản sau khi build đạt và chạy song song với job test.
+
+## 22/12/2026 14:52 · Đã giao Muse hoian-d1ba3144bbd6835e
+
+Camera góc 3 giữ ống kính trong lan can và điều chỉnh khung hình khi sát nhân vật. Đã kiểm ảnh đi ngang, lùi và quay lại sàn trong test-results/bridge-deck-third.jpg, bridge-back-third.jpg và bridge-return-third.jpg. Đều thấy hai bàn chân. E mở thoại, chuyển từng trang và nhận chỉ dẫn ở trang cuối.
+
+Build, 4 bài unit, walk, east-qa và mobile giả lập đạt. Đã xác nhận mã trên tab QA cổng 4174, gửi ZIP và yêu cầu Muse kiểm trọn lượt về tận bến, không tải lại. Chờ Muse xác nhận truy cập tab và kết quả độc lập.
+
+## 22/12/2026 · QA Muse · hoian-3dd3e377f177bd8f
+
+Muse đi từ bến qua cầu rồi về bến trong một lượt, nghe đủ ba trang, không tải lại. Mốc hoàn thành một lần, cao độ, W trên phố tây, lan can và hai góc nhìn tại chỗ rẽ đều đạt theo biên bản. Còn hiện tượng che chân ở góc 3 trên sàn và việc chuyển trang thoại bằng E cần kiểm lại.
+
+Anh xác nhận khối gạch đỏ chắn đường Muse khi thử A3/W8. Ghi nhận là vướng vật cản. Muse chưa kiểm được chuỗi giữ phím liền hai đầu. Cần đối chiếu vị trí khối gạch với lối đi hiện có khi xử lý va chạm.
+
+Các ý tưởng mở rộng nằm trong [backlog](docs/backlog.md). Bờ tây Nguyễn Thị Minh Khai chưa có định hướng mở rộng.
+
+## 18/12/2026 · Ba mục Graphify · hoian-3dd3e377f177bd8f
+
+Đến cầu sau khi nghe đủ bác và đi sâu 1,85 đơn vị từ một trong hai mép sàn. Cao độ, vùng đi được, logic cổng, nhãn và chế độ camera dưới mái dùng chung kích thước sàn/dốc. A3 hết hiệu lực sau 0,8 giây nghỉ hoặc đổi hướng nhìn ngang.
+
+Kiểm cục bộ đạt build, 4 bài unit, lượt desktop qua cầu và quay lại, cảm ứng giả lập. Sau A3/W8, đầu đông X22.78 Z17.00 và đầu tây X31.30 Z17.12 đều Y0.19. Lượt desktop tự động quay lại sàn qua giữa cổng; trường hợp lùi lệch, mái hé và hình ảnh nhân vật cần Muse chấm trực quan.
+
+Đã gửi Muse ZIP, địa chỉ tab QA và brief kiểm trọn lượt đi về bến không tải lại. Chưa có xác nhận Muse chạy đúng bản mới. Dừng sau bàn giao.
+
+## 18/12/2026 · Đã giao Muse bản hoian-f710c19aa4a3b17d
+
+Muse xác nhận bản f09de755 đã qua chuỗi đi phố i83–i88, đầu đông A3/W8, mái hé và hàng chậu. Ở lượt tây, ảnh sau W8 vẫn có Y0 trên phố nên chưa đủ bằng chứng lên sàn. Muse ghi thêm một nhịp W đổi Z bất thường, sai cao độ, camera sát đầu khi lùi và độ xoay thiếu nhất quán.
+
+Bản mới giới hạn cao độ theo mặt sàn gỗ, nối hai dốc tới mặt đường và để nhịp W đầu sau A3 đi theo phím. Chỉnh khoảng cách chuyển camera sát vật cản và hướng nhìn khi kéo chuột. Ở chỗ quá hẹp, camera vẫn có thể chuyển tới tầm mắt và ẩn nhân vật, cần Muse kiểm trực quan lúc lùi.
+
+Kiểm cục bộ đã đạt build, 4 bài unit, lượt đi về desktop, cảm ứng giả lập, giữ đồng thời W+D/S+D, một W sau A3 đầu tây và hai quãng kéo 76/200 px trên phố. Trên trình duyệt, A3/W8 đầu đông từ X18.31 Z23.68 hướng 315° tới X22.78 Z17 Y0.19, đầu tây từ X35.11 Z20.77 tới X31.36 Z17.12 Y0.19. Chưa xác nhận trên thiết bị di động thật.
+
+Đã gửi ZIP và brief QA trong chat Muse, SHA-256 3742047300C7C7976E9F83E3FCA63A753748219BF0DE844F6BAB37E252CE6735. Chờ lượt độc lập đi và về từ bến, không tải lại. Kiểm tiếp khi anh gọi.
+
+## Bàn giao Muse · 22:52 giờ Việt Nam · `hoian-f09de755429609b0`
+
+Đã gửi ZIP và xác nhận mã trên cổng 4174. SHA-256 `59cba05445923939a341f53a3698a39d8f192fe0c79fefabeba0d25542b469b7`. Chờ QA độc lập.
+
+- Sửa bước đi thường ở hai đầu cầu. Trước đây vùng hỗ trợ bao trùm cả phố và hai nhịp A có thể bật chế độ tự dẫn. Bản mới chỉ căn hướng bước thường ở dốc sát cổng khi đi vào, giữ hỗ trợ riêng cho chuỗi ba nhịp A ở lối tiếp cận.
+- Kiểm chuyển động với vật cản của cảnh tại ba vị trí i83–i88, X33.07 Z20.25 và X18.55 Z20.07. Lượt bàn phím trên trình duyệt gần i83 cho W2 từ X36.91 Z15.09 tới X36.95 Z15.20, Y vẫn 0. Các vị trí i85/i87 và đường phố đầu đông đã kiểm bằng phép thử chuyển động, chờ Muse đối chiếu lại toàn chuỗi phím khi chơi.
+- A3/W8 trên trình duyệt lên sàn cả hai đầu. Đầu đông bắt đầu X18.29 Z23.70 hướng 315°, sau A3 X18.41 Z23.58, sau W8 X22.77 Z17.00 Y0.18. Đầu tây từ X35.17 Z20.77 tới X31.35 Z17.18 Y0.18. Hai ảnh tại X17.62 Z3.95 trong `test-results/east-qa` thấy mái và hàng chậu khi chỉ bấm V; tường vàng vẫn che giữa khung góc 1.
+- Bốn bài kiểm thử tự động, lượt đi về desktop offline và bài cảm ứng điện thoại giả lập đều đạt. Đã giao Muse chơi từ bến nghe bác đủ ba trang, qua cầu rồi quay về không tải lại, không dùng “Về đường đi”, kiểm đúng các mốc nêu trên. Dừng sau bàn giao.
+
+## Muse kiểm trọn lượt · 22:25–22:38 ngày 15/12/2026 · `hoian-21c8dc21400b2ea6`
+
+Muse xác nhận đúng mã, nghe đủ ba trang thoại của bác lái đò, qua cầu rồi quay về gần điểm xuất phát trong một lượt, không tải lại và không dùng “Về đường đi”. Các số đo dưới đây lấy từ biên bản Muse.
+
+- **W ở đầu tây — tái hiện 3 lần.** Sau phím A, hai nhịp W kéo nhân vật từ góc phố X36.77 Z15.09 Y0.00 (i83, camera 291°) lên sàn X34.09 Z17.00 Y0.18 (i84). Hai lần tiếp theo cũng bị kéo về sàn (i85–i88). Mốc cũ X33.07 Z20.25 vẫn chưa kiểm được vì nhân vật bị chặn hoặc bị kéo về cầu trước khi tới. Muse cũng ghi nhận D bị kéo về dốc tây và W bị kéo về dốc đông. Nguyên nhân trong mã còn cần xác minh.
+- **A3/W8 đầu đông — đạt trong dung sai.** Từ vỉa hè X18.44 Z23.58, nhân vật và camera đều 315°. Sau A3 ở X18.75 Z22.75. Ngay sau W8 ở X22.75 Z17.67 Y0.18, cả hai chân trên sàn gỗ tối, không cần căn thêm. Trong chuỗi W8, Muse vẫn thấy hướng đi bị kéo theo trục cầu.
+- **Góc hé mái — đạt tại X17.61 Z3.98.** Đứng yên đổi góc bằng V, cả hai khung đều thấy mái hé và hàng chậu. Muse ghi nhận nhãn “Góc 2” trước khi chuyển sang “Góc 1” và không gọi lại được nhãn ban đầu bằng V. Ở góc 1, trụ vàng che giữa khung.
+- **Còn mở.** Tán cây che nhân vật dọc bờ kênh, camera góc ba dí vào đầu ở dốc tây, cao độ Y đôi lúc lệch với mặt sàn nhìn thấy. Muse dùng Enter để chuyển trang thoại, hành vi phím E cần đối chiếu thiết kế. Giữ đồng thời hai phím trên bàn phím thật chưa được Muse kiểm.
+
+## Phạm vi đã chốt cho giai đoạn sau QA · 15/12/2026
+
+Đã ghi [quyết định D10](docs/decisions.md): dùng âm thanh nền nhẹ nhàng và âm thanh riêng theo vị trí, thêm NPC tĩnh và nhiệm vụ nhỏ. Loại tính năng sưu tầm ký ức và chụp ảnh trong game khỏi kế hoạch. Công việc hiện tại vẫn là rà soát và sửa lỗi.
+
+## Kết quả Muse được kiểm tra ngày 15/12 · `hoian-21c8dc21400b2ea6`
+
+Muse xác nhận mã tại màn hình mở đầu. Trong lượt chơi, Muse không tải lại, không dùng “Về đường đi” và không mất tab. Các tọa độ dưới đây lấy từ báo cáo của Muse.
+
+- **Đầu đông, di chuyển sang phải đạt.** D×6 từ X14.37 Z17.63, camera 294°, tới X13.40 Z18.98, vượt qua ranh từng gây kẹt ở Z17.84–17.85. Theo Muse, trượt ở Z18.98 khi thử tiếp là do hàng rào kênh.
+- **Đầu tây, bấm từng nhịp đạt.** Quanh X34.58 Z21.20, camera 275°, S, D và S+D xen kẽ đi đúng hướng. Giữ hai phím đồng thời trên bàn phím thật chưa kiểm. Khi bấm W quay lại mốc, Muse thấy nhân vật từ X33.07 Z20.25 bị kéo lên sàn tại X31.30 Z17.00 Y0.18. Nguyên nhân còn mở.
+- **Bác lái đò đạt.** Mở hội thoại tại X3.21 Z0.17 và nghe đủ 3/3 trang.
+- **A3/W8.** Ở đầu tây, từ vỉa hè X35.14 Z20.74 Y0.00 lên dốc ván sáng X34.68 Z17.07 Y0.18 ngay sau W8. Muse chấm đạt chiều lên dốc, chân chưa vào sàn tối. Ở đầu đông, đường vòng bị chặn nên Muse chưa tới mốc X18.3 Z23.7 hướng 315° để kiểm trên bản này.
+- **Góc hé mái.** Chỉ bấm V tại X15.81 Z14.49, Muse thấy mái hé và hàng chậu cùng khung ở cả hai góc. Mốc vừa rẽ chuẩn X17.61 Z3.98 chưa được kiểm trên bản này.
+
+## QA độc lập của Muse · 14/12 · `hoian-018252d68278ce44`
+
+Muse xác nhận mã trong tab QA, hoàn thành lượt 09:45–10:57 không tải lại hoặc dùng “Về đường đi”. Hội thoại bác lái đò chưa kích hoạt trong lượt này.
+
+| Mốc đầu đông | Ảnh Codex đã xem (X, Z) | Theo biên bản Muse (X, Z) |
+| --- | --- | --- |
+| Trước A3 | 18.29, 23.67 · Y 0 · nhân vật/camera 315° | i312 · 18.59, 23.74 · Y 0 · nhân vật 296°, camera 320° |
+| Sau A3 | 18.41, 23.55 · vỉa hè | i313 · 18.72, 22.87 · vỉa hè |
+| Ngay sau W8 | 22.86, 17.08 · Y 0.18 · sàn tối | i314 · 22.98, 17.65 · Y 0.18 · sàn tối, không phím căn |
+
+Đầu đông đạt ở mốc chuẩn trong lượt Codex. Muse lên sàn từ mốc gần đó, X vượt dung sai 0.04 và hướng nhân vật lệch chuẩn 19°. Chưa xác nhận độc lập đúng mốc sau 3/3 trang thoại. Đã yêu cầu ảnh gốc i312–i314 và lượt bổ sung.
+
+- **Đầu tây.** Muse ghi A3/W8 từ sàn xuống bờ đạt. Chiều từ vị trí lệch trên bờ lên sàn còn thiếu bằng chứng. Lượt 15:00–15:09 tái hiện S+D xen kẽ trượt về cầu từ X34.54 Z21.20 tới X34.22 Z17.72. Giữ đồng thời bằng bàn phím thật chưa kiểm độc lập.
+- **Góc hé mái.** Chưa kiểm tại cùng vị trí vừa rẽ bằng V để thấy mái và chậu ở cả hai góc. Muse xác nhận khung góc ba sau vài bước thấy toàn mái, hai đầu cầu và nhân vật.
+- **Va chạm đầu đông.** Lượt 14:46–14:52 tái hiện D và mũi tên phải bị chặn ở Z khoảng 17.84–17.85 trên đoạn X khoảng 11.94–15.39. Đây là phép thử riêng với A3/W8.
+
+## Bàn giao theo brief Muse 14/12 · `hoian-018252d68278ce44`
+
+Đã gửi Muse ZIP game và ba ảnh từ trình duyệt. Cổng 4174, đường dẫn QA `/?qa=1`. SHA-256 ZIP game `779ed37b3372d1b0e4615f0a391c47d194407a12c6c6de8799f01890270b4c27`.
+
+- Mốc chuẩn mới trên vỉa hè cạnh miếu hồng: X 18.3, Z 23.7 (±0.25), nhân vật và camera góc ba 315° (±5°). Đây là điểm tái lập cho vòng mới. Tọa độ thực của i101 cũ chưa biết.
+- Bản nền có gắn số đo dừng tại X 19.47, Z 17, Y 0 khi nhật ký mở giữa W8. Bản sửa duy trì hỗ trợ qua mép dốc, mở nhật ký khi đã lên sàn và cho nhân vật quay theo bước đi khi được hỗ trợ.
+- Hai lượt thử tự động bằng bàn phím qua giao diện sau khi nghe bác đủ 3 trang đều lên sàn với đúng A3/W8. Khi đã đóng nhật ký từ trước, ba ảnh trong `test-results/east-qa` lần lượt ghi X/Z/Y 18.29/23.67/0, 18.41/23.55/0 và 22.86/17.08/0.18. Khi lần đầu đến cầu, kết thúc ở 22.77/17/0.18.
+- Ba bài kiểm thử đơn vị, lượt đi về desktop offline và bài chạm điện thoại giả lập đều đạt. Muse chưa chấm bản mới. Đã giao kiểm đầu đông, các mục khóa và mảnh be ở chân cột. Chi tiết đồ họa này chưa xác định có liên quan đến lỗi di chuyển.
+
+## Muse kiểm đầu đông · 08:36–08:54 ngày 14/12/2026 · `ef68589551338610`
+
+**Chưa đạt.** Muse xác nhận đúng bản, nghe đủ 3/3 trang chỉ đường của bác lái đò, không tải lại và không dùng “Về đường đi” trong lượt.
+
+- Trước A3 (i101), nhân vật đứng trên vỉa hè phía đông nam miếu, camera góc ba nhìn tây bắc. Miếu ở trước bên trái, nước và lối vào cũng bên trái khung hình. Điểm này khác góc i102 của bản trước, nơi các mốc nằm bên phải.
+- Ngay sau A3 (i102), nhân vật gần như đứng nguyên trên vỉa hè.
+- Ngay sau W8 (i103), nhân vật mới tới mép ván sáng của dốc lên cầu. Chân chưa lên sàn gỗ tối, còn phải căn về tây hoặc tây bắc.
+
+Ba mốc ghi theo báo cáo của Muse. Chưa đối chiếu ảnh gốc. Lượt này kiểm riêng đầu đông.
+
+## Bàn giao sửa đầu đông · 14/12/2026 · `ef68589551338610`
+
+- Mở vùng hỗ trợ bước tiến tới vỉa hè sát miếu hồng. Từ vị trí lệch, bước hỗ trợ đi vòng phía đường của miếu rồi theo bờ tới cổng đông, dùng cùng kiểm tra va chạm của cảnh.
+- Bài thử va chạm với hình học của cảnh đạt ở bốn vị trí quanh miếu sau ba bước ngang và tám bước tiến hỗ trợ. Các bài thử cổng tây, lượt đi về trên desktop và điện thoại giả lập đều đạt.
+- Đã gửi Muse bản dựng để kiểm độc lập ngay sau khi nghe bác lái đò chỉ đường. Yêu cầu ảnh trước A3, sau A3 và ngay sau W8 trước phím bổ sung, trong lượt không tải lại và không dùng “Về đường đi”. Chờ anh chủ động gọi kiểm tra.
+
+## Kết quả Muse kiểm riêng đầu đông · 00:07–00:31 ngày 13/12/2026 · `94f620e9302c66cd`
+
+**A3/W8 chưa đưa nhân vật lên sàn từ vị trí lệch Muse đã thử.** Muse xác nhận mã bản dựng và ghi ba mốc trong biên bản:
+
+- i102, trước A3. Nhân vật đứng trên vỉa hè bờ kênh sát miếu hồng, lối vào cầu ở bên phải sau tường. Camera góc ba hướng dọc dãy nhà.
+- i103, sau A3. Nhân vật gần như đứng nguyên chỗ, vẫn sát tường miếu.
+- i104, ngay sau W8. Nhân vật đi dọc vỉa hè tới cạnh nhà vàng, vẫn ở bờ kênh. Cần thêm phím để căn hướng vào cầu.
+
+Lượt thử chưa gặp bác lái đò và đã dùng “Về đường đi” một lần khi dò tuyến. Ba mốc trên lấy từ mô tả của Muse trong cuộc trò chuyện, chưa xem được ảnh gốc. Lượt đi theo tuyến sau khi nghe bác chỉ đường vẫn cần xác minh.
+
+## Kiểm riêng đầu đông · 13/12/2026 · `94f620e9302c66cd`
+
+**Chưa kiểm.** Muse báo cửa sổ QA chưa được chia sẻ tab game 4174 nên chưa xác nhận mã bản dựng hay thực hiện A3/W8 từ vị trí lệch sát miếu. Cả ba ảnh (trước A3, sau A3, ngay sau W8) đều chưa có. Chờ gắn tab game vào tin nhắn Muse để tiếp tục. Kết quả đầu tây đã đạt ở lượt trước.
+
+## QA Muse · 17:06–17:24 ngày 12/12/2026 · `94f620e9302c66cd`
+
+- Đầu tây đạt: i32 trước A3, i33 sau A3, i34 ngay sau W8 đã trên sàn cạnh lan can bắc. Đầu đông chưa xác lập được vị trí thử sát miếu, chưa có kết luận. Đã nhờ Muse kiểm riêng trên cùng bản từ bờ miếu ở lượt đi.
+- Vừa rẽ, mái và hàng chậu bờ đối diện cùng khung ở cả hai góc (i21–i22). Sau vài bước góc ba thấy rõ nhân vật, toàn mái và hai đầu cầu (i21–i23).
+- Chuỗi từ khoang tây bắc i34 qua cổng đông ở D20 (i38), kết thúc trong ngõ Trần Phú (i44). Vị trí cuối lượt i60 trên sàn Chùa Cầu. Không tải lại hoặc dùng “Về đường đi”.
+
+## Bàn giao Muse · 12/12/2026 · `94f620e9302c66cd`
+
+- Lối vào lệch ở hai bờ có hỗ trợ bước tiến sau khi người chơi dịch ngang gần cổng. Mỗi bước kiểm tra va chạm với cột và lan can. Bài thử trên hình học của cảnh kiểm tra bốn vị trí lệch sau tám bước hỗ trợ, không thêm bước căn.
+- Tại góc rẽ, góc một hướng thêm về hàng chậu và mở rộng khung nhìn. Ảnh `test-results/corner-glimpse.jpg` thấy hàng chậu đối diện và mái lộ sau tường. Góc ba dùng cách đặt camera cũ.
+- Build, ba bài kiểm thử (gồm chuỗi cổng tây), lượt đi về desktop và kiểm thử mobile giả lập đạt.
+- Đã gửi Muse ZIP và yêu cầu QA từ bác lái đò tới bờ bên kia rồi về liên tục. Chờ Muse chụp ngay sau A3/W8 ở mỗi bờ, kiểm hai camera, xác nhận chuỗi cổng tây từ đúng khoang. Anh sẽ chủ động gọi kiểm tra.
+
+## Muse kiểm lại · 16:37–16:53 · 12/12/2026 · `370f100d88128438`
+
+- Đúng khoang tây bắc giữa hai cột ở i42, camera nhìn đông bắc. Chạy lại chuỗi i44–i54 cũ ở i43–i52, đến D20 (i46) đã qua cổng đông tới phố bờ đông, không cần zíc-zắc. Hết chuỗi ở chậu ngõ Trần Phú (i52). Sau đó mới zíc-zắc trở lại sàn cầu (i54). Không tải lại hoặc dùng “Về đường đi”.
+- Lối vào lệch đầu tây chưa đạt: A3/W8 không lên thẳng, phải căn D15 (i40–i41). Đầu đông cũng cần căn theo lượt trước.
+- Ngay chỗ rẽ, góc ba thấy mái hé và hàng chậu đối diện (i24/i26). Góc một thấy mái nhưng thiếu hàng chậu (i25).
+- Sau vài bước không xoay, cả hai góc thấy toàn mái và hai đầu cầu. Góc ba thấy nhân vật rõ ở tiền cảnh, chỉ phần dưới chân cắt mép khung (i28–i29).
+
+## QA Muse · 15:04–15:52 · 12/12/2026 · `370f100d88128438`
+
+- Lan can đủ thanh và song dọc tới cả bốn cột, va chạm khớp hình. Còn mảnh đá/ván be răng cưa ở chân cột và vệt tối ở ngưỡng đông.
+- Đi lệch đầu đông chưa đạt (i113–i114), phải căn lại. Đầu tây chưa được kiểm riêng.
+- Muse bắt đầu chuỗi i44–i54 ở ngưỡng sàn thay vì khoang tây bắc. Hết chuỗi ở ngõ Trần Phú (i138), sau đó đi zíc-zắc trở lại sàn (i140). Lượt dừng trên cầu, không tải lại hoặc dùng “Về đường đi”.
+- Nhân vật góc ba hiện rõ. Chưa xác minh đồng thời nhân vật và toàn cầu ở điểm sau rẽ, cũng như mái hé và hàng chậu ở đúng góc rẽ.
+- Đã yêu cầu Muse kiểm lại cùng bản, chụp điểm đầu và cuối chuỗi rồi đi về tới bờ ban đầu.
+
+## Bàn giao Muse · `370f100d88128438` · 12/12/2026
+
+- Đã nối thanh trên và song dọc tới cột cổng ở cả bốn góc. Vùng va chạm chạy theo lan can. Chỉnh bước đi cạnh lan can tây bắc và hướng tiếp cận khi người chơi đi lệch ở hai đầu cầu.
+- Bài thử trên các khối va chạm của cảnh bắt đầu ở (33.1, 15.93), mô phỏng chuỗi i44–i54 và kiểm tra nhân vật vượt khỏi cổng về phía giữa cầu. Sau chuỗi chỉ cần tiếp tục thẳng. Đã thử thêm bốn vị trí vào lệch. Vị trí bắt đầu là điểm dựng lại từ mô tả của Muse.
+- Ảnh `test-results/corner-reveal-third.jpg` cho thấy nhân vật, toàn mái và hai đầu cầu trong cùng khung. Build, ba bài kiểm thử, lượt đi về desktop và bài thử mobile giả lập đều đạt.
+- Đã gửi ZIP và kịch bản QA độc lập cho Muse. Chờ kết quả lượt đi về liên tục, đặc biệt vị trí ngay sau i54 trước mọi thao tác bổ sung. Anh sẽ chủ động gọi kiểm tra.
+
+## Kết quả Muse · 14:01–14:32 ngày 12/12/2026 · `7b88650ac090a3d3`
+
+- Hoàn thành lượt về ở i141, không tải lại và không dùng “Về đường đi”. Chuỗi i44–i54 của lượt trước vẫn kẹt khi thử lại ở i122–i131, trong khoang lan can tây bắc. Muse thoát bằng cách đi zíc-zắc S/D sau chuỗi.
+- Vào lệch với A3/W8 vẫn phải căn lại ở cả đầu đông (i91–i97) và đầu tây (i117–i121).
+- Sau vài bước, toàn mái và hai đầu cầu vào khung ở cả hai camera mà không cần xoay (i87–i89). Nhân vật khuất khỏi khung góc ba. Ngay lúc rẽ, cả hai góc thấy hàng chậu đối diện và mái, nhưng góc một bị sát/cắt đầu mái và không thấy tường che (i81–i84).
+- Lan can hở cả bốn góc đầu cầu. Khoang hở tây bắc trùng nơi kẹt, chưa xác định nguyên nhân va chạm. Lan can giữa cầu liền. Banner đã hết đọng trong lượt này.
+
+## Bàn giao Muse · 13:59 ngày 12/12/2026 · `7b88650ac090a3d3`
+
+- Đã gửi ZIP và kịch bản QA từ bác lái đò đến bờ bên kia rồi trở về bờ ban đầu, không tải lại hoặc dùng “Về đường đi”. Chờ anh chủ động gọi kiểm tra.
+- Kiểm thử lớp bàn phím với chuỗi i45–i54, mô phỏng nhấn và nhả giữa hai khung hình. Trước sửa nhận 0/158 nhịp, sau sửa nhận 158/158. Phép thử này chưa xác minh vị trí, hướng camera và va chạm chính xác ở i44. Lỗi kẹt sàn vẫn mở đến khi Muse đi qua được.
+- Chỉnh hướng bước ở lối vào lệch cạnh miếu hai đầu. Điều chỉnh vị trí camera thứ ba sau góc hé mái. Ảnh kiểm tra `test-results/corner-reveal-third.jpg` cho thấy toàn mái và hai đầu cầu ở điểm đi thử.
+- Build, kiểm thử bàn phím và nhiệm vụ, lượt đi về offline trên desktop và bài thử điện thoại giả lập đều đạt. Muse sẽ đối chiếu lại các góc đã đạt, hai lối vào lệch và toàn bộ lượt về.
+
+## Kết quả Muse · 10:59–11:09 ngày 12/12/2026 · `3b5818b64a448391`
+
+- **Sàn cổng tây vẫn kẹt.** i44 lên bậc hướng đông. Muse gõ W/D luân phiên 20 nhịp, A6, D10, D20, D6, W20, S6, D20, ArrowRight20 (i45–i53), rồi D30 (i54). Nhân vật vẫn giữa hai cột, mặt hướng nam, camera nhìn bắc. Lượt về dừng tại đây, 0 tải lại, 0 lần dùng “Về đường đi”.
+- **Vào lệch hai đầu chưa đạt.** i29–i31 đi ra Trần Phú, i38–i40 đi tới đối diện tường miếu. Cả hai đầu đều phải căn lại trục mới vào cầu.
+- **Toàn cảnh góc ba chưa đạt.** Ở i21/i23, tường và cây vẫn che đầu cầu xa. Góc một thấy toàn mái và đủ hai đầu ở i22. Góc hé mái cùng hàng chậu đối diện vẫn đạt ở cả hai camera (i15–i17). Banner vẫn hiện chậm.
+
+## Bàn giao Muse · 10:59 ngày 12/12/2026
+
+Đã gửi Muse gói `hoian-3b5818b64a448391.zip`. Đang chờ QA độc lập. Anh sẽ chủ động gọi kiểm tra lại.
+
+- Đối chiếu va chạm với `883d9d8c` và `b3e66ffb`, tái hiện được kẹt khi vào lệch từ sát mép nước. Bản mới mở rộng vùng đi được ở hai đầu và chỉnh hướng di chuyển quanh cột. Phép thử từ cả hai bờ đã vào được giữa sàn.
+- Chưa tái hiện chính xác điểm kẹt trên sàn cổng tây ở i44–i53. Đã đề nghị Muse lặp lại lượt về và ghi vị trí, hướng nhìn, phím cùng thời lượng nếu còn kẹt.
+- Chỉnh khoảng cách camera thứ ba ở đoạn nhìn toàn cầu. Giữ cách đặt camera ở góc hé mái và ở góc thứ nhất.
+- Build, bộ test, lượt đi về trên trình duyệt desktop và kiểm tra điện thoại giả lập đều đạt. Muse sẽ kiểm tra trong một lượt liên tục từ bác lái đò, góc hé mái cùng hàng chậu, điểm thấy đủ hai đầu cầu ở cả hai camera, đến lối vào lệch và lượt về qua cổng tây.
+
+## QA mới nhất · 10:12–10:21 ngày 12/12/2026
+
+Bàn giao bản `hoian-b3e66ffbcdacdc3c` lúc 10:12 ngày 12/12/2026 (giờ Việt Nam). Muse đã xác minh mã bản và hoàn tất kiểm tra.
+
+Đã lùi mặt tiền gần đầu cầu, mở rộng lối bên hông cổng và chỉnh chuyển động dọc lan can khi trở về từ đầu tây. Trên tuyến thử tự động, sau góc rẽ đã chụp được [góc một](test-results/corner-reveal.jpg) và [góc ba](test-results/corner-reveal-third.jpg) từ cùng vị trí, không xoay camera. Kiểm thử nhiệm vụ, lượt đi và về offline và cảm ứng giả lập đều đạt. Kết quả độc lập nằm trong biên bản `qa-hoian-b3e66ffbcdacdc3c.md` của Muse.
+
+- Góc hé mái cùng hàng chậu đối diện đạt ở cả hai góc (i15–i17). Sau vài bước, góc một thấy toàn bộ mái, hai đầu cầu và vòm kênh mà không kéo camera (i22). Góc ba còn bị tường/cây che một phần mái trái và đầu cầu xa (i21/i23).
+- Vào lệch sát miếu ở cả hai đầu vẫn phải căn lại (i29–i31, i38–i44). Chiều về đã vào được sàn cổng tây tại i44 nhưng chuỗi W/D/A/mũi tên phải không đưa người chơi sang đông. Mốc cuối i53 ở giữa hai cột đầu tây, nhìn về nam. Lượt chơi có 0 tải lại và 0 lần dùng “Về đường đi”.
+- Ưu tiên tái hiện i44–i53 và so sánh va chạm với bản 883d9d8c từng đi về thành công. Muse cũng ghi nhận banner cũ ở i3 và banner cập nhật chậm một thao tác. Kế hoạch mở rộng còn chờ QA đạt.
+
+## QA của Muse ngày 12/12/2026, 09:57–10:07
+
+Muse xác minh mã bản trên màn hình đầu. Biên bản trong chat Muse mang tên `qa-hoian-d9173c081e5dae97.md`.
+
+- **Góc hé mái đạt ở cả hai góc nhìn.** Hàng chậu bờ đối diện và đoạn mái cùng khung ngay khi rẽ, chỉ bấm V tại chỗ (i16–i18).
+- **Toàn cảnh đạt một phần.** Sau vài bước cả hai góc đều thấy trọn mái và hai đầu mái cong, nhưng đầu cầu xa còn khuất sau trụ/tường (i19–i20). Đi tiếp thì mái trái cũng bị che (i22–i23).
+- **Cả hai lối vào lệch còn cần căn lại.** Ở đầu phía Trần Phú, bấm A ba nhịp rồi W tám nhịp đưa nhân vật dọc nhà vàng (i29–i31). Ở cổng tây, thao tác tương tự đưa nhân vật ra mép nước (i39–i40).
+- **Lượt về chưa đạt.** Sau khi căn lại, Muse đã lên được sàn cổng tây (i44), nhưng nhiều lần thử đi tiếp về phía đông vẫn dừng ở đoạn sàn đầu tây (i45–i52). Tổng cộng 0 tải lại và 0 lần dùng “Về đường đi”. Cần tái hiện từ chính vị trí này với camera hướng bắc về lan can.
+ 
+## Giai đoạn tiếp theo
+
+Sau khi Muse xác nhận các mục trên đạt, lập kế hoạch mở rộng khu Chùa Cầu, đường Châu Thượng Văn, đường Nguyễn Thị Minh Khai và Cầu An Hội. Bác lái đò trên sông tiếp tục là điểm tương tác.
+
+Các quyết định đã chốt nằm trong [nhật ký quyết định](docs/decisions.md). Các đầu việc triển khai ban đầu nằm trong [danh sách công việc của Spec Kit](specs/001-hoi-an/tasks.md).
