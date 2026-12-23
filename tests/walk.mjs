@@ -1,13 +1,11 @@
-import {limitGpuDraws} from './ci-render.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',args:['--enable-unsafe-swiftshader']})
 try{
- const ctx=await browser.newContext({deviceScaleFactor:process.env.CI?.35:1,viewport:{width:960,height:600}})
+ const ctx=await browser.newContext({viewport:{width:960,height:600}})
  const page=await ctx.newPage()
  page.setDefaultTimeout(15000)
- if(process.env.CI)await limitGpuDraws(page)
  const errors=[];page.on('pageerror',e=>errors.push(String(e)))
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
  await mkdir('test-results',{recursive:true})
@@ -19,9 +17,9 @@ try{
  await page.clock.pauseAt(new Date(Date.now()+1000))
  await page.click('#start');await page.clock.runFor(64)
  console.log('Game started after offline reload')
- if(!process.env.CI)await page.screenshot({path:'test-results/ben.png'})
+ await page.screenshot({path:'test-results/ben.png'})
  async function walk(key,ms){await page.keyboard.down(key);await page.clock.runFor(ms);await page.keyboard.up(key)}
- if(!process.env.CI)await page.screenshot({path:'test-results/nguyen-thai-hoc.png'})
+ await page.screenshot({path:'test-results/nguyen-thai-hoc.png'})
  // Align to the canal, follow the eastern quay, cross and return on the west.
  await page.mouse.move(350,220);await page.mouse.down();await page.mouse.move(254,220);await page.mouse.up()
  await page.keyboard.press('v');await walk('ArrowRight',500);await walk('ArrowUp',4030)
@@ -30,7 +28,7 @@ try{
  assert.match(await page.locator('#tip').innerText(),/bác lái đò/i)
  await walk('ArrowDown',4030);await walk('ArrowRight',4860);await walk('ArrowDown',400)
  await page.click('#talk');await page.clock.runFor(32)
- const shot=async(name)=>{if(!process.env.CI)await page.screenshot({path:'test-results/'+name+'.jpg',quality:90})}
+ const shot=async(name)=>page.screenshot({path:'test-results/'+name+'.jpg',quality:90})
  await shot('wharf-first');await page.clock.runFor(5000);await shot('wharf-current')
  await page.keyboard.press('v');await page.clock.runFor(32);await shot('wharf-third')
  await page.keyboard.press('v');await page.click('#next');await page.click('#close')
