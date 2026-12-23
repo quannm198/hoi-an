@@ -1,0 +1,81 @@
+import * as T from 'three'
+
+const ray=new T.Ray(),sweep=new T.Vector3(),eye=new T.Vector3(),anchor=new T.Vector3(),direction=new T.Vector3()
+const padded=new T.Box3(),hit=new T.Vector3(),offset=new T.Vector3(),candidate=new T.Vector3(),target=new T.Vector3()
+
+function clearance(anchor:T.Vector3,offset:T.Vector3,world:readonly T.Box3[]){
+ const distance=offset.length()
+ ray.set(anchor,sweep.copy(offset).divideScalar(distance))
+ let limit=distance
+ for(const box of world){
+  padded.copy(box).expandByScalar(.23)
+  // Keep a smaller margin when the avatar is already brushing a corner.
+  // Treating the padding as solid here would collapse every camera option.
+  if(padded.containsPoint(anchor)){
+   padded.copy(box).expandByScalar(.055)
+   if(padded.containsPoint(anchor))return 0
+  }
+  if(ray.intersectBox(padded,hit))limit=Math.min(limit,Math.max(0,anchor.distanceTo(hit)-.04))
+ }
+ return limit
+}
+
+const closeViews = [
+ [1.85,0], [1.3,.95], [1.3,-.95], [.45,1.55], [.45,-1.55], [1.5,.45], [1.5,-.45],
+] as const
+
+export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:number,first:boolean,world:readonly T.Box3[],shoulder=0,covered=false,turn=0,panorama=0){
+ eye.copy(p);eye.y+=1.57
+ direction.set(-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))
+ if(first){
+  camera.position.copy(eye)
+  camera.lookAt(target.copy(eye).addScaledVector(direction,5))
+  return 0
+ }
+
+ const sin=Math.sin(yaw),cos=Math.cos(yaw)
+ anchor.copy(p);anchor.y+=1.20
+ const arm=2.9-.55*turn-1.6*panorama, lateral=shoulder+.95*turn
+ offset.set(sin*arm+cos*lateral,covered?.24:.78-.24*turn,cos*arm-sin*lateral)
+ let limit=clearance(anchor,offset,world)
+ if(limit<Math.min(1.65,arm-.1) && !shoulder){
+  for(const [back,side] of closeViews){
+   candidate.set(sin*back+cos*side,.20,cos*back-sin*side)
+   const available=clearance(anchor,candidate,world)
+   if(available>limit+.12){
+    offset.copy(candidate)
+    limit=available
+   }
+   if(limit>=1.65)break
+  }
+ }
+
+ if(limit<.95){
+  camera.position.copy(eye)
+  camera.lookAt(target.copy(eye).addScaledVector(direction,5))
+  return 0
+ }
+
+ camera.position.copy(anchor).addScaledVector(offset.normalize(),limit)
+ if(shoulder){
+  target.copy(eye).addScaledVector(direction,6)
+ }else{
+  // Frame the avatar at the centre of the close view. The free camera keeps
+  // a longer lead so landmarks near the horizon stay visible.
+  const lead=covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
+  target.copy(anchor).addScaledVector(direction,lead)
+  if(covered)target.y-=.38
+ }
+ // Lift the shoulder camera onto the unobstructed eye line after the reveal.
+ if(panorama>0){
+  candidate.copy(eye)
+  candidate.y+=.80
+  candidate.addScaledVector(direction,-2.1)
+  offset.copy(candidate).sub(anchor)
+  const safe=clearance(anchor,offset,world)
+  candidate.copy(anchor).addScaledVector(offset.normalize(),safe)
+  camera.position.lerp(candidate,panorama)
+ }
+ camera.lookAt(target)
+ return limit
+}
