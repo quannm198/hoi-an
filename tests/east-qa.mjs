@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',args:['--enable-unsafe-swiftshader']})
 try{
- const page=await browser.newPage({viewport:{width:960,height:600}})
+ const page=await browser.newPage({deviceScaleFactor:process.env.CI?.35:1,viewport:{width:960,height:600}})
  const url=new URL(process.env.GAME_URL||'http://127.0.0.1:4174/')
  url.searchParams.set('qa','1')
  await page.goto(url.href)

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',args:['--enable-unsafe-swiftshader']})
 try{
- const ctx=await browser.newContext({viewport:{width:960,height:600}})
+ const ctx=await browser.newContext({deviceScaleFactor:process.env.CI?.35:1,viewport:{width:960,height:600}})
  const page=await ctx.newPage()
  page.setDefaultTimeout(15000)
  const errors=[];page.on('pageerror',e=>errors.push(String(e)))
