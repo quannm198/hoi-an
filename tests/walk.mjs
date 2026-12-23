@@ -5,15 +5,18 @@ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedg
 try{
  const ctx=await browser.newContext({viewport:{width:960,height:600}})
  const page=await ctx.newPage()
+ page.setDefaultTimeout(15000)
  const errors=[];page.on('pageerror',e=>errors.push(String(e)))
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
  await mkdir('test-results',{recursive:true})
  await page.goto(process.env.GAME_URL||'http://127.0.0.1:4173/')
  await page.waitForFunction(()=>document.querySelector('#cache').textContent.includes('Sẵn sàng'))
+ console.log('Offline bundle ready')
  await ctx.setOffline(true);await page.reload()
  await page.clock.install()
  await page.clock.pauseAt(new Date(Date.now()+1000))
  await page.click('#start');await page.clock.runFor(64)
+ console.log('Game started after offline reload')
  await page.screenshot({path:'test-results/ben.png'})
  async function walk(key,ms){await page.keyboard.down(key);await page.clock.runFor(ms);await page.keyboard.up(key)}
  await page.screenshot({path:'test-results/nguyen-thai-hoc.png'})
