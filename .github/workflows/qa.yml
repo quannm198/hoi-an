@@ -20,11 +20,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - name: Test production build in Chromium
+      - run: npx playwright install --with-deps msedge
+      - name: Test production build in Edge
         env:
           GAME_URL: http://127.0.0.1:4174/
-          BROWSER_CHANNEL: chromium
+          BROWSER_CHANNEL: msedge
         run: |
           npm run preview -- --host 127.0.0.1 --port 4174 --strictPort &
           server=$!
