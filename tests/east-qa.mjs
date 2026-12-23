@@ -42,7 +42,7 @@ try{
  const corner=await coord()
  assert.ok(Math.hypot(corner.x-17.61,corner.z-3.98)<.1)
  for(const mode of ['third','first']){
-  await page.screenshot({path:dir+'/corner-'+mode+'.jpg',quality:90})
+  if(!process.env.CI)await page.screenshot({path:dir+'/corner-'+mode+'.jpg',quality:90})
   await page.keyboard.press('v');await page.clock.runFor(32)
   assert.deepEqual(await coord(),corner)
  }
@@ -67,7 +67,7 @@ try{
  assert.ok(Math.hypot(start.x-18.3,start.z-23.7)<.25,JSON.stringify(start))
  async function shot(name){
   console.log(name,await read())
-  await page.screenshot({path:dir+'/'+name+'.jpg',quality:90})
+  if(!process.env.CI)await page.screenshot({path:dir+'/'+name+'.jpg',quality:90})
  }
  async function tap(key,n){for(let i=0;i<n;i++){await page.keyboard.press(key);await page.clock.runFor(32)}}
  await shot('01-before-A3');await tap('a',3);await shot('02-after-A3')
