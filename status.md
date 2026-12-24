@@ -1,5 +1,9 @@
 # Trạng thái dự án Hội An
 
+## Giai đoạn 1 · Chuẩn bị âm thanh
+
+Đã đóng giai đoạn 0 cho tuyến chính ở bản `hoian-4e8d4217c1428862`. Hai quan sát camera chuyển vào [backlog](docs/backlog.md). Xem [kế hoạch giai đoạn 1](docs/phase-1.md). Phần tạo nhạc vẫn tạm hoãn. Giữ nguyên bản chơi đã kiểm tra.
+
 ## Camera bờ tây · hoian-4e8d4217c1428862
 
 [Biên bản Muse ngày 24/12](docs/qa/qa-hoian-4e8d4217c1428862.md) xác nhận cả 8 mục của tuyến và 3 điểm camera đều đạt. Muse chơi trên [Chrome cục bộ](http://localhost:4193/?qa=1) từ 09:03 đến 09:15, không tải lại hoặc dùng Về đường đi. Về bến tại X2,50 Z−0,45, nút trò chuyện hiện lại. Đã đóng lỗi che khuất dọc hàng chậu. Build và 8/8 kiểm thử tự động đạt.

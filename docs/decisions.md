@@ -35,3 +35,7 @@ Sau khi gửi bản dựng cho Muse, ghi mã bản, giờ bàn giao và trạng 
 Anh chốt dùng âm thanh nền nhẹ nhàng. Các vị trí trong cảnh có âm thanh môi trường riêng, phát theo tọa độ của người chơi. Bổ sung NPC tĩnh và nhiệm vụ nhỏ để người chơi có thêm hoạt động khi khám phá Hội An.
 
 Bỏ hai đề xuất tính năng dành cho người chơi gồm sưu tầm ký ức và chụp ảnh. Tiếp tục ưu tiên rà soát và sửa lỗi bản hiện tại trước khi triển khai các phần đã chốt.
+
+## D11 · Chuyển sang giai đoạn 1
+
+Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Bắt đầu [chuẩn bị âm thanh](phase-1.md) theo D10. Giữ yêu cầu tạm hoãn tạo nhạc.
