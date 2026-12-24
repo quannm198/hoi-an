@@ -2,9 +2,11 @@
 
 ## Camera bờ tây · hoian-4e8d4217c1428862
 
-[Game cục bộ](http://localhost:4193/?qa=1) đã cập nhật. 8/8 kiểm thử tự động và build đạt. Chờ kiểm tra độc lập trên Chrome. Chưa đóng giai đoạn 0.
+[Biên bản Muse ngày 24/12](docs/qa/qa-hoian-4e8d4217c1428862.md) xác nhận cả 8 mục của tuyến và 3 điểm camera đều đạt. Muse chơi trên [Chrome cục bộ](http://localhost:4193/?qa=1) từ 09:03 đến 09:15, không tải lại hoặc dùng Về đường đi. Về bến tại X2,50 Z−0,45, nút trò chuyện hiện lại. Đã đóng lỗi che khuất dọc hàng chậu. Build và 8/8 kiểm thử tự động đạt.
 
-Khi máy quay sát mặt nhà, khoảng lùi quá ngắn khiến game ẩn nhân vật. Đã cho camera góc 3 xoay dọc lối đi dưới mái hiên và giữ nhân vật ở giữa khung. Không đổi va chạm di chuyển, tuyến đường hay vị trí chậu. Hướng điều khiển giữ nguyên. Cần kiểm tra cảm giác xoay khi vào hàng chậu và rẽ ra cầu nhỏ.
+Hai quan sát bổ sung chưa tính là lỗi trên tuyến chính. Lá che thoáng qua tay trái tại X32,31 Z4,47. Cột che nhân vật khi chủ động xoay tới 206° tại X20,02 Z14,79. Giữ phím vật lý chưa kiểm. Tạm hoãn demo nhạc theo yêu cầu của anh.
+
+Khi máy quay sát mặt nhà, khoảng lùi quá ngắn khiến game ẩn nhân vật. Đã cho camera góc 3 xoay dọc lối đi dưới mái hiên và giữ nhân vật ở giữa khung. Không đổi va chạm di chuyển, tuyến đường hay vị trí chậu. Hướng điều khiển giữ nguyên.
 
 Ảnh Edge 800×500 tại vị trí cố định, hướng điều khiển 95°. Đây là kiểm tra từng khung hình, chưa phải lượt đi liên tục của Muse.
 
