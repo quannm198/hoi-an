@@ -1,6 +1,6 @@
 # Hội An · Lộ trình dự án
 
-**Hiện tại** · Tuyến chơi đơn đã đạt QA. Anh chốt thứ tự mới ngày 24/12/2026: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Thụ → Phase 2 NPC/nhiệm vụ nhỏ → Phase 3 âm thanh**, rồi mới tới hình ảnh, thiết bị/offline và các đợt mở rộng tiếp theo. Phần tạo nhạc vẫn tạm hoãn tới Phase 3 và chỉ tiếp tục khi anh cho phép.
+**Hiện tại** · Tuyến chơi đơn đã đạt QA. Anh chốt thứ tự mới ngày 24/12/2026: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Thụ → Phase 2 NPC/nhiệm vụ nhỏ → Phase 3 âm thanh**, rồi mới tới hình ảnh, thiết bị/offline và các đợt mở rộng tiếp theo. Anh đã cho phép chuyển sang tạo Phase 3 ngay khi Phase 2 hoàn thành; trước mốc đó vẫn chưa tạo nhạc/âm thanh.
 
 [Trạng thái bản dựng](../status.md) · [Quyết định](decisions.md) · [Backlog](backlog.md) · [Biên bản QA](qa/) · [Brief mở rộng Hoàng Văn Thụ](expansion-hoang-van-thu-20261224.md)
 
@@ -13,7 +13,7 @@ Mục tiêu là cho người chơi tự tìm đường bằng những gì họ t
 | 0 · Tuyến chính | Nghe bác lái đò, tìm Chùa Cầu rồi trở về bến | Đã đạt trên Chrome Windows |
 | 1 · Mở rộng một phần bản đồ | Rẽ vào lưới phố Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ và tự tìm đường về | Đã chốt ranh giới, chuẩn bị dựng |
 | 2 · NPC và nhiệm vụ nhỏ | Gặp người phố cổ tại các điểm đã khoanh và làm một việc nhỏ | Chờ Phase 1 có điểm neo |
-| 3 · Âm thanh | Nhận ra bến, bờ kênh, phố và cầu qua âm thanh | Chờ Phase 2; tạo nhạc đang tạm hoãn |
+| 3 · Âm thanh | Nhận ra bến, bờ kênh, phố và cầu qua âm thanh | Anh đã cho phép tạo ngay khi Phase 2 hoàn thành |
 | 4 · Hình ảnh | Nhận ra Hội An từ màu tường, mái ngói, ánh sáng và cảnh xa | Đề xuất |
 | 5 · Thiết bị và offline | Chơi bằng bàn phím hoặc cảm ứng, mở lại khi mất mạng | Đề xuất kiểm chứng trên máy thật |
 | 6 · Mở rộng tiếp theo | Đi xa hơn về Lê Lợi/chợ hoặc sang An Hội | Chờ chọn phạm vi sau khi lõi Hoàng Văn Thụ đạt |
@@ -52,8 +52,8 @@ Mục tiêu là giúp người chơi nhận ra từng khu vực bằng âm thanh
 
 ### Trình tự
 
-1. Chuẩn bị tiêu chí nghe thử theo [brief phương án A](qa/codex-brief-hoian-music-a-20261224.md). Trong lúc tạo nhạc còn tạm hoãn, chưa tải gói âm thanh hay thay đổi game vì nhạc.
-2. Khi anh cho tiếp tục, làm demo riêng 60–90 giây, lưu nguồn và quyền sử dụng. Anh nghe hai vòng liên tiếp để đánh giá âm lượng, độ thưa và điểm nối.
+1. Chuẩn bị tiêu chí nghe thử theo [brief phương án A](qa/codex-brief-hoian-music-a-20261224.md). Trước khi Phase 2 hoàn thành, chưa tải gói âm thanh, tạo nhạc hay thay đổi game vì âm thanh.
+2. Ngay khi Phase 2 hoàn thành, anh đã cho phép chuyển sang tạo Phase 3, không cần xin phép lại bước khởi động. Làm demo riêng 60–90 giây, lưu nguồn và quyền sử dụng. Anh nghe hai vòng liên tiếp để đánh giá âm lượng, độ thưa và điểm nối trước khi tích hợp.
 3. Sau khi anh duyệt demo, thử tích hợp nhạc/ambient theo tọa độ và kiểm chuyển vùng. Giọng bác lái đò là quyết định riêng, chưa tự động thuộc Phase 3.
 
 ### Các điểm kiểm tra đề xuất khi tích hợp

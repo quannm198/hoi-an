@@ -23,7 +23,7 @@
 
 1. **Phase 1 · Mở rộng một phần bản đồ:** dựng lưới đường tới Hoàng Văn Thụ, va chạm, ranh giới, lối về và điểm neo NPC/nhiệm vụ; chưa trang trí chi tiết.
 2. **Phase 2 · NPC/nhiệm vụ nhỏ:** đặt NPC và nhiệm vụ vào các điểm neo để kiểm chứng tương tác.
-3. **Phase 3 · Âm thanh:** phủ nhạc/ambient theo tọa độ lên lõi bản đồ và điểm NPC; tạo nhạc chỉ tiếp tục khi anh cho phép.
+3. **Phase 3 · Âm thanh:** anh đã cho phép chuyển sang tạo ngay khi Phase 2 hoàn thành; phủ nhạc/ambient theo tọa độ lên lõi bản đồ và điểm NPC, demo qua anh nghe duyệt trước khi tích hợp.
 4. **Phase 4 · Hình ảnh:** hoàn thiện hình ảnh một lần cho tuyến cũ và khu mới.
 5. **Phase 5 · Thiết bị/offline:** kiểm thiết bị thật, cảm ứng, FPS và mở lại offline.
 6. **Phase 6 · Mở rộng tiếp theo:** chỉ khi lõi trên đạt mới xét mở tiếp về Lê Lợi/chợ hoặc An Hội.

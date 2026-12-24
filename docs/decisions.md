@@ -38,8 +38,8 @@ Bỏ hai đề xuất tính năng dành cho người chơi gồm sưu tầm ký 
 
 ## D11 · Nghiệm thu tuyến chính
 
-Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Âm thanh theo D10 được chuyển xuống Phase 3 theo D12; giữ yêu cầu tạm hoãn tạo nhạc cho tới khi anh cho tiếp tục.
+Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Âm thanh theo D10 được chuyển xuống Phase 3 theo D12; chưa tạo nhạc/âm thanh trước khi Phase 2 hoàn thành.
 
 ## D12 · Thứ tự phase sau tuyến chính · 24/12/2026
 
-Anh chốt: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Thụ → Phase 2 NPC/nhiệm vụ nhỏ → Phase 3 âm thanh**, rồi mới tới hình ảnh, thiết bị/offline, mở rộng tiếp theo và bạn đồng hành. Phase 1 khoanh sẵn điểm neo để Phase 2 đặt NPC/nhiệm vụ; Phase 3 phủ âm thanh lên lõi bản đồ và điểm NPC đã có. Thứ tự này thay việc chọn A/B/C trong bản roadmap trước.
+Anh chốt: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Thụ → Phase 2 NPC/nhiệm vụ nhỏ → Phase 3 âm thanh**, rồi mới tới hình ảnh, thiết bị/offline, mở rộng tiếp theo và bạn đồng hành. Phase 1 khoanh sẵn điểm neo để Phase 2 đặt NPC/nhiệm vụ; Phase 3 phủ âm thanh lên lõi bản đồ và điểm NPC đã có. Thứ tự này thay việc chọn A/B/C trong bản roadmap trước. Anh cho phép chuyển sang tạo Phase 3 ngay khi Phase 2 hoàn thành, không cần xin phép lại bước khởi động; demo vẫn phải qua anh nghe duyệt trước khi tích hợp, và giọng bác lái đò vẫn là quyết định riêng.
