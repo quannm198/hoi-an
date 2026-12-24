@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Tên đợt và trạng thái | Mở rộng lõi phố cổ tới Hoàng Văn Thụ · anh chốt ranh giới ngày 24/12/2026 · thứ tự triển khai chi tiết chờ anh chốt tiếp |
+| Tên đợt và trạng thái | Mở rộng lõi phố cổ tới Hoàng Văn Thụ · anh chốt ranh giới và thứ tự ngày 24/12/2026 · Phase 1 của roadmap |
 | Mục tiêu người chơi | Từ tuyến bến → Chùa Cầu hiện tại, người chơi rẽ vào một lưới phố khép kín, nhận ra ba trục phố cổ, gặp NPC và làm nhiệm vụ nhỏ, rồi tự tìm đường về bến |
 | Phạm vi đã chốt | Đoạn Trần Phú, Nguyễn Thái Học và Bạch Đằng từ khu Chùa Cầu/kênh tới Hoàng Văn Thụ; hai đường ngang Châu Thượng Văn và Hoàng Văn Thụ nối cả ba trục |
 | Ranh giới và phần để sau | Tây: kênh/Chùa Cầu và dải Nguyễn Thị Minh Khai hiện tại, chưa mở rộng bờ tây. Bắc: mặt phố Trần Phú, Phan Châu Trinh chỉ làm cảnh nền. Nam: Bạch Đằng/bờ sông Hoài. Đông: dừng tại Hoàng Văn Thụ; Lê Lợi, Trần Quý Cáp, chợ Hội An, cầu An Hội và An Hội để đợt sau |
@@ -19,13 +19,14 @@
 - Nhiệm vụ nhỏ phải bỏ qua được mà vẫn hoàn thành tuyến chính; NPC không chắn lối và không chiếm tương tác E của bác lái đò.
 - Giữ offline sau lần tải đầu. Không thêm sưu tầm ký ức hoặc chụp ảnh. Tạo nhạc vẫn tạm hoãn theo roadmap; chưa tạo giọng bác lái đò.
 
-## Thứ tự đề xuất để anh chốt tiếp
+## Thứ tự đã chốt
 
-1. **Phase 5a greybox:** dựng lưới đường, va chạm, ranh giới, lối về và điểm neo NPC/nhiệm vụ; chưa trang trí chi tiết.
-2. **Phase 2:** đặt một NPC và một nhiệm vụ nhỏ vào điểm neo để kiểm chứng tương tác.
-3. **Phase 3:** hoàn thiện hình ảnh một lần cho tuyến cũ và khu mới.
-4. **Phase 4:** kiểm thiết bị thật, cảm ứng, FPS và offline.
-5. **Phase 5b:** chỉ khi lõi trên đạt mới xét mở tiếp về Lê Lợi/chợ hoặc An Hội.
+1. **Phase 1 · Mở rộng một phần bản đồ:** dựng lưới đường tới Hoàng Văn Thụ, va chạm, ranh giới, lối về và điểm neo NPC/nhiệm vụ; chưa trang trí chi tiết.
+2. **Phase 2 · NPC/nhiệm vụ nhỏ:** đặt NPC và nhiệm vụ vào các điểm neo để kiểm chứng tương tác.
+3. **Phase 3 · Âm thanh:** phủ nhạc/ambient theo tọa độ lên lõi bản đồ và điểm NPC; tạo nhạc chỉ tiếp tục khi anh cho phép.
+4. **Phase 4 · Hình ảnh:** hoàn thiện hình ảnh một lần cho tuyến cũ và khu mới.
+5. **Phase 5 · Thiết bị/offline:** kiểm thiết bị thật, cảm ứng, FPS và mở lại offline.
+6. **Phase 6 · Mở rộng tiếp theo:** chỉ khi lõi trên đạt mới xét mở tiếp về Lê Lợi/chợ hoặc An Hội.
 
 ## Tiêu chí nghiệm thu
 

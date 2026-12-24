@@ -22,7 +22,7 @@ Dựa vào ảnh Street View tháng 7/2021 anh gửi và [góc Chùa Cầu trong
 
 ## D08 · Mở rộng khu vực mô phỏng Hội An
 
-Cập nhật 22/12/2026. Phạm vi và thứ tự các đợt mở rộng chờ anh chốt. Ghi các đề xuất vào [backlog](backlog.md). Bờ tây Nguyễn Thị Minh Khai hiện chỉ có tuyến qua cầu và quay lại, chưa có định hướng mở rộng. Bác lái đò vẫn ở trên sông và là điểm người chơi có thể đến trò chuyện.
+Cập nhật 24/12/2026. Anh chốt đợt mở rộng đầu tiên tới Hoàng Văn Thụ: lõi chơi được gồm các đoạn Trần Phú, Nguyễn Thái Học và Bạch Đằng từ khu Chùa Cầu/kênh tới Hoàng Văn Thụ, nối bằng Châu Thượng Văn và Hoàng Văn Thụ. Bắc là mặt phố Trần Phú (Phan Châu Trinh chỉ làm cảnh nền), nam là Bạch Đằng/bờ sông Hoài, tây là kênh/Chùa Cầu và dải Nguyễn Thị Minh Khai hiện tại. Bờ tây chưa mở rộng. Lê Lợi, Trần Quý Cáp, chợ Hội An, cầu An Hội và An Hội để đợt sau. Chi tiết tại [brief mở rộng](expansion-hoang-van-thu-20261224.md). Bác lái đò vẫn ở trên sông và là điểm người chơi có thể đến trò chuyện.
 
 Khi bắt đầu đợt mở rộng, đối chiếu vị trí, các chỗ rẽ và lối nối đi bộ với bản đồ và ảnh đường phố. Giữ bố cục và thứ tự các mốc để người chơi nhận ra địa điểm. Khoảng cách trong game có thể rút gọn. Tiếp tục kiểm tra được hành trình bến sông → Chùa Cầu → Nguyễn Thị Minh Khai → quay lại trong một lượt chơi.
 
@@ -36,6 +36,10 @@ Anh chốt dùng âm thanh nền nhẹ nhàng. Các vị trí trong cảnh có �
 
 Bỏ hai đề xuất tính năng dành cho người chơi gồm sưu tầm ký ức và chụp ảnh. Tiếp tục ưu tiên rà soát và sửa lỗi bản hiện tại trước khi triển khai các phần đã chốt.
 
-## D11 · Chuyển sang giai đoạn 1
+## D11 · Nghiệm thu tuyến chính
 
-Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Bắt đầu [chuẩn bị âm thanh](roadmap.md) theo D10. Giữ yêu cầu tạm hoãn tạo nhạc.
+Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Âm thanh theo D10 được chuyển xuống Phase 3 theo D12; giữ yêu cầu tạm hoãn tạo nhạc cho tới khi anh cho tiếp tục.
+
+## D12 · Thứ tự phase sau tuyến chính · 24/12/2026
+
+Anh chốt: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Thụ → Phase 2 NPC/nhiệm vụ nhỏ → Phase 3 âm thanh**, rồi mới tới hình ảnh, thiết bị/offline, mở rộng tiếp theo và bạn đồng hành. Phase 1 khoanh sẵn điểm neo để Phase 2 đặt NPC/nhiệm vụ; Phase 3 phủ âm thanh lên lõi bản đồ và điểm NPC đã có. Thứ tự này thay việc chọn A/B/C trong bản roadmap trước.
