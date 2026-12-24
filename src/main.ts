@@ -4,7 +4,7 @@ import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
 import {rampLength,guide,bridgeView,route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
-import {follow} from './player/camera'
+import {follow,westQuayView} from './player/camera'
 import {Journey} from './story/journey'
 import lines from './story/ferryman.vi.json'
 import {offline} from './offline/register'
@@ -171,7 +171,7 @@ function begin(){
   const plantersYaw=Math.PI+Math.atan2(32.9-p.x,5.4-p.z)
   const delta=Math.atan2(Math.sin(plantersYaw-yaw),Math.cos(plantersYaw-yaw))
   const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered,turn,panorama)
-  if(input.manualLook && !inDialogue && !atTurn && !first && !covered){
+  if(input.manualLook && !inDialogue && !atTurn && !first && !covered && !westQuayView(p)){
    const look=new T.Vector3(-Math.sin(yaw),-Math.tan(pitch),-Math.cos(yaw))
    camera.lookAt(look.add(camera.position))
   }

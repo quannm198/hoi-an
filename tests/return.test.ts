@@ -41,3 +41,19 @@ test('feet clear the banner at the reported 95 degree ramp and deck positions',(
     assert.ok(y>-.65 && y<0,JSON.stringify({x,z,y}))
   }
 })
+
+test('west quay keeps avatar in frame at all three Muse stops and restores first person',()=>{
+  const camera=new PerspectiveCamera(62,1.6,.045,160)
+  for(const [x,z] of [[34.66,14.89],[32.9,9.53],[33,4.8]]){
+    const p=new Vector3(x,0,z)
+    const arm=follow(camera,p,85*Math.PI/180,0,false,cameraBounds)
+    assert.ok(arm>2.3,JSON.stringify({x,z,arm}))
+    camera.updateMatrixWorld()
+    for(const y of [0,1.8]){
+      const point=new Vector3(x,y,z).project(camera)
+      assert.ok(Math.abs(point.x)<.1 && point.y>-.68 && point.y<.8)
+    }
+    assert.equal(follow(camera,p,85*Math.PI/180,0,true,cameraBounds),0)
+    assert.deepEqual(camera.position.toArray(),[x,1.57,z])
+  }
+})

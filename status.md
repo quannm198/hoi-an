@@ -1,8 +1,22 @@
 # Trạng thái dự án Hội An
 
-## QA Chrome trên Windows · hoian-24589b2763e1e288
+## Camera bờ tây · hoian-4e8d4217c1428862
 
-Đã mở [game cục bộ](http://localhost:4193/?qa=1), xác nhận mã trên màn hình và gửi riêng tab game qua tiện ích Muse. Chờ kết quả giữ phím và QA hai dốc, tuyến bến → Chùa Cầu → Nguyễn Thị Minh Khai → cầu nhỏ → bến. Biên bản và brief tiếp tục lưu theo build trong `docs/qa/` trên GitHub.
+[Game cục bộ](http://localhost:4193/?qa=1) đã cập nhật. 8/8 kiểm thử tự động và build đạt. Chờ kiểm tra độc lập trên Chrome. Chưa đóng giai đoạn 0.
+
+Khi máy quay sát mặt nhà, khoảng lùi quá ngắn khiến game ẩn nhân vật. Đã cho camera góc 3 xoay dọc lối đi dưới mái hiên và giữ nhân vật ở giữa khung. Không đổi va chạm di chuyển, tuyến đường hay vị trí chậu. Hướng điều khiển giữ nguyên. Cần kiểm tra cảm giác xoay khi vào hàng chậu và rẽ ra cầu nhỏ.
+
+Ảnh Edge 800×500 tại vị trí cố định, hướng điều khiển 95°. Đây là kiểm tra từng khung hình, chưa phải lượt đi liên tục của Muse.
+
+| X / Z | Trước | Sau |
+|---|---|---|
+| 34,66 / 14,89 | [Góc tường](docs/qa/4e8d4217/before0.jpg) | [95°](docs/qa/4e8d4217/after0.jpg) |
+| 32,90 / 9,53 | [Hàng chậu](docs/qa/4e8d4217/before1.jpg) | [179°](docs/qa/4e8d4217/after1.jpg) |
+| 33,00 / 4,80 | [Gần cầu nhỏ](docs/qa/4e8d4217/before2.jpg) | [181°](docs/qa/4e8d4217/after2.jpg) |
+
+## Kết quả Muse · hoian-24589b2763e1e288
+
+[Biên bản](docs/qa/qa-hoian-24589b2763e1e288.md) và [brief](docs/qa/codex-brief-hoian-after-24589b2-20261223.md) đã đồng bộ từ GitHub. Muse hoàn tất lượt Chrome localhost trong khoảng 7 phút, không tải lại hay dùng Về đường đi. Đạt thoại E, mốc đến một lần, hai dốc, nhãn Nguyễn Thị Minh Khai và về bến qua cầu nhỏ tại X2,53 Z−0,29. Còn lỗi che nhân vật ở ba mốc trên. Chưa xác minh giữ phím vật lý, chưa thêm nhật ký phím. Hai clip chỉ tham chiếu nhịp máy và màu sắc, giữ kích thước tuyến trong game.
 
 ## Lượt Pages đã dừng · hoian-a6828241115c7dc7
 

@@ -24,7 +24,12 @@ const closeViews = [
  [1.85,0], [1.3,.95], [1.3,-.95], [.45,1.55], [.45,-1.55], [1.5,.45], [1.5,-.45],
 ] as const
 
+export function westQuayView(p:T.Vector3){
+ return p.x>=31.55 && p.x<=36 && p.z>=1.5 && p.z<15.29
+}
+
 export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:number,first:boolean,world:readonly T.Box3[],shoulder=0,covered=false,turn=0,panorama=0){
+ const quay=!first && !covered && !shoulder && westQuayView(p)
  eye.copy(p);eye.y+=1.57
  direction.set(-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))
  if(first){
@@ -37,7 +42,27 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  anchor.copy(p);anchor.y+=1.20
  const arm=2.9-.55*turn-1.6*panorama, lateral=shoulder+.95*turn
  offset.set(sin*arm+cos*lateral,covered?.24:.78-.24*turn,cos*arm-sin*lateral)
+ // Ease around the corner before reaching the first overhang.
+ if(quay && sin>.45){
+  const blend=T.MathUtils.smoothstep(sin,.45,.85)*(1-T.MathUtils.smoothstep(p.z,10.8,12.7))
+  const angle=Math.atan2(sin,cos)*(1-blend)
+  offset.set(Math.sin(angle)*arm+blend*T.MathUtils.clamp(32.94-p.x,-.32,.32),
+   .78-.28*blend,Math.cos(angle)*(arm-.25*blend))
+ }
  let limit=clearance(anchor,offset,world)
+ // Awnings prevent backing up across the quay. Slide along the
+ // street instead, staying below the lanterns and inside the palms.
+ if(quay && limit<2.35){
+  for(const sign of [1,-1]){
+   candidate.set(T.MathUtils.clamp(32.94-p.x,-.32,.32),.5,sign*2.65)
+   const available=clearance(anchor,candidate,world)
+   if(available>limit){
+    offset.copy(candidate)
+    limit=available
+   }
+   if(limit>=2.4)break
+  }
+ }
  if(limit<Math.min(1.65,arm-.1) && !shoulder){
   for(const [back,side] of closeViews){
    candidate.set(sin*back+cos*side,.20,cos*back-sin*side)
@@ -62,9 +87,10 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  }else{
   // Frame the avatar at the centre of the close view. The free camera keeps
   // a longer lead so landmarks near the horizon stay visible.
-  const lead=covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
+  const lead=quay?0:covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
   target.copy(anchor).addScaledVector(direction,lead)
   if(covered)target.y-=.38
+  if(quay)target.y-=.32
  }
  // Lift the shoulder camera onto the unobstructed eye line after the reveal.
  if(panorama>0){
