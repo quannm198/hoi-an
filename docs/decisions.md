@@ -38,4 +38,4 @@ Bỏ hai đề xuất tính năng dành cho người chơi gồm sưu tầm ký 
 
 ## D11 · Chuyển sang giai đoạn 1
 
-Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Bắt đầu [chuẩn bị âm thanh](phase-1.md) theo D10. Giữ yêu cầu tạm hoãn tạo nhạc.
+Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1428862.md). Hai điểm che khuất ngoài hướng đi chính được theo dõi trong backlog. Bắt đầu [chuẩn bị âm thanh](roadmap.md) theo D10. Giữ yêu cầu tạm hoãn tạo nhạc.

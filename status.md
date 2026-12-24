@@ -2,7 +2,7 @@
 
 ## Giai đoạn 1 · Chuẩn bị âm thanh
 
-Đã đóng giai đoạn 0 cho tuyến chính ở bản `hoian-4e8d4217c1428862`. Hai quan sát camera chuyển vào [backlog](docs/backlog.md). Xem [kế hoạch giai đoạn 1](docs/phase-1.md). Phần tạo nhạc vẫn tạm hoãn. Giữ nguyên bản chơi đã kiểm tra.
+Đã đóng giai đoạn 0 cho tuyến chính ở bản `hoian-4e8d4217c1428862`. Hai quan sát camera chuyển vào [backlog](docs/backlog.md). Xem [lộ trình toàn dự án](docs/roadmap.md). Phần tạo nhạc vẫn tạm hoãn. Giữ nguyên bản chơi đã kiểm tra.
 
 ## Camera bờ tây · hoian-4e8d4217c1428862
 

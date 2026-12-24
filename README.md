@@ -1,5 +1,7 @@
 # Hội An · Từ bến sông đến Chùa Cầu
 
+[Lộ trình dự án](docs/roadmap.md) · [Trạng thái](status.md)
+
 Điểm đầu nằm trên Nguyễn Thái Học, theo panorama Google tháng 7/2021 tại 15.8767796, 108.3261182, hướng 33.09°. Đi men bờ đông tới Chùa Cầu. Có thể qua cầu sang Nguyễn Thị Minh Khai rồi quay lại bằng bờ tây và cầu nhỏ. Chiều dài đường và kích thước nhà đã được rút gọn.
 
 **Chơi thử:** [Mở game](http://127.0.0.1:4174/). Di chuyển bằng phím mũi tên, kéo để nhìn và nhấn V để đổi góc. Bác lái đò ở bến sông là một điểm ghé tùy chọn.
