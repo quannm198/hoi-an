@@ -18,7 +18,8 @@ Nguồn: [biên bản QA độc lập](qa-hoian-c52962cff061c0ad.md). QA trong t
 2. **Hoàn thiện và chứng minh trục tới Hoàng Văn Thụ**
    - Bằng chứng: không thấy nhãn Hoàng Văn Thụ; ranh giới -X tại X-7.37 Z3.85 là tường nhà không dấu hiệu (i57). Trần Phú mới có biển/giao lộ, đi -X bị chặn/trượt về Bạch Đằng X5.37 Z5.91 → X2.80 Z4.22 (i95, i96).
    - Yêu cầu: nối rõ đoạn Trần Phú, Nguyễn Thái Học, Bạch Đằng tới Hoàng Văn Thụ; Châu Thượng Văn và Hoàng Văn Thụ là hai trục ngang đọc được bằng nhãn/giao lộ/dấu hiệu trong cảnh. Biên đông tại Hoàng Văn Thụ phải có dấu hiệu tự nhiên, không chỉ tường nhà.
-   - Nghiệm thu: đi vòng khép kín qua cả ba trục và hai đường ngang, chụp nhãn Hoàng Văn Thụ, giao lộ hai đầu và biên đông; quay về bến không reload/“Về đường đi”.
+   - **Quyết định bổ sung của anh ngày 27/12/2026:** thêm **Lê Lợi như đường cắt đơn giản** trong Phase 1, vì thứ tự thật dọc Trần Phú từ Chùa Cầu đi đông là Châu Thượng Văn (~84m) → Lê Lợi (~287m) → Hoàng Văn Thụ (~436m); muốn nối liên tục tới Hoàng Văn Thụ bắt buộc cắt qua Lê Lợi. Phạm vi Lê Lợi ở Phase 1 chỉ gồm giao lộ, nhãn đường và đoạn ngắn nối ba trục Trần Phú/Nguyễn Thái Học/Bạch Đằng — chưa trang trí, chưa NPC/nhiệm vụ. **Biên đông vẫn là Hoàng Văn Thụ**; chợ Hội An, Cầu An Hội và An Hội vẫn để đợt sau. Mục này thay cho ghi chú cũ “Lê Lợi để đợt sau” chỉ ở nghĩa đường cắt, không mở rộng biên.
+   - Nghiệm thu: đi vòng khép kín qua cả ba trục và các đường ngang Châu Thượng Văn, Lê Lợi, Hoàng Văn Thụ, chụp nhãn Lê Lợi, nhãn Hoàng Văn Thụ, giao lộ hai đầu và biên đông; quay về bến không reload/“Về đường đi”.
 
 3. **Camera thu cận cắt chân**
    - Bằng chứng: gần X38.03 Z15.08, X36.06 Z16.35 và đầu bắc hàng chậu X31.55–31.71 Z1.30–1.31.
