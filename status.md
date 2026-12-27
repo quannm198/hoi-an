@@ -2,6 +2,8 @@
 
 ## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
 
+**Chưa nghiệm thu** · [QA của Muse](docs/qa/qa-hoian-c52962cff061c0ad.md) trên Chrome localhost bản `hoian-c52962cff061c0ad` hoàn thành tuyến gốc không tải lại. Muse chưa xác nhận được tuyến tới Hoàng Văn Thụ. Ưu tiên kiểm tra camera tại giao lộ, khung chân và khả năng tự tìm đường. [Brief mới](docs/qa/codex-brief-hoian-after-c52962cf-20261226.md) bổ sung đường cắt Lê Lợi, chưa triển khai trong bản này. Xem [nhật ký thiết kế](docs/design-log.md) để phân biệt lựa chọn khi dựng với quyết định đã duyệt.
+
 Đã đóng Phase 0 cho tuyến chính ở bản `hoian-4e8d4217c1428862`. Anh chốt thứ tự mới ngày 24/12/2026: Phase 1 mở rộng lõi Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ, Phase 2 NPC/nhiệm vụ nhỏ, Phase 3 âm thanh. Xem [lộ trình toàn dự án](docs/roadmap.md) và [brief mở rộng](docs/expansion-hoang-van-thu-20261224.md). Anh đã cho phép chuyển sang tạo Phase 3 ngay khi Phase 2 hoàn thành; trước mốc đó chưa tạo nhạc/âm thanh. Giữ nguyên bản chơi đã kiểm tra cho tới khi có build Phase 1.
 
 ## Camera bờ tây · hoian-4e8d4217c1428862
