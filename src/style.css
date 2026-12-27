@@ -3,3 +3,10 @@
 #stick i{pointer-events:none}
 
 #cam-marker{position:absolute;inset:auto auto 27% 50%;width:18px;height:8px;transform:translateX(-50%);border:2px solid #ffe2a0;border-radius:50%;box-shadow:0 0 0 1px #303528;pointer-events:none}
+
+#place.junction strong{font-size:16px;max-width:180px;line-height:1.35}
+@media(max-width:650px){
+ #place.junction{top:64px;left:10px;padding:5px 8px}
+ #place.junction small{display:none}
+ #place.junction strong{font-size:14px;max-width:80vw}
+}

@@ -20,10 +20,6 @@ function clearance(anchor:T.Vector3,offset:T.Vector3,world:readonly T.Box3[]){
  return limit
 }
 
-const closeViews = [
- [1.85,0], [1.3,.95], [1.3,-.95], [.45,1.55], [.45,-1.55], [1.5,.45], [1.5,-.45],
-] as const
-
 export function westQuayView(p:T.Vector3){
  return p.x>=31.55 && p.x<=36 && p.z>=1.5 && p.z<15.29
 }
@@ -63,15 +59,16 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
    if(limit>=2.4)break
   }
  }
- if(limit<Math.min(1.65,arm-.1) && !shoulder){
-  for(const [back,side] of closeViews){
-   candidate.set(sin*back+cos*side,.20,cos*back-sin*side)
+ // Search both sides, including the open side of a concave street corner.
+ if(limit<2.15 && !shoulder && !turn && !panorama){
+  for(let i=1;i<=16 && limit<2.35;i++){
+   const angle=yaw+Math.ceil(i/2)*(i%2?1:-1)*Math.PI/8
+   candidate.set(Math.sin(angle)*2.65,.26,Math.cos(angle)*2.65)
    const available=clearance(anchor,candidate,world)
-   if(available>limit+.12){
+   if(available>limit+.08){
     offset.copy(candidate)
     limit=available
    }
-   if(limit>=1.65)break
   }
  }
 
@@ -87,9 +84,9 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  }else{
   // Frame the avatar at the centre of the close view. The free camera keeps
   // a longer lead so landmarks near the horizon stay visible.
-  const lead=quay?0:covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
+  const lead=quay||limit<2.15?0:covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
   target.copy(anchor).addScaledVector(direction,lead)
-  if(covered)target.y-=.38
+  if(covered || limit<2.15)target.y-=.38
   if(quay)target.y-=.32
  }
  // Lift the shoulder camera onto the unobstructed eye line after the reveal.

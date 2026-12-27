@@ -1,3 +1,4 @@
+import {buildDistrict} from './district.ts'
 import {deckEdges,deckHeight,deckHalfWidth,rampLength} from './route.ts'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -80,7 +81,7 @@ export function buildWorld(scene:T.Scene){
  box(-1.5,-.76,2,44,1.52,6.3,stone)
  box(-6,-.77,16,40,1.54,24,0xc2ac82)
  for(let i=0;i<430;i++){const x=rand()*49-20,z=rand()*5.5-.7;box(x,.012,z,.35+rand(),.013,.04,0x9e9079)}
- for(let i=-3;i<3;i++)house(i*5.7,7.65,5.55,[0xe1b654,0xc49951,0xf0cb81][(i+3)%3],i%2?1:2)
+
  // At the mouth, the riverside promenade turns inland along the east bank.
  const canalStart=parts.length, canalBlockers=blockers.length
  function quay(z:number){
@@ -97,8 +98,9 @@ export function buildWorld(scene:T.Scene){
  for(let i=0;i<6;i++){
    const x=27+i*5.65
    if(i===3)continue // Street openings at the two bridgeheads.
+   box(x+(i===2?-1.35:i===4?1.35:0),-.72,i===2||i===4?.45:1.85,5.49,1.45,4.36,stone)
    house(x+(i===2?-1.35:i===4?1.35:0),i===2||i===4?.45:1.85,5.45,[0xd6a956,0xe4bd69,0xc89c54][i%3],i%3===1?1:2)
-   if(i===0)continue // Keep the riverside approach open at the canal mouth.
+   if(i<3)continue // Keep the riverside approach open at the canal mouth.
    // The quay frontage is a row of plaster gables with recessed shutters.
    const h=[4.8,4.5,3.35,0,3.6,4.2][i], z=26.6
    const plaster=[0xe4b958,0xdca946,0xe5bd65][i%3]
@@ -126,12 +128,13 @@ export function buildWorld(scene:T.Scene){
  // outside the ochre corner house frame the view from Nguyen Thai Hoc.
  for(const z of [-3.2,25.2]){
    box(42,-.48,z,4.6,.96,17.5,stone)
-   for(const x of [37.8,47.3])house(x,z+(z<0?-4:5),4.8,0xd5a857,2)
+   for(const x of (z<0?[37.8,47.3]:[47.3]))house(x,z+(z<0?-4:5),4.8,0xd5a857,2)
  }
  for(let i=0;i<3;i++){
+   if(i===0)obstacle(30,23.47,3.6,1.42,.45)
    const r=1.42-i*.28,h=.15*(i+1)
-   box(30,h/2,24.18-r/2,2.9,h,r,0xaaa494)
-   for(const dx of [-1.45,1.45])
+   box(30,h/2,24.18-r/2,.76,h,r,0xaaa494)
+   for(const dx of [-.38,.38])
      put(new T.CylinderGeometry(r,r,h,24),0xaaa494,30+dx,h/2,24.18)
  }
  box(34,.45,23.93,3.55,.9,.34,0xd8a748)
@@ -141,7 +144,7 @@ export function buildWorld(scene:T.Scene){
    if(x<36 || Math.abs(x-42)<3.8)continue // Leave the opposite landing open.
    pot(x,6.12)
  }
- for(const x of [31,36,51]){
+ for(const x of [31,37.35,51]){
    obstacle(x+.1,22.55,.6,.57,2.7)
    const base=new T.Vector3(x,0,22.6)
    const fork=base.clone().add(new T.Vector3(.22,x===31?3.34:2.55,-.12))
@@ -186,7 +189,7 @@ export function buildWorld(scene:T.Scene){
  }
  box(50.75,-.72,34,42.5,1.4,21,0xb6a888)
  box(68,-.72,14,13,1.4,48,0xb6a888)
- for(let i=0;i<6;i++)house(35+i*5.5,37,5.35,[0xe3bf78,0xbda97b,0xc39c62][i%3],1+i%2)
+ for(let i=3;i<6;i++)house(35+i*5.5,37,5.35,0xdba95c,1+i%2)
  for(let i=0;i<6;i++)tree(60,7+i*3.6,3.8+(i%2))
  // Covered bridge: masonry piers, timber bays, pitched roof and lifted eaves.
  const bridgeStart=parts.length, bridgeBounds=blockers.length
@@ -315,6 +318,7 @@ export function buildWorld(scene:T.Scene){
    const corner=(x:number,z:number)=>new T.Vector3(x,x===edge?deckHeight:0,17+z)
    board(corner(left,-deckHalfWidth),corner(left,deckHalfWidth),corner(right,deckHalfWidth),corner(right,-deckHalfWidth),stone)
  }
+ for(let i=0;i<6;i++)box(18.5,.012,13.5+i*.65,.62,.024,.55,0xe0c998)
  // Low ochre quay wall screens the canal at the turn. Its end opens the view upstream.
  box(20.9,1.24,5.53,.38,2.48,1.36,0xcaa353)
  box(20.9,2.54,5.53,.49,.12,1.46,0x86715b)
@@ -330,15 +334,12 @@ export function buildWorld(scene:T.Scene){
    box(x,.32,z,w,.64,d,stone)
    box(x,.68,z,w+.05,.09,d+.05,dark)
  }
- // A planter across the blind alley reads as the end of the street.
- box(4.7,.31,16.875,.56,.62,1.9,stone)
- obstacle(4.7,16.875,.56,1.9,.62)
- for(const z of [16.25,16.875,17.5])oval(4.7,.76,z,.34,.34,.42,0x627942)
+ buildDistrict(scene,box,obstacle,house,lantern)
  // Paving leads into the centre of each portal from the adjoining quay.
  for(const x of [18.9,34.2]){
    for(let i=-2;i<=2;i++)box(x+i*.47,.046,17,.43,.035,2.35,0xb8aa95)
  }
- tree(-8,5.2,4.9);tree(10,6.1,3.8)
+ tree(-19,3.76,3.55);tree(-8,3.76,3.85)
  // Open clinker hull, built in transverse stations from stern to bow.
  const boatX=1.65, boatZ=-5.1
  for(let i=0;i<9;i++)box(-1.45+i*.29,-.31,-1.63,.28,.16,1.10,0x886345)
@@ -400,7 +401,7 @@ export function person(boatman=false){
  }
  const skin=0xc88f64, shirt=boatman?0x9c8062:0xe8d9ac
  for(const s of [-1,1]){
-   const leg=new T.Group();leg.position.set(s*.13,.77,0);group.add(leg);legs.push(leg)
+   const leg=new T.Group();leg.position.set(s*.15,.77,s*.075);group.add(leg);legs.push(leg)
    limb(leg,new T.CylinderGeometry(.115,.09,.62,7),boatman?0x53443b:0x376963,0,-.29,0)
    limb(leg,new T.BoxGeometry(.19,.12,.31),dark,0,-.66,-.045)
    const arm=limb(group,new T.CapsuleGeometry(.075,.41,2,6),skin,s*.275,1.03,0);arm.rotation.z=s*.07

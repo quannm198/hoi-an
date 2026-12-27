@@ -34,7 +34,7 @@ Mở lõi phố cổ chơi được gồm các đoạn **Trần Phú, Nguyễn T
 - Tây: kênh/Chùa Cầu và dải Nguyễn Thị Minh Khai hiện tại; chưa mở rộng bờ tây.
 - Bắc: mặt phố Trần Phú; Phan Châu Trinh chỉ làm cảnh nền.
 - Nam: Bạch Đằng và bờ sông Hoài.
-- Đông: dừng tại Hoàng Văn Thụ; Lê Lợi, Trần Quý Cáp, chợ Hội An, cầu An Hội và An Hội để Phase 6.
+- Đông: dừng tại Hoàng Văn Thụ. Lê Lợi nối ba trục trong Phase 1. Trang trí và nhiệm vụ Lê Lợi, Trần Quý Cáp, chợ Hội An, cầu An Hội và An Hội để Phase 6.
 - Dựng lưới đường, va chạm, ranh giới đọc được trong cảnh, lối quay về và điểm neo NPC/nhiệm vụ trước khi trang trí chi tiết.
 - Khoảng cách có thể nén, nhưng giữ thứ tự đường, mốc và hướng nhìn; đối chiếu bản đồ/Street View trước khi dựng.
 

@@ -1,6 +1,6 @@
 export const route = {spawn:[21,2], heading:33.09, ferryman:[1,-0.8], cornerA:[18,2], revealB:[18.8,8.9], entrance:[20,17]} as const
 // Riverfront, east quay, covered bridge, mouth crossing, west quay.
-const ground = [[-12,20.4,-.45,4.5],[16.2,21.1,0,34],[20.7,31.9,1.3,2.7],[31.6,33.0,1.5,33],[4,20.5,15.9,19],[31.55,36.0,12.8,21.2],[31.55,46,14.75,19.25],[15.8,21.4,12.8,21.2]]
+const ground = [[-35.8,16.3,-.45,19.95],[-12,20.4,-.45,4.5],[16.2,21.1,0,34],[20.7,31.9,1.3,2.7],[31.6,33.0,1.5,33],[4,20.5,15.9,19],[31.55,36.0,12.8,21.2],[31.55,46,14.75,19.25],[15.8,21.4,12.8,21.2]]
 export function walkable(x:number,z:number) {
   return floorHeight(x,z)>0 || ground.some(([l,r,n,s])=>x>=l && x<=r && z>=n && z<=s)
 }
@@ -82,6 +82,11 @@ export function travel(x:number,z:number,dx:number,dz:number,obstacles:readonly 
     const gapX=Math.max(min.x-px,0,px-max.x),gapZ=Math.max(min.z-pz,0,pz-max.z)
     return gapX*gapX+gapZ*gapZ<radius*radius
   })
+  // Slide toward the open end only on contact with the east rail.
+  if(!onDeck && x>=19.15 && x<=21.4 && z>14.6 && z<15.3 && dz>Math.abs(dx) && !clear(x,z+Math.max(.16,dz))){
+    dx=-speed
+    dz=Math.max(-speed,Math.min(0,14.76-z))
+  }
   if(clear(x+dx,z)) x+=dx
   if(clear(x,z+dz)) z+=dz
   return {x,z}

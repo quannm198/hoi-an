@@ -1,3 +1,4 @@
+import {districtName,districtGuide} from './world/district'
 import * as T from 'three'
 import './style.css'
 import {buildWorld,person} from './world/scene'
@@ -170,8 +171,9 @@ function begin(){
   const firstTurn=first && atTurn && previousLook===input.yaw ? 1-T.MathUtils.smoothstep(p.z,4.2,5.3):0
   const plantersYaw=Math.PI+Math.atan2(32.9-p.x,5.4-p.z)
   const delta=Math.atan2(Math.sin(plantersYaw-yaw),Math.cos(plantersYaw-yaw))
-  const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered,turn,panorama)
-  if(input.manualLook && !inDialogue && !atTurn && !first && !covered && !westQuayView(p)){
+  const streetView=!inDialogue && (p.x<15.8 || (p.x>=31.3 && p.z>=1.2) || (p.x<22 && p.z>=14 && !atTurn))
+  const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered||streetView,turn,panorama)
+  if(eyeDistance>=2.15 && input.manualLook && !inDialogue && !atTurn && !first && !covered && !streetView && !westQuayView(p)){
    const look=new T.Vector3(-Math.sin(yaw),-Math.tan(pitch),-Math.cos(yaw))
    camera.lookAt(look.add(camera.position))
   }
@@ -185,7 +187,7 @@ function begin(){
    view.lerp(new T.Vector3(Math.sin(bearing),.035,Math.cos(bearing)),panorama)
    camera.lookAt(view.add(eye))
   }
-  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&covered?62+30*(1-T.MathUtils.smoothstep(eyeDistance,1,2.6)):62
+  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?62+30*(1-T.MathUtils.smoothstep(eyeDistance,1,2.6)):62
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   player.group.visible=!first && eyeDistance>.95
   cameraMarker.hidden=first||inDialogue||player.group.visible
@@ -194,12 +196,16 @@ function begin(){
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
-  const place=deck?'Chùa Cầu':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học':'Bến sông'
+  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
   const placeText=el('place').querySelector('strong')!
-  if(placeText.textContent!==place)placeText.textContent=place
+  if(placeText.textContent!==place){
+   placeText.textContent=place
+   placeText.parentElement!.classList.toggle('junction',place.includes('·'))
+  }
   const arrived=journey.stage==='arrived'
   if(arrived && p.x>=deckEdges[1]+rampLength && acrossBridge)visitedWest=true
-  const [waypoint,message]=journey.stage==='exploring' ? [route.ferryman,'Gặp bác lái đò ở bến sông'] : guide(p.x,p.z,arrived,visitedWest)
+  const [waypoint,instruction]=districtGuide(p.x,p.z,journey.stage==='guided'||(arrived&&!visitedWest)) ?? (journey.stage==='exploring' ? [route.ferryman,'Gặp bác lái đò ở bến sông'] : guide(p.x,p.z,arrived,visitedWest))
+  const message=journey.stage==='exploring'?'Gặp bác lái đò ở bến sông':instruction
   const bearing=Math.atan2(waypoint[0]-p.x,waypoint[1]-p.z)-input.yaw-Math.PI
   const towardBoat=['↑','↗','→','↘','↓','↙','←','↖'][((Math.round(-bearing/(Math.PI/4))%8)+8)%8]
   const hint=modal||(near&&arrived)?'':atBridge&&journey.stage==='exploring'?'Bác lái đò ở bến sông có chuyện muốn kể.':message+' '+towardBoat

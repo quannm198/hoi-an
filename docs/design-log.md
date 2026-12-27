@@ -28,3 +28,18 @@ Ghi hồi cứu từ mã và ảnh thử. [Brief](expansion-hoang-van-thu-202612
 - **TK01, TK04, TK09 · Cần xem lại.** Kiểm thử theo tọa độ tới được sáu nút giao, nhưng Muse chưa tìm được Hoàng Văn Thụ qua chỉ dẫn trong game. Cần kiểm riêng khả năng tự tìm đường.
 - **TK02, TK03 · Cần xem lại.** Muse thấy mặt đường Châu Thượng Văn giống ván cầu, cửa và cửa sổ thiếu chiều sâu.
 - **TK07 · Chưa đạt.** Nhân vật mất sau tường ở X9,66 Z4,38, camera 33°. Khung gần còn cắt chân ở dốc tây và đầu hàng chậu.
+
+## 27/12/2026 · Sửa theo brief Muse c52962cf
+
+Anh duyệt Lê Lợi nối ba trục và giữ biên Hoàng Văn Thụ. Các lựa chọn dưới đây do Codex tự đưa ra, chờ kiểm tra.
+
+- TK10 · Giữ tâm Lê Lợi tại X −15,2 của cửa đóng cũ. Chia lại hai dãy nhà, chừa lòng đường 4 đơn vị. Dùng biển xanh viền vàng ở chín nút, ghi hướng đi đông trên mặt biển nhìn từ phía cầu và tên phố ở cổng cuối để dễ nhận ra biên. Kiểm tra cả hai chiều.
+- TK11 · Khi tường hoặc cột sát lưng, tìm góc trống gần hướng cũ, hạ tâm khung về thân người ở bờ tây. Rủi ro đổi hướng đột ngột. Kiểm tại mốc Muse và khi lùi.
+- TK12 · Dùng đá sáng lát so le để phân biệt với cầu, gờ cửa và bậu nổi để bắt sáng, móng đá dưới nhà, chân nhân vật đứng hơi lệch. Kiểm ở góc nghiêng và sát bậc.
+- TK13 · Giữ câu nhiệm vụ trước thoại, chỉ thay hướng mũi tên theo ngã rẽ. Dùng đá lát dẫn tới chân dốc đông và cho trượt dọc mép khi tiến vào lan can. Kiểm đi dọc phố, vào cầu và quay về.
+- TK14 · Bỏ hộp va chạm bậc dài 4,9 vì chặn lượt về tại X15,61 Z2,35. Thu cả bậc cong còn 3,6 và chừa dải đi lệch trên Bạch Đằng. Kiểm lại bằng test lượt về.
+- TK15 · Ảnh le-nguyen-v của bản 0bad2e1e cho thấy còn nền trơn giữa hai dãy mới. Áp cùng dải đá của hai đường ngang để dễ đọc hướng nối. Giữ Lê Lợi ở mức đường cắt.
+
+### Kiểm tra trước bàn giao · hoian-3a588c81f21a8e7d
+
+12/12 test đạt. TK10, TK13–15 đi được cả chín nút và về X2 Z−0,04 bằng Playwright offline, nút trò chuyện hiện lại. TK11 ở X9,66 Z4,38 hướng 33° trước sửa khoảng cách camera bằng 0, sau sửa khoảng 2,66. Test chiếu đầu và chân trong khung tại tám vị trí × năm hướng. Chưa xác nhận che khuất thực tế, độ mượt khi quay, tự tìm đường và hình ảnh TK12. Chờ Muse đánh giá độc lập trên Chrome.
