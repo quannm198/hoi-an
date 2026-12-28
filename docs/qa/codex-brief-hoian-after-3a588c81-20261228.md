@@ -23,10 +23,9 @@ Nguồn: [biên bản QA độc lập Phase 1](qa-hoian-3a588c81f21a8e7d.md). QA
    - Yêu cầu: lối vào tự nhiên từ bờ kênh, hết mép đá chờm kênh/kẹt góc lan can, dốc khớp sàn, dấu hiệu dẫn vào rõ.
    - Nghiệm thu: vào cổng đông bằng hướng tự nhiên, chân trên lối/dốc, không kẹt, ảnh tại X21.39 Z14.87.
 
-3. **Biên đông Hoàng Văn Thụ**
-   - Bằng chứng: i73 X39.23 Z16.78, nhân vật 213°, camera 95°, góc 3: tường nhà vàng trơn, không biển/dấu hiệu ranh giới, móng lơ.
-   - Yêu cầu: dấu hiệu ranh giới đọc được trong cảnh tại Hoàng Văn Thụ, hết tường nhà trơn/móng lơ; không mở biên qua chợ/An Hội.
-   - Nghiệm thu: chụp biên đông và nhãn Hoàng Văn Thụ, người chơi mới đọc được đây là biên.
+3. **Biên đông Hoàng Văn Thụ — not_tested, chưa phải lỗi**
+   - Đính chính 28/12: đông là −X, Hoàng Văn Thụ X−33, biển cuối X−35.55, ba giao lộ Z2/10.5/17.5 (Codex đối chiếu mã nguồn). Lượt QA 3a588c81 không có ảnh tọa độ X âm nào; i73 X+39.23 Z16.78 là bờ tây Nguyễn Thị Minh Khai. Rút kết luận FAIL biên đông trước đó.
+   - Nghiệm thu vòng sau: chụp biên đông/nhãn Hoàng Văn Thụ tại X−33 và biển cuối X−35.55 ở Z2/10.5/17.5 với readout X âm, người chơi mới đọc được đây là biên; không mở biên qua chợ/An Hội.
 
 ## P1 — chân và che khuất góc 3
 
@@ -46,10 +45,12 @@ Nguồn: [biên bản QA độc lập Phase 1](qa-hoian-3a588c81f21a8e7d.md). QA
 7. Cửa/cửa sổ tối phẳng khắp nơi: tăng độ sâu/chi tiết tối thiểu.
 8. Móng nhà đầu tây Chùa Cầu hở/lơ trên mặt nước, trụ cổng hở đáy (i82/i83): bổ sung móng/kè chạm nước hợp lý.
 9. Que gỗ lạ nổi trên kênh (i55/i81): kiểm tra vật thể thừa.
-10. Ngõ Lê Lợi bị nhà/bậc chặn, không biển ngõ (i86/i87): hoặc mở rõ hoặc dấu hiệu ngõ cụt tự nhiên.
+10. Ngõ Lê Lợi X−15.2: not_tested (i86/i87 không ghi tọa độ, không có bằng chứng X âm) — vòng sau chụp readout tại X−15.2 rồi mới kết luận mở rõ hay ngõ cụt.
 
 ## not_tested cần đóng ở vòng phù hợp
 
 - Giữ phím vật lý thật/giữ đồng thời: QA chỉ gửi burst mô phỏng. Đề xuất Codex thêm QA key-log ghi tổ hợp phím giữ, tọa độ và hướng theo thời gian; hoặc anh tự giữ phím tại điểm kiểm với ảnh/readout trước–sau.
 - Âm thanh: chờ Phase 3 sau Phase 2.
 - Commit hiển thị UI, mobile/offline/FPS/UniKey, qua Chùa Cầu trước thoại: chưa kiểm trong lượt này.
+
+- Biên đông Hoàng Văn Thụ X−33/biển cuối X−35.55 và ngõ Lê Lợi X−15.2: not_tested trong lượt 3a588c81, chờ bản mới QA với ảnh X âm.
