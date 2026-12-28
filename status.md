@@ -2,7 +2,16 @@
 
 ## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
 
-**Đã gửi Muse QA, chưa nghiệm thu** · 27/12/2026 · `hoian-3a588c81f21a8e7d` · [4b26a38](https://github.com/quannm198/hoi-an/commit/4b26a38). Đã đối chiếu mã bản trên [Chrome localhost](http://localhost:4193/?qa=1) và gửi phiếu qua Muse. Chrome còn hiện nút cho phép điều khiển tab. Chưa xác nhận Muse đã bắt đầu. Dừng sau bàn giao, không hẹn giờ.
+**Đã gửi Muse QA, chưa nghiệm thu** · 28/12/2026 · `hoian-d8454900b5eeb4a7` · [c349ee7](https://github.com/quannm198/hoi-an/commit/c349ee7). Đã xác nhận đúng mã trên màn đầu [localhost](http://localhost:4193/?qa=1) trong app Codex, gửi yêu cầu qua tab Muse. Chưa xác nhận Muse điều khiển được tab. Không hẹn giờ.
+
+- [Muse đính chính](docs/qa/codex-brief-hoian-after-3a588c81-20261228.md) i73 X+39,23 thuộc bờ tây. Lượt trước thiếu ảnh X âm, chưa kiểm chứng Hoàng Văn Thụ và Lê Lợi.
+- Đã sửa HUD theo chặng, dự báo phím có xét va chạm, lối chéo cổng đông, lát dốc, camera tránh tiền cảnh, dáng chân, nhãn, biển và chi tiết phố. Xem [nhật ký](docs/design-log.md).
+- Build và 15/15 test đạt. Playwright Edge offline chạy tuyến cũ và lượt qua chín nút về bến X2 Z−0,04. [Ảnh hai góc](docs/qa/d8454900) tại X−15,2 và X−33. Đây là kiểm tra của Codex.
+- Đã yêu cầu Muse đi về không tải lại, không dùng Về đường đi, kiểm đủ mốc đã đạt, phím HUD, i58, ảnh biển ba trục, camera và che chân. Chờ tọa độ vật nghi nổi i55/i81 trước khi kết luận.
+
+### Lượt trước · 27/12/2026
+
+**Đã có [QA của Muse](docs/qa/qa-hoian-3a588c81f21a8e7d.md)** · 27/12/2026 · `hoian-3a588c81f21a8e7d` · [4b26a38](https://github.com/quannm198/hoi-an/commit/4b26a38). Đã đối chiếu mã bản trên [Chrome localhost](http://localhost:4193/?qa=1) và gửi phiếu qua Muse. Chrome còn hiện nút cho phép điều khiển tab. Chưa xác nhận Muse đã bắt đầu. Dừng sau bàn giao, không hẹn giờ.
 
 - Theo [brief Muse](docs/qa/codex-brief-hoian-after-c52962cf-20261226.md) và [QA trước](docs/qa/qa-hoian-c52962cff061c0ad.md), sửa camera góc 3 ở góc hẹp và bờ tây, lối sát lan can đông, HUD trước thoại, bậc, nền nhà, cửa, dáng đứng. Mở Lê Lợi nối ba phố, biển thông tới Hoàng Văn Thụ. Xem [nhật ký thiết kế](docs/design-log.md).
 - Build và 12/12 test đạt. Playwright Edge offline bản trên đi chín nút, qua cầu, quay về X2 Z−0,04, hiện nút thoại. Nạp lại để kiểm cache trước khi bắt đầu, không tải lại trong lượt. Ảnh cục bộ ở `test-results/district`. Kiểm tra phép chiếu không thay thế đánh giá che khuất thực tế.
