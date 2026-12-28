@@ -4,7 +4,7 @@ import {Scene,PerspectiveCamera,Vector3} from 'three'
 import {buildWorld} from '../src/world/scene.ts'
 import {travel,walkable} from '../src/world/route.ts'
 import {anchors,districtName} from '../src/world/district.ts'
-import {follow} from '../src/player/camera.ts'
+import {closeFov,follow} from '../src/player/camera.ts'
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},strokeRect(){},fillText(){}})})}
 const {blockers,cameraBounds}=buildWorld(new Scene())
 test('three axes and three connectors in both directions with room to turn',()=>{
@@ -35,12 +35,14 @@ test('district landmarks, labels and boundaries',()=>{
 })
 
 test('Muse street corners keep feet and head in frame',()=>{
- for(const [x,z] of [[9.66,4.38],[38.03,15.08],[36.06,16.35],[31.55,1.3],[31.71,1.31],[34.59,14.76],[32.94,9.58],[33,4.59]]){
-  for(const heading of [0,33,90,180,270]){
+ for(const [x,z] of [[33.64,9.23],[32.41,5.72],[31.85,7.31],[31.96,3.89],[26.03,1.42],[17.96,.32],[9.66,4.38],[38.03,15.08],[36.06,16.35],[31.55,1.3],[31.71,1.31],[34.59,14.76],[32.94,9.58],[33,4.59]]){
+  for(const heading of [0,33,90,180,242,270]){
    const camera=new PerspectiveCamera(62,1.6,.045,160)
    const p=new Vector3(x,0,z)
    const arm=follow(camera,p,Math.PI-heading*Math.PI/180,0,false,cameraBounds,0,true)
    assert.ok(arm>.95,JSON.stringify({x,z,heading,arm}))
+   camera.fov=closeFov(arm)
+   camera.updateProjectionMatrix()
    camera.updateMatrixWorld()
    for(const y of [0,1.8])for(const dx of [-.2,.2]){
     const v=new Vector3(x+dx,y,z).project(camera)
@@ -77,7 +79,8 @@ test('follow HUD keys from the reported wall and all nine junctions',()=>{
 
 test('i58 diagonal input at heading 303 clears the east post',()=>{
  let p={x:21.4,z:14.78}
- for(let i=0;i<95;i++)p=travel(p.x,p.z,.05,.033,blockers,1)
+ const heading=303*Math.PI/180
+ for(let i=0;i<95;i++)p=travel(p.x,p.z,-Math.sin(heading)*.06,Math.cos(heading)*.06,blockers,1)
  assert.ok(p.x>=19.64 && Math.abs(p.z-17)<1.5,JSON.stringify(p))
 })
 test('return prompts route through the small crossing',()=>{

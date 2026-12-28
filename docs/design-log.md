@@ -59,3 +59,20 @@ Muse yêu cầu sửa HUD, hướng đi, cổng đông và góc 3. Giữ các c�
 ### Kết quả · hoian-d8454900b5eeb4a7
 
 Muse đã đính chính i73 là bờ tây và rút kết luận về ngõ Lê Lợi do thiếu ảnh X âm (502d270). 15/15 test đạt, gồm các chặng bám phím HUD, i58 và kiểm khung tại tám điểm. Playwright Edge offline đi qua chín giao lộ, qua cầu rồi về bến, kiểm riêng tuyến cũ hai góc. [Ảnh hai góc ở Lê Lợi và Hoàng Văn Thụ](qa/d8454900) chụp bằng Playwright. Chữ trên biển đọc được từ X−33. Chờ Muse kiểm độc lập che khuất khi đi, chân, móng và vật nghi nổi i55/i81. Chưa đủ dữ liệu xác định vật này, giữ nguyên mái chèo bác lái đò.
+
+## 28/12/2026 · Brief d8454900
+
+Muse yêu cầu giữ tuyến chính, giảm che khuất và kiểm dốc đông. Các lựa chọn của Codex đang thử:
+
+- TK23 · Đặt máy dọc lối khi đi giữa hàng chậu và dọc trục cầu nhỏ trong phạm vi lan can. Ưu tiên thấy cả đầu lẫn chân. Hướng phím giữ nguyên. So sánh ảnh dựng lại và kiểm cả hai chiều.
+- TK24 · Thu tán cọ, dời chậu về mép kè, giữ số chậu và nhịp cũ để cảnh hé mái vẫn nhận ra. Bổ sung độ sâu cửa bằng chớp nan và bậu, dùng đá lát ngắn thay các vệt dài. Kiểm ảnh cận cảnh.
+- TK25 · Tách kiểm tra đặt máy tại mốc báo lỗi trên máy chủ thử khỏi lượt chơi thật. Tọa độ nằm ngoài lối đi cần kiểm thêm điểm gần nhất tới được bằng phím.
+- TK26 · Ảnh ban đầu i57–i59 cho thấy camera tự chuyển sát mắt, i60–i61 bị cắt chân. Bản thử 1 khắc phục nhưng ở mép dốc tây cũ mất căn giữa. Giữ căn giữa suốt bờ tây, chỉ ép máy dọc đường trong phạm vi chậu. Xóa các thanh trang trí rải ngẫu nhiên vượt khỏi bến, khép đầu hàng đá so le.
+- TK27 · X9,66 Z4,38 đặt hướng 33° nhưng máy tự né thành 287°. Dời cột biển vào phía trong nút Bạch Đằng và thu mặt tiền sát góc để giữ hướng 33°. Biển chỉ Nguyễn Thái Học đặt trên cột sẵn có. Khi đứng nghiêng dùng khớp hông thay cho dịch cả chân.
+- TK28 · Lượt A3/W8 qua cả hai phía nhưng kéo 76 px ở phố tây làm máy quay 86° thay vì khoảng 26°. Khi đủ chỗ giữ trọn người bằng khung cận, cho máy thu ngắn theo hướng kéo trước khi đổi góc. Kiểm lại hai lần kéo và các điểm cũ sát tường.
+
+### Kết quả · hoian-c5f315a8503acaa5
+
+TK23–28 đã thử trên Edge. Bản đầu ở i57, i58, i59 ẩn nhân vật, i60 và i61 cắt chân. [Ảnh sau sửa](qa/c5f315a8) thấy đầu và chân tại các mốc này. Hướng máy tự đổi trong đoạn hẹp, cần Muse đánh giá khi đi liên tục. Ở X9,66 Z4,38 máy giữ 33°. Sau chỉnh khung cận phố tây, cả hai lượt kéo 76 px và 200 px đạt. Đã dùng cùng công thức FOV của game trong kiểm thử phép chiếu.
+
+Ảnh i*, walk, corner, east và chau do tests/camera-probes.mjs đặt tư thế trên máy chủ thử, không chứng minh người chơi tự đi được đến mọi tọa độ. Riêng X33,64 Z9,23 vượt mép đi bộ X33, có thêm ảnh walk tại X32,63. Thử phím A từ X21,40 Z14,78, hướng nhân vật 303° lên sàn X20,73 Z17,00 Y0,19. Ảnh corner-first/third, edge-* và chau-nguyen* thuộc các lượt Playwright trên bản đóng gói. Chờ Muse kiểm chất lượng khi di chuyển, các chi tiết móng, vệt gỗ và che khuất còn sót.

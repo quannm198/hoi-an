@@ -33,12 +33,13 @@ export function buildWorld(scene:T.Scene){
    const leaves=parts.length
    for(let j=0;j<8;j++){
      const angle=j*Math.PI/4
-     put(new T.SphereGeometry(1,6,4).scale(.63,.09,.17),0x70854c,x+Math.cos(angle)*.38,1.4,z+Math.sin(angle)*.38,0,-angle,-.19)
+     put(new T.SphereGeometry(1,6,4).scale(.35,.085,.14),0x70854c,x+Math.cos(angle)*.22,1.36,z+Math.sin(angle)*.22,0,-angle,-.19)
    }
    cameraPieces.push(...parts.slice(leaves))
  }
  function lantern(x:number,y:number,z:number,c=0xb44229){
    box(x,y+.5,z,.03,.7,.03,dark);oval(x,y,z,.26,.35,.26,c)
+   cameraPieces.push(parts[parts.length-1])
    box(x,y-.35,z,.17,.07,.17,0xcd963d);box(x,y-.48,z,.034,.23,.034,0xd39845)
  }
  function house(x:number,z:number,w:number,c:number,floors:number){
@@ -48,6 +49,7 @@ export function buildWorld(scene:T.Scene){
    for(const dx of [-w*.31,0,w*.31]){
      box(x+dx,1.02,front+.06,w*.22,1.9,.14,dark)
      for(let j=-2;j<=2;j++)box(x+dx+j*w*.034,1.05,front+.16,.045,1.74,.06,wood)
+     box(x+dx,1.63,front+.21,w*.235,.09,.1,0xb28356)
      if(floors>1){box(x+dx,3.27,front+.05,1.02,1.48,.12,dark)
        for(const sign of [-1,1])box(x+dx+sign*.62,3.27,front+.12,.25,1.48,.08,0x54604c)}
    }
@@ -64,7 +66,7 @@ export function buildWorld(scene:T.Scene){
    }
    box(x,2.18,front+.44,w,.14,1.05,wood,.13)
    cameraPieces.push(parts[parts.length-1])
-   lantern(x+w*.34,1.98,front+.85)
+   lantern(x+w*.26,2.06,front+.65)
  }
  function tree(x:number,z:number,h:number){
    obstacle(x,z,.44,.48,h*.86)
@@ -82,13 +84,13 @@ export function buildWorld(scene:T.Scene){
  for(let i=-6;i<7;i+=3)tree(i*5,-24.9,3.7)
  box(-1.5,-.76,2,44,1.52,6.3,stone)
  box(-6,-.77,16,40,1.54,24,0xc2ac82)
- for(let i=0;i<430;i++){const x=rand()*49-20,z=rand()*5.5-.7;box(x,.012,z,.35+rand(),.013,.04,0x9e9079)}
+
 
  // At the mouth, the riverside promenade turns inland along the east bank.
  const canalStart=parts.length, canalBlockers=blockers.length
  function quay(z:number){
-   box(42,-.79,z,40,1.58,6,stone)
-   if(z<12)box(42,-.77,-3.1,40,1.54,8.1,stone)
+   box(42.3,-.85,z,41.8,1.7,6,stone)
+   if(z<12)box(42.3,-.77,-3.1,41.8,1.54,8.1,stone)
    const edge=z<12?z+3:z-3
    const face=edge+(z<12?.035:-.035)
    for(let row=0;row<4;row++)for(let j=0;j<34;j++){
@@ -130,7 +132,7 @@ export function buildWorld(scene:T.Scene){
  // Paved streets continue behind both bridgeheads. The steps and tree
  // outside the ochre corner house frame the view from Nguyen Thai Hoc.
  for(const z of [-3.2,25.2]){
-   box(42,-.48,z,4.6,.96,17.5,stone)
+   box(42,-.81,z,4.6,1.62,17.5,stone)
    for(const x of (z<0?[37.8,47.3]:[47.3]))house(x,z+(z<0?-4:5),4.8,0xd5a857,2)
  }
  for(let i=0;i<3;i++){
@@ -186,6 +188,7 @@ export function buildWorld(scene:T.Scene){
  // A short crossing at the canal mouth gives the same transverse view as
  // the Street View reference; the playable route continues on the right quay.
  box(27,-.11,11.65,2.2,.22,11.9,stone)
+ for(const z of [6.8,16.5])box(27,-.81,z,2.25,1.6,.71,stone)
  for(const x of [25.97,28.03]){
    obstacle(x,11.55,.09,9.65,.85)
    box(x,.8,11.55,.09,.1,9.65,0x4c5653)
@@ -207,7 +210,7 @@ export function buildWorld(scene:T.Scene){
  box(32,.0,18,19,.38,3.7,wood)
  for(let i=0;i<9;i++){
    const x=23.6+i*2.12
-   if(i%2===0)box(x,-.79,18,1.06,1.7,3.9,0x898573)
+   if(i%2===0)box(x,-.91,18,1.06,1.86,3.9,0x898573)
    for(const side of [-1,1]){
      const postOffset=1.80
      obstacle(x,18+side*postOffset,.22,.22,3)
@@ -326,6 +329,9 @@ export function buildWorld(scene:T.Scene){
  box(20.5,-.76,14.12,2.9,1.52,2.5,stone)
  for(let i=0;i<7;i++)box(18.46,.042,12.9+i*.64,.78,.012,.59,0xe0c998)
  for(let i=0;i<4;i++)box(19.15+i*.64,.042,14.1,.59,.012,.78,0xe0c998)
+ // Paved turn and the entrance share a continuous stone base.
+ box(19.22,-.78,17,.86,1.56,deckHalfWidth*2,stone)
+ box(33.74,-.78,17,.86,1.56,deckHalfWidth*2,stone)
  // Low ochre quay wall screens the canal at the turn. Its end opens the view upstream.
  box(20.9,1.24,5.53,.38,2.48,1.36,0xcaa353)
  box(20.9,2.54,5.53,.49,.12,1.46,0x86715b)
@@ -334,8 +340,9 @@ export function buildWorld(scene:T.Scene){
  box(20.49,1.45,5.85,.95,2.9,.32,0xcaa353)
  box(20.49,2.96,5.85,1.02,.12,.40,0x86715b)
  obstacle(20.49,5.85,1.02,.40,3.02)
- // Three planters on the opposite stone quay, between the crossing and shrine.
- for(const z of [3.8,5.4,7,8.6,10.2])pot(31.65,z)
+ // Recess the pots onto their own masonry ledge outside the walking lane.
+ box(31.06,-.71,7,1,1.45,7.58,stone)
+ for(const z of [3.8,5.4,7,8.6,10.2])pot(31.02,z)
  // Mark the two closed sides of the recessed corner off Tran Phu.
  for(const [x,z,w,d] of [[15.74,20.1,.12,2.2],[16,21.26,.64,.12]]){
    box(x,.32,z,w,.64,d,stone)
@@ -422,7 +429,7 @@ export function person(boatman=false){
  }
  const skin=0xc88f64, shirt=boatman?0x9c8062:0xe8d9ac
  for(const s of [-1,1]){
-   const leg=new T.Group();leg.position.set(s*.15,.77,s*.075);group.add(leg);legs.push(leg)
+   const leg=new T.Group();leg.position.set(s*.15,.77,s*.045);group.add(leg);legs.push(leg)
    limb(leg,new T.CylinderGeometry(.115,.09,.62,7),boatman?0x53443b:0x376963,0,-.29,0)
    limb(leg,new T.BoxGeometry(.19,.12,.31),dark,0,-.66,-.045)
    const arm=limb(group,new T.CapsuleGeometry(.075,.41,2,6),skin,s*.275,1.03,0);arm.rotation.z=s*.07

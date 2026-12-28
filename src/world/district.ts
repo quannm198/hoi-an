@@ -25,7 +25,10 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
  box(-10,-.61,10,54,1.2,23,stone)
  for(const [z,color] of [[2,0xc7b69c],[10.5,0xae9783],[17.5,0xb68a65]]){
   box(-10,.002,z,51,.014,3.7,color)
-  for(const side of [-1,1])box(-10,.013,z+side*1.72,51,.01,.065,0xeee0bd)
+  if(z>2)for(let j=0;j<4;j++)for(let i=0;i<51;i++){
+   const shade=[0xb9aa92,0xc6b69c,0xbbaa95,0xbeaf99][(i+3*j)%4]
+   box(i-35+(j%2)*.4,.013,z+(j-1.5)*.87,.983,.006,.854,shade)
+  }
  }
  for(const x of [streets.chau,streets.le,streets.hoang]){
   box(x,.018,9.5,4,.012,19,0x676e68)
@@ -41,13 +44,16 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   for(const dx of [-.29,0,.29]){
    box(x+w*dx,1.05,z-2.12,w*.24,2.1,.09,wood)
    box(x+w*dx,1.13,z-2.18,w*.19,1.8,.04,0x342f29)
+   for(let j=-2;j<=2;j++)box(x+w*dx+j*w*.034,1.38,z-2.225,.05,1.15,.08,0x996540)
+   box(x+w*dx,.72,z-2.235,w*.21,.12,.12,0xd6a567)
+   box(x+w*dx,.38,z-2.22,w*.17,.49,.1,0x795039)
    for(const side of [-1,1])box(x+w*dx+side*w*.10,1.04,z-2.25,.08,2.08,.21,0x925a36)
    if(floors===2)for(let j=-2;j<=2;j++)box(x+w*dx,3.45+j*.2,z-2.22,.82,.07,.12,0x76846c)
    if(floors===2)box(x+w*dx,2.81,z-2.23,1,.11,.32,stone)
    if(floors===2)box(x+w*dx,3.45,z-2.14,.84,1.24,.09,0x48534b)
   }
   box(x,2.29,z-2.32,w,.14,.67,wood)
-  lantern(x-w*.32,1.91,z-2.63)
+  lantern(x,2.05,z-2.46)
  }
  for(const [left,right,count] of [[-30.37,streets.le-2.5,3],[streets.le+2.5,4.97,4]]){
   const w=(right-left)/count
@@ -57,7 +63,7 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
    row(x,13.9,w-.02,i+2)
   }
  }
- for(const z of [6.35,13.9])row(11.96,z,3.78,3)
+ for(const z of [6.35,13.9])row(12.14,z,3.42,3)
  for(let i=0;i<9;i++)row(-32.7+i*5.6,21.98,5.59,i+1)
  // East edge: closed wooden screens set between masonry piers.
  box(-36,1.22,9.4,.45,2.44,21.8,0xc6954a)
@@ -97,9 +103,12 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   box(-35.29,2.37,z,.18,.56,2.38,wood)
   label('Hoàng Văn Thụ · Hết tuyến',-35.18,2.37,z,Math.PI/2)
  }
+
  for(const [x,name] of [[7.5,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[-33,'Hoàng Văn Thụ']] as const){
   for(const [z,axis] of [[2,'Bạch Đằng'],[10.5,'Nguyễn Thái Học'],[17.5,'Trần Phú']] as const){
-   const px=x+2.03,pz=z+(z===2?1.91:-1.9)
+   const px=x+(x===streets.chau && z===2?1.32:2.03),pz=z+(z===2?1.91:-1.9)
+   if(x===streets.chau && z===2)label('Nguyễn Thái Học ↑',px,2.67,pz-.1,Math.PI)
+   if(x===streets.chau && z===17.5)label('Nguyễn Thái Học ↑',px,2.67,pz+.1,0)
    box(px,1.49,pz,.13,2.98,.13,wood);block(px,pz,.13,.13,3)
    for(const side of [-1,1]){
     if(side===1 && x!==streets.hoang)label(x===streets.chau?'Lê Lợi · Hoàng Văn Thụ ↑':'Hoàng Văn Thụ ↑',px+.08,3.18,pz,Math.PI/2)

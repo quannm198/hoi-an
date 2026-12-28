@@ -20,12 +20,18 @@ function clearance(anchor:T.Vector3,offset:T.Vector3,world:readonly T.Box3[]){
  return limit
 }
 
+export function closeFov(distance:number){
+ return 62+30*(1-T.MathUtils.smoothstep(distance,1,2.6))
+}
+
 export function westQuayView(p:T.Vector3){
  return p.x>=31.55 && p.x<=36 && p.z>=1.5 && p.z<15.29
 }
 
 export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:number,first:boolean,world:readonly T.Box3[],shoulder=0,covered=false,turn=0,panorama=0){
- const quay=!first && !covered && !shoulder && westQuayView(p)
+ const bank=!shoulder && westQuayView(p)
+ const quay=bank && p.z>=2.8 && p.z<12.8
+ const crossing=!shoulder && p.x>21.45 && p.x<31.55 && p.z<3
  eye.copy(p);eye.y+=1.57
  direction.set(-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))
  if(first){
@@ -38,29 +44,17 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  anchor.copy(p);anchor.y+=1.20
  const arm=2.9-.55*turn-1.6*panorama, lateral=shoulder+.95*turn
  offset.set(sin*arm+cos*lateral,covered?.24:.78-.24*turn,cos*arm-sin*lateral)
- // Ease around the corner before reaching the first overhang.
- if(quay && sin>.45){
-  const blend=T.MathUtils.smoothstep(sin,.45,.85)*(1-T.MathUtils.smoothstep(p.z,10.8,12.7))
-  const angle=Math.atan2(sin,cos)*(1-blend)
-  offset.set(Math.sin(angle)*arm+blend*T.MathUtils.clamp(32.94-p.x,-.32,.32),
-   .78-.28*blend,Math.cos(angle)*(arm-.25*blend))
+ // Keep the boom between the banks or rails. Offset toward the centre
+ // of the path even when walking right against one side.
+ if(quay){
+  offset.set(32.73-p.x,.68,cos<0?-2.72:2.72)
+ }else if(crossing){
+  offset.set(sin<0?-2.8:2.8,.78,2-p.z)
  }
  let limit=clearance(anchor,offset,world)
- // Awnings prevent backing up across the quay. Slide along the
- // street instead, staying below the lanterns and inside the palms.
- if(quay && limit<2.35){
-  for(const sign of [1,-1]){
-   candidate.set(T.MathUtils.clamp(32.94-p.x,-.32,.32),.5,sign*2.65)
-   const available=clearance(anchor,candidate,world)
-   if(available>limit){
-    offset.copy(candidate)
-    limit=available
-   }
-   if(limit>=2.4)break
-  }
- }
  // Search both sides, including the open side of a concave street corner.
- if(limit<2.15 && !shoulder && !turn && !panorama){
+ const minArm=covered && p.x>34.2 && p.z>=14.75 ? 1.45 : 2.15
+ if(limit<minArm && !shoulder && !turn && !panorama){
   for(let i=1;i<=16 && limit<2.35;i++){
    const angle=yaw+Math.ceil(i/2)*(i%2?1:-1)*Math.PI/8
    candidate.set(Math.sin(angle)*2.65,.26,Math.cos(angle)*2.65)
@@ -84,10 +78,10 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  }else{
   // Frame the avatar at the centre of the close view. The free camera keeps
   // a longer lead so landmarks near the horizon stay visible.
-  const lead=quay||limit<2.15?0:covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
+  const lead=bank||crossing||limit<2.15?0:covered?Math.min(.32,limit*.14):Math.min(2.1,limit*.65)
   target.copy(anchor).addScaledVector(direction,lead)
   if(covered || limit<2.15)target.y-=.38
-  if(quay)target.y-=.32
+  if((bank||crossing) && !covered && limit>=2.15)target.y-=.38
  }
  // Lift the shoulder camera onto the unobstructed eye line after the reveal.
  if(panorama>0){

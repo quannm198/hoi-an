@@ -6,7 +6,7 @@ import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
 import {rampLength,bridgeView,route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
-import {follow,westQuayView} from './player/camera'
+import {closeFov,follow,westQuayView} from './player/camera'
 import {Journey} from './story/journey'
 import lines from './story/ferryman.vi.json'
 import {offline} from './offline/register'
@@ -136,7 +136,6 @@ function begin(){
   const landed=(pos.x-threshold)*side>(side===1?1.85:1) && Math.abs(pos.z-17)<1.05
   if(landed){sideApproach=0;approachPresses=0}
   if(moving && (directionX||directionZ))player.group.rotation.y=Math.atan2(-directionX,-directionZ)
-  player.legs.forEach((leg,i)=>leg.rotation.x=moving?Math.sin(time*9+i*Math.PI)*.38:0)
   npc.group.rotation.z=Math.sin(time*1.2)*.012
   shadow.position.set(p.x,p.y+.025,p.z)
   const inDialogue=modal==='story'
@@ -173,7 +172,7 @@ function begin(){
   const firstTurn=first && atTurn && previousLook===input.yaw ? 1-T.MathUtils.smoothstep(p.z,4.2,5.3):0
   const plantersYaw=Math.PI+Math.atan2(32.9-p.x,5.4-p.z)
   const delta=Math.atan2(Math.sin(plantersYaw-yaw),Math.cos(plantersYaw-yaw))
-  const streetView=!inDialogue && (p.x<15.8 || (p.x>=31.3 && p.z>=1.2) || (p.x<22 && p.z>=14 && !atTurn))
+  const streetView=!inDialogue && (p.x<15.8 || (p.x>=15.8 && p.z<3 && !atTurn) || (p.x>=31.3 && p.z>=1.2) || (p.x<22 && p.z>=14 && !atTurn))
   const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered||streetView,turn,panorama)
   if(eyeDistance>=2.15 && input.manualLook && !inDialogue && !atTurn && !first && !covered && !streetView && !westQuayView(p)){
    const look=new T.Vector3(-Math.sin(yaw),-Math.tan(pitch),-Math.cos(yaw))
@@ -189,11 +188,12 @@ function begin(){
    view.lerp(new T.Vector3(Math.sin(bearing),.035,Math.cos(bearing)),panorama)
    camera.lookAt(view.add(eye))
   }
-  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?62+30*(1-T.MathUtils.smoothstep(eyeDistance,1,2.6)):62
+  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?closeFov(eyeDistance):62
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   // Shift stance along local depth only when the two feet overlap in profile.
   const sideView=Math.sin(player.group.rotation.y-Math.atan2(camera.position.x-p.x,camera.position.z-p.z))
-  player.legs.forEach((leg,i)=>leg.position.z=(i===0?-1:1)*(.075+.105*sideView**4))
+  const stride=moving?Math.sin(time*9)*.38:.22*sideView**4
+  player.legs.forEach((leg,i)=>leg.rotation.x=i===0?stride:-stride)
   player.group.visible=!first && eyeDistance>.95
   cameraMarker.hidden=first||inDialogue||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
@@ -201,7 +201,7 @@ function begin(){
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
-  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':p.x>=31.55&&p.z<4.5?'Hàng chậu · Bờ tây':p.x>21.5&&p.x<31.55&&p.z<3?'Cầu nhỏ':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
+  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':p.x>=31.55&&p.x<=34&&p.z<11.5?'Hàng chậu · Bờ tây':p.x>21.5&&p.x<31.55&&p.z<3?'Cầu nhỏ':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
   const placeText=el('place').querySelector('strong')!
   if(placeText.textContent!==place){
    placeText.textContent=place
