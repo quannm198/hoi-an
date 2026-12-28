@@ -76,3 +76,16 @@ Muse yêu cầu giữ tuyến chính, giảm che khuất và kiểm dốc đông
 TK23–28 đã thử trên Edge. Bản đầu ở i57, i58, i59 ẩn nhân vật, i60 và i61 cắt chân. [Ảnh sau sửa](qa/c5f315a8) thấy đầu và chân tại các mốc này. Hướng máy tự đổi trong đoạn hẹp, cần Muse đánh giá khi đi liên tục. Ở X9,66 Z4,38 máy giữ 33°. Sau chỉnh khung cận phố tây, cả hai lượt kéo 76 px và 200 px đạt. Đã dùng cùng công thức FOV của game trong kiểm thử phép chiếu.
 
 Ảnh i*, walk, corner, east và chau do tests/camera-probes.mjs đặt tư thế trên máy chủ thử, không chứng minh người chơi tự đi được đến mọi tọa độ. Riêng X33,64 Z9,23 vượt mép đi bộ X33, có thêm ảnh walk tại X32,63. Thử phím A từ X21,40 Z14,78, hướng nhân vật 303° lên sàn X20,73 Z17,00 Y0,19. Ảnh corner-first/third, edge-* và chau-nguyen* thuộc các lượt Playwright trên bản đóng gói. Chờ Muse kiểm chất lượng khi di chuyển, các chi tiết móng, vệt gỗ và che khuất còn sót.
+
+## 28/12/2026 · Nhóm A sau QA c5f315a8
+
+Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.md). Muse và Codex thống nhất X21,40 Z14,78 (hoặc Z14,59) là điểm bắt đầu Y0. Chỉ dùng A với hướng điều khiển 33° đến sàn X19,64–33,32 Z15,298–18,702 Y0,19. Mép X33 ở hàng chậu hợp lệ.
+
+- TK29 · Bỏ ép hướng camera sang hai trục vuông góc ở cầu nhỏ và hàng chậu. Giữ hướng kéo, làm mờ cục bộ chậu hoặc đoạn lan can ở giữa ống kính và người chơi. Giữ nguyên va chạm vật lý. Kiểm góc 258° qua cả hai chiều, theo dõi đầu và chân.
+- TK30 · Đặt biển Lê Lợi ở phía đối diện người đang nhìn đông. Chỉ hiện biển gần, mỗi mặt cột một tên, giữ một biển Hết tuyến ở Bạch Đằng và tên giao lộ ở hai điểm còn lại. Kiểm HUD ở i73, i34, i63.
+- TK31 · Mũi tên biểu thị hướng đi trên màn hình, chữ biểu thị phím thật. Tách hướng điều khiển khỏi hướng camera trong bảng QA. Tại cổng đông chia bước bấm nhanh A thành các bước nhỏ liên tục để không phụ thuộc tốc độ khung hình. Kiểm hai điểm xuất phát với cả bấm và giữ.
+- TK32 · Ảnh thử i34 tại X7,5 Z10,5 còn thấy Trần Phú phía trước. Chuyển bảng Nguyễn Thái Học qua mép đối diện, giới hạn tên hiện theo nút giao gần nhất để tránh đọc nhầm. i73 và i63 nhìn đông đã đọc được chữ. Gắn nhãn Cầu nhỏ theo đúng mép sàn khi về.
+
+### Kết quả · hoian-888ab47c73507bd7
+
+18/18 test đạt. [Ảnh kiểm tra của Codex](qa/888ab47c) gồm edge-* chụp bằng Playwright trên bản đóng gói và các mốc còn lại đặt tư thế trên máy chủ thử. Bài thử giữ A từ Z14,78 tới X20,81 Z17,00 Y0,19. Bấm rời từ Z14,59 tới X19,25 Z14,81 sau 6 lần, X19,76 Z16,98 Y0,19 sau 11 lần. Số lần chỉ để tham khảo. Thử camera dọc cầu nhỏ tới hàng chậu và ngược lại, giữ hướng phím 258°, ảnh i112–i116 giữ hướng máy 258°. Tại i140 gợi ý S về bến. Ảnh i34 và i73 đọc đúng tên. Kiểm riêng tuyến chơi offline, A3/W8 và chín giao lộ đạt. Chờ Muse xác minh độc lập chuyển cảnh, mũi tên, độ rõ của biển và che khuất khi di chuyển.

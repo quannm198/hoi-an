@@ -2,7 +2,12 @@ import {travel,walkable} from './route.ts'
 
 type Obstacles=Parameters<typeof travel>[4]
 type Stage='exploring'|'guided'|'arrived'
-const prompts=['↑ W','↗ W+D','→ D','↘ S+D','↓ S','↙ S+A','← A','↖ W+A']
+const keys=['W','W+D','D','S+D','S','S+A','A','W+A']
+const arrows=['↑','↗','→','↘','↓','↙','←','↖']
+export function screenPrompt(step:{key:number,dx:number,dz:number},viewYaw:number){
+ const angle=Math.atan2(step.dx,-step.dz)+viewYaw
+ return arrows[(Math.round(angle*4/Math.PI)+8)%8]+' '+keys[step.key]
+}
 const width=176, size=width*76
 const cell=(x:number,z:number)=>Math.round(2*x)+76+width*(Math.round(2*z)+4)
 
@@ -31,7 +36,7 @@ export function navigatorFor(bounds:Obstacles){
   maps.set(goal,d)
   return d
  }
- let previous:{x:number,z:number,yaw:number,stage:Stage,west:boolean,message:string,key:number,prompt:string}|undefined
+ let previous:{x:number,z:number,yaw:number,stage:Stage,west:boolean,message:string,key:number,dx:number,dz:number}|undefined
  return (x:number,z:number,yaw:number,stage:Stage,west:boolean)=>{
   if(previous && previous.stage===stage && previous.west===west && previous.yaw===yaw &&
     Math.hypot(x-previous.x,z-previous.z)<.08)return previous
@@ -43,7 +48,9 @@ export function navigatorFor(bounds:Obstacles){
    stage==='guided'?'Đi dọc phố tới Chùa Cầu':'Qua cầu sang Nguyễn Thị Minh Khai'
   const d=distances(goal)
   // Score real key directions, including sliding, instead of the auto-framed view.
-  let best=Infinity,key=0
+  // Once clear of the small bridge the wharf is directly accessible.
+  const wharf=boat && x>=-1 && x<=21.4 && z<=3.1
+  let best=Infinity,key=0,stepX=0,stepZ=0
   for(let i=0;i<8;i++){
    const a=i*Math.PI/4-yaw,dx=Math.sin(a)*.11,dz=-Math.cos(a)*.11
    let p={x,z}
@@ -55,10 +62,11 @@ export function navigatorFor(bounds:Obstacles){
     const cx=Math.round(p.x*2)+u,cz=Math.round(p.z*2)+v
     cost=Math.min(cost,d[cell(cx/2,cz/2)]*.5+Math.hypot(cx/2-p.x,cz/2-p.z))
    }
+   if(wharf)cost=Math.hypot(p.x-1,p.z+.8)
    cost-=progress*.3
-   if(cost<best){best=cost;key=i}
+   if(cost<best){best=cost;key=i;stepX=p.x-x;stepZ=p.z-z}
   }
-  previous={x,z,yaw,stage,west,message,key,prompt:prompts[key]}
+  previous={x,z,yaw,stage,west,message,key,dx:stepX,dz:stepZ}
   return previous
  }
 }

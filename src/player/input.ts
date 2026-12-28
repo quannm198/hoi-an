@@ -1,6 +1,6 @@
 export class Input {
  keys=new Set<string>(); x=0; z=0; yaw=0; pitch=.08; enabled=false
- manualLook=false; strafingRight=false; forward=false; strafeLeft=false; tapped=false
+ quickTap=false; manualLook=false; strafingRight=false; forward=false; strafeLeft=false; tapped=false
  private unsampled=new Set<string>()
  private taps:string[]=[]
  constructor(canvas:HTMLElement,stick:HTMLElement,action:(key:string)=>void){
@@ -25,6 +25,7 @@ export class Input {
  }
  movement(){
   const tap=this.taps.shift()
+  this.quickTap=tap!==undefined
   this.tapped=tap!==undefined || this.unsampled.size>0
   this.unsampled.clear()
   const axis=(a:string,b:string)=>Number(tap===a||tap===b||this.keys.has(a)||this.keys.has(b))

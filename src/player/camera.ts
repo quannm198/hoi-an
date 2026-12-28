@@ -30,7 +30,6 @@ export function westQuayView(p:T.Vector3){
 
 export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:number,first:boolean,world:readonly T.Box3[],shoulder=0,covered=false,turn=0,panorama=0){
  const bank=!shoulder && westQuayView(p)
- const quay=bank && p.z>=2.8 && p.z<12.8
  const crossing=!shoulder && p.x>21.45 && p.x<31.55 && p.z<3
  eye.copy(p);eye.y+=1.57
  direction.set(-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))
@@ -44,16 +43,12 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  anchor.copy(p);anchor.y+=1.20
  const arm=2.9-.55*turn-1.6*panorama, lateral=shoulder+.95*turn
  offset.set(sin*arm+cos*lateral,covered?.24:.78-.24*turn,cos*arm-sin*lateral)
- // Keep the boom between the banks or rails. Offset toward the centre
- // of the path even when walking right against one side.
- if(quay){
-  offset.set(32.73-p.x,.68,cos<0?-2.72:2.72)
- }else if(crossing){
-  offset.set(sin<0?-2.8:2.8,.78,2-p.z)
- }
+ // Both paths use the same control heading at the turn. Rails and palms
+ // on this segment fade separately, so they never force an orbit reversal.
+ if(bank || crossing)offset.y=.66
  let limit=clearance(anchor,offset,world)
  // Search both sides, including the open side of a concave street corner.
- const minArm=covered && p.x>34.2 && p.z>=14.75 ? 1.45 : 2.15
+ const minArm=covered && !bank ? 1.45 : 2.15
  if(limit<minArm && !shoulder && !turn && !panorama){
   for(let i=1;i<=16 && limit<2.35;i++){
    const angle=yaw+Math.ceil(i/2)*(i%2?1:-1)*Math.PI/8

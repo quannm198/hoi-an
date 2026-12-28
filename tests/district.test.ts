@@ -94,3 +94,40 @@ test('return prompts route through the small crossing',()=>{
  }
  assert.ok(crossed && Math.hypot(p.x-1,p.z+.8)<2.55,JSON.stringify(p))
 })
+
+import {streetStep,onBridgeDeck,floorHeight} from '../src/world/route.ts'
+import {screenPrompt} from '../src/world/navigation.ts'
+test('303 degrees clears from both starting points with taps and held A',()=>{
+ const a=303*Math.PI/180
+ for(const start of [14.59,14.78])for(const dt of [.016,.033,.05])for(const tap of [false,true]){
+  let p={x:21.4,z:start}
+  assert.equal(floorHeight(p.x,p.z),0)
+  for(let i=0;i<(tap?16:Math.ceil(2/dt))&&!onBridgeDeck(p.x,p.z);i++){
+   const next=streetStep(p.x,p.z,-Math.sin(a),Math.cos(a),dt,tap,blockers,1)
+   assert.ok(Math.hypot(next.x-p.x,next.z-p.z)>.01,JSON.stringify({p,start,dt,tap}))
+   p=next
+  }
+  assert.ok(onBridgeDeck(p.x,p.z) && floorHeight(p.x,p.z)===.19,JSON.stringify(p))
+ }
+})
+test('no sudden orbit going between the crossing and i116 with heading 258',()=>{
+ const path=[[21.08,2.58],[25.01,1.48],[30.14,2.58],[32.16,2.58],[32.16,4.38],[33,9.37]]
+ const camera=new PerspectiveCamera(62,1.6,.045,160)
+ for(const points of [path,[...path].reverse()]){
+  let last:number|undefined
+  for(let i=1;i<points.length;i++)for(let j=0;j<50;j++){
+   const [x,z]=points[i].map((v,k)=>points[i-1][k]+(v-points[i-1][k])*j/50)
+   const arm=follow(camera,new Vector3(x,0,z),-78*Math.PI/180,0,false,cameraBounds,0,true)
+   const d=camera.getWorldDirection(new Vector3()),heading=Math.atan2(-d.x,d.z)*180/Math.PI
+   assert.ok(arm>1.4 && (last===undefined || Math.abs(last-heading)<5),JSON.stringify({x,z,last,heading,arm}))
+   last=heading
+  }
+ }
+})
+test('i140 points toward boat and separates screen direction from movement keys',()=>{
+ const nav=navigatorFor(blockers)
+ const step=nav(21.08,2.58,-78*Math.PI/180,'arrived',true)
+ assert.ok(step.dx<0)
+ assert.match(screenPrompt(step,-78*Math.PI/180),/^↓ S$/)
+ assert.match(screenPrompt(step,102*Math.PI/180),/^↑ S$/)
+})

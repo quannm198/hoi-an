@@ -27,3 +27,7 @@ Giữ bác lái đò trên sông làm điểm trò chuyện. Khi chọn tuyến 
 - Khi một người bắt chuyện với NPC, bạn đồng hành nhận lời mời. Ai đồng ý sẽ cùng nghe câu chuyện và nhận chỉ dẫn đi tiếp.
 
 Phiên bản hiện tại ưu tiên chơi đơn offline. Âm thanh theo vị trí, NPC tĩnh và nhiệm vụ nhỏ đã được chốt tại [D10](decisions.md#d10--âm-thanh-và-hoạt-động-khám-phá--15122026), thứ tự triển khai tại [D12](decisions.md#d12--thứ-tự-phase-sau-tuyến-chính--24122026).
+
+## Phase 4 · Nhóm B từ QA c5f315a8
+
+Theo [phân nhóm đã duyệt](qa/phase1-exit-gate-ab-20261228.md), dành cho Phase 4 các chi tiết cửa và tay nắm, lát phố và vệt gỗ, tường trống, móng, hình lá cọ và đất chậu, dầm dưới cầu nhỏ và que gỗ nếu không cản đường. Khi vật thể cản di chuyển hoặc che nhân vật trên tuyến chính, xử lý phần ảnh hưởng lối chơi ở nhóm A.

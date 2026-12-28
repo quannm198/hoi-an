@@ -1,12 +1,12 @@
-import {navigatorFor} from './world/navigation'
+import {navigatorFor,screenPrompt} from './world/navigation'
 import {districtName} from './world/district'
 import * as T from 'three'
 import './style.css'
 import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
-import {rampLength,bridgeView,route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
+import {bridgeView,route,deckEdges,onBridgeDeck,floorHeight,streetStep,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
-import {closeFov,follow,westQuayView} from './player/camera'
+import {closeFov,follow} from './player/camera'
 import {Journey} from './story/journey'
 import lines from './story/ferryman.vi.json'
 import {offline} from './offline/register'
@@ -129,7 +129,7 @@ function begin(){
   const entering=sideApproach===side && input.forward && forwardPresses>=2 && !modal
   const assistedStep=side===1?1.65:1.35
   const guidingEast=sideApproach===1
-  const pos=entering?enterLanding(p.x,p.z,input.tapped?assistedStep:dt*3.7,side,world.blockers):travel(p.x,p.z,m.x*dt*3.7,m.z*dt*3.7,world.blockers,crossingDirection)
+  const pos=entering?enterLanding(p.x,p.z,input.tapped?assistedStep:dt*3.7,side,world.blockers):streetStep(p.x,p.z,m.x,m.z,dt,input.quickTap,world.blockers,crossingDirection)
   const directionX=entering&&guidingEast?pos.x-p.x:m.x
   const directionZ=entering&&guidingEast?pos.z-p.z:m.z
   p.set(pos.x,floorHeight(pos.x,pos.z),pos.z)
@@ -172,12 +172,8 @@ function begin(){
   const firstTurn=first && atTurn && previousLook===input.yaw ? 1-T.MathUtils.smoothstep(p.z,4.2,5.3):0
   const plantersYaw=Math.PI+Math.atan2(32.9-p.x,5.4-p.z)
   const delta=Math.atan2(Math.sin(plantersYaw-yaw),Math.cos(plantersYaw-yaw))
-  const streetView=!inDialogue && (p.x<15.8 || (p.x>=15.8 && p.z<3 && !atTurn) || (p.x>=31.3 && p.z>=1.2) || (p.x<22 && p.z>=14 && !atTurn))
+  const streetView=!inDialogue && !atTurn
   const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered||streetView,turn,panorama)
-  if(eyeDistance>=2.15 && input.manualLook && !inDialogue && !atTurn && !first && !covered && !streetView && !westQuayView(p)){
-   const look=new T.Vector3(-Math.sin(yaw),-Math.tan(pitch),-Math.cos(yaw))
-   camera.lookAt(look.add(camera.position))
-  }
   if(panorama>0){
    const eye=camera.position
    const nearEdge=Math.atan2(19.1-eye.x,16.9-eye.z)
@@ -201,23 +197,25 @@ function begin(){
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
-  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':p.x>=31.55&&p.x<=34&&p.z<11.5?'Hàng chậu · Bờ tây':p.x>21.5&&p.x<31.55&&p.z<3?'Cầu nhỏ':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
+  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':p.x>=31.55&&p.x<=34&&p.z<11.5?'Hàng chậu · Bờ tây':p.x>=20.7&&p.x<31.55&&p.z>=1.3&&p.z<=2.7?'Cầu nhỏ':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
   const placeText=el('place').querySelector('strong')!
   if(placeText.textContent!==place){
    placeText.textContent=place
    placeText.parentElement!.classList.toggle('junction',place.includes('·'))
   }
   const arrived=journey.stage==='arrived'
-  if(arrived && p.x>=deckEdges[1]+rampLength && acrossBridge)visitedWest=true
-  const {message,prompt}=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest)
+  if(arrived && p.x>=deckEdges[1] && acrossBridge)visitedWest=true
+  const guidance=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest)
+  const direction=camera.getWorldDirection(new T.Vector3())
+  const message=guidance.message,prompt=screenPrompt(guidance,Math.atan2(-direction.x,-direction.z))
   const hint=modal||(near&&arrived)?'':message+(near&&journey.stage==='exploring'?' · E':' · '+prompt)
   if(tip.textContent!==hint)tip.textContent=hint
   if(qa){
-   const direction=camera.getWorldDirection(new T.Vector3())
    const heading=(dx:number,dz:number)=>(Math.atan2(-dx,dz)*180/Math.PI+360)%360
    const facing=player.group.rotation.y
-   qa.textContent=`X ${p.x.toFixed(2)}  Z ${p.z.toFixed(2)}  Y ${p.y.toFixed(2)}\nNhân vật ${heading(-Math.sin(facing),-Math.cos(facing)).toFixed(0)}°  Camera ${heading(direction.x,direction.z).toFixed(0)}°`
+   qa.textContent=`X ${p.x.toFixed(2)}  Z ${p.z.toFixed(2)}  Y ${p.y.toFixed(2)}\nNhân vật ${heading(-Math.sin(facing),-Math.cos(facing)).toFixed(0)}°  Camera ${heading(direction.x,direction.z).toFixed(0)}°  Phím ${heading(-Math.sin(input.yaw),-Math.cos(input.yaw)).toFixed(0)}°`
   }
+  world.updateVisibility(camera,p,first)
   animateRiver(time);renderer.render(scene,camera);requestAnimationFrame(frame)
  }
  requestAnimationFrame(frame)

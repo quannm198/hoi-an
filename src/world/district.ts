@@ -84,8 +84,9 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   for(let i=0;i<=w;i++)box(x-w/2+i,.34,-.88,.16,.68,.18,wood)
  }
  const mats=new Map<string,T.MeshBasicMaterial>()
+ const signs:{sign:T.Mesh,x:number,z:number}[]=[]
  const plane=new T.PlaneGeometry(2.24,.48)
- function label(name:string,x:number,y:number,z:number,angle:number){
+ function label(name:string,x:number,y:number,z:number,angle:number,axisZ=z){
   if(!mats.has(name)){
    const c=document.createElement('canvas'); c.width=512;c.height=112
    const ctx=c.getContext('2d')!
@@ -97,24 +98,25 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
    mats.set(name,new T.MeshBasicMaterial({map}))
   }
   const sign=new T.Mesh(plane,mats.get(name))
-  sign.position.set(x,y,z);sign.rotation.y=angle;scene.add(sign)
+  sign.position.set(x,y,z);sign.rotation.y=angle;scene.add(sign);signs.push({sign,x,z:axisZ})
  }
- for(const z of [2,10.5,17.5]){
+ // Only the riverside gate carries the end-of-route notice.
+ for(const [z,title] of [[2,'Hoàng Văn Thụ · Hết tuyến'],[10.5,'Nguyễn Thái Học · Hoàng Văn Thụ'],[17.5,'Trần Phú · Hoàng Văn Thụ']] as const){
   box(-35.29,2.37,z,.18,.56,2.38,wood)
-  label('Hoàng Văn Thụ · Hết tuyến',-35.18,2.37,z,Math.PI/2)
+  label(title,-35.18,2.37,z,Math.PI/2)
  }
-
- for(const [x,name] of [[7.5,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[-33,'Hoàng Văn Thụ']] as const){
+ for(const [x,name] of [[streets.chau,'Châu Thượng Văn'],[streets.le,'Lê Lợi']] as const){
   for(const [z,axis] of [[2,'Bạch Đằng'],[10.5,'Nguyễn Thái Học'],[17.5,'Trần Phú']] as const){
-   const px=x+(x===streets.chau && z===2?1.32:2.03),pz=z+(z===2?1.91:-1.9)
-   if(x===streets.chau && z===2)label('Nguyễn Thái Học ↑',px,2.67,pz-.1,Math.PI)
-   if(x===streets.chau && z===17.5)label('Nguyễn Thái Học ↑',px,2.67,pz+.1,0)
-   box(px,1.49,pz,.13,2.98,.13,wood);block(px,pz,.13,.13,3)
+   const px=x+(x===streets.le?-2.3:z===2?1.32:2.03),pz=z+(z===2 || (z===10.5 && x===streets.chau)?1.68:-1.68)
+   box(px,1.11,pz,.13,2.22,.13,wood);block(px,pz,.13,.13,2.22)
    for(const side of [-1,1]){
-    if(side===1 && x!==streets.hoang)label(x===streets.chau?'Lê Lợi · Hoàng Văn Thụ ↑':'Hoàng Văn Thụ ↑',px+.08,3.18,pz,Math.PI/2)
-    label(name,px+side*.08,2.67,pz,side*Math.PI/2)
-    label(axis,px,2.13,pz+side*.08,side===1?0:Math.PI)
+    label(name,px+side*.08,1.94,pz,side*Math.PI/2,z)
+    label(axis,px,1.43,pz+side*.08,side===1?0:Math.PI,z)
    }
   }
+ }
+ return (p:T.Vector3)=>{
+   const nearest=p.z<6.25?streets.bach:p.z<14?streets.nguyen:streets.tran
+   for(const {sign,x,z} of signs)sign.visible=z===nearest && Math.abs(p.x-x)<7
  }
 }

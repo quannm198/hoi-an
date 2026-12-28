@@ -97,6 +97,17 @@ export function travel(x:number,z:number,dx:number,dz:number,obstacles:readonly 
 }
 
 
+// A complete press released between frames must still advance along the
+// east rail. Subdivide the tap so it cannot skip a post or the ramp.
+export function streetStep(x:number,z:number,mx:number,mz:number,dt:number,tap:boolean,obstacles:readonly Bounds[],crossing:number){
+  const corner=x>=18.92 && x<=21.41 && z>=14.55 && z<=17.1 && mx>.65 && mz>.25
+  const distance=corner && tap?.42:dt*3.7
+  const steps=corner?Math.ceil(distance/.055):1
+  let p={x,z}
+  for(let i=0;i<steps;i++)p=travel(p.x,p.z,mx*distance/steps,mz*distance/steps,obstacles,crossing)
+  return p
+}
+
 // A short forward press after a side approach takes a walking step.
 // Substeps use the same rail and post collision checks as held movement.
 export function enterLanding(x:number,z:number,distance:number,inward:number,obstacles:readonly Bounds[]){

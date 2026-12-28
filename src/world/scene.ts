@@ -9,6 +9,8 @@ export function buildWorld(scene:T.Scene){
  const blockers:T.Box3[]=[]
  const cameraPieces:T.BufferGeometry[]=[]
  const roofBounds:T.Box3[]=[]
+ const foreground:T.BufferGeometry[][]=[]
+ const softBounds=new Set<T.Box3>()
  function obstacle(x:number,z:number,w:number,d:number,h:number){blockers.push(new T.Box3(new T.Vector3(x-w/2,0,z-d/2),new T.Vector3(x+w/2,h,z+d/2)))}
  let seed=51
  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
@@ -190,9 +192,12 @@ export function buildWorld(scene:T.Scene){
  box(27,-.11,11.65,2.2,.22,11.9,stone)
  for(const z of [6.8,16.5])box(27,-.81,z,2.25,1.6,.71,stone)
  for(const x of [25.97,28.03]){
+   const start=parts.length
    obstacle(x,11.55,.09,9.65,.85)
+   softBounds.add(blockers.at(-1)!)
    box(x,.8,11.55,.09,.1,9.65,0x4c5653)
    for(let z=6.9;z<16.5;z+=.62)box(x,.4,z,.06,.8,.06,0x53605e)
+   foreground.push(parts.slice(start))
  }
  box(50.75,-.72,34,42.5,1.4,21,0xb6a888)
  box(68,-.72,14,13,1.4,48,0xb6a888)
@@ -342,13 +347,19 @@ export function buildWorld(scene:T.Scene){
  obstacle(20.49,5.85,1.02,.40,3.02)
  // Recess the pots onto their own masonry ledge outside the walking lane.
  box(31.06,-.71,7,1,1.45,7.58,stone)
- for(const z of [3.8,5.4,7,8.6,10.2])pot(31.02,z)
+ for(const z of [3.8,5.4,7,8.6,10.2]){
+  const start=parts.length,leafStart=cameraPieces.length
+  pot(31.02,z)
+  softBounds.add(blockers.at(-1)!)
+  cameraPieces.length=leafStart
+  foreground.push(parts.slice(start))
+ }
  // Mark the two closed sides of the recessed corner off Tran Phu.
  for(const [x,z,w,d] of [[15.74,20.1,.12,2.2],[16,21.26,.64,.12]]){
    box(x,.32,z,w,.64,d,stone)
    box(x,.68,z,w+.05,.09,d+.05,dark)
  }
- buildDistrict(scene,box,obstacle,house,lantern)
+ const updateSigns=buildDistrict(scene,box,obstacle,house,lantern)
  // Paving leads into the centre of each portal from the adjoining quay.
  for(const x of [17.65,35.3]){
    for(let i=-2;i<=2;i++)box(x+i*.47,.04,17,.43,.01,2.35,0xb8aa95)
@@ -391,17 +402,17 @@ export function buildWorld(scene:T.Scene){
  box(boatX,-.83,boatZ,.78,.09,1.15,0x9d704a)
  spar(new T.Vector3(boatX+.31,.59,boatZ),new T.Vector3(boatX+1.18,-1.02,boatZ+.74),.04,0x805536)
  put(new T.SphereGeometry(1,8,5).scale(.115,.37,.055),0x976544,boatX+1.26,-1.16,boatZ+.8,-.37,0,.44)
- const cameraBounds=blockers.concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
+ const cameraBounds=blockers.filter(b=>!softBounds.has(b)).concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
  // Low rails obscure the feet even when a chest-height ray clears them.
  for(const b of blockers){
-   if(b.max.y===.85 || b.max.y===.55){
+   if(b.max.y===.55){
     const rail=b.clone()
     rail.max.y=2.2
     cameraBounds.push(rail)
    }
-   if(b.max.y===3 && b.min.x<12 && b.max.x-b.min.x<.15){
+   if(b.max.y===2.22 && b.max.x-b.min.x<.15){
     const sign=b.clone()
-    sign.min.y=1.85
+    sign.min.y=1.72
     sign.max.z+=1.1;sign.min.z-=1.1
     cameraBounds.push(sign)
    }
@@ -416,10 +427,39 @@ export function buildWorld(scene:T.Scene){
    piece.computeBoundingBox()
    cameraBounds.push(piece.boundingBox!.clone())
  }
- const geometry=mergeGeometries(parts)!
+ // Keep the physical barriers. Only fade the foreground objects on the sightline.
+ const separate=new Set(foreground.flat())
+ const masks=foreground.map(group=>{
+   const g=mergeGeometries(group)!
+   g.computeBoundingBox()
+   const material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,transparent:true})
+   const item=new T.Mesh(g,material)
+   item.castShadow=item.receiveShadow=true
+   scene.add(item)
+   return {bounds:g.boundingBox!.clone().expandByScalar(.24),material}
+ })
+ const ray=new T.Ray(),hit=new T.Vector3()
+ function updateVisibility(camera:T.Camera,p:T.Vector3,first:boolean){
+   updateSigns(p)
+   for(const {bounds,material} of masks){
+     let blocked=false
+     if(!first)for(const y of [.06,.75,1.6]){
+       ray.origin.copy(camera.position)
+       ray.direction.copy(p).sub(ray.origin);ray.direction.y+=y
+       const distance=ray.direction.length()
+       ray.direction.normalize()
+       if(bounds.containsPoint(ray.origin) || (ray.intersectBox(bounds,hit) && hit.distanceTo(ray.origin)<distance)){
+         blocked=true;break
+       }
+     }
+     material.opacity=blocked?.09:1
+     material.depthWrite=!blocked
+   }
+ }
+ const geometry=mergeGeometries(parts.filter(g=>!separate.has(g)))!
  const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true}))
  mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);parts.forEach(g=>g.dispose())
- return {blockers,cameraBounds}
+ return {blockers,cameraBounds,updateVisibility}
 }
 
 export function person(boatman=false){
