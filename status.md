@@ -2,12 +2,11 @@
 
 ## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
 
-**Đã gửi Muse QA, chưa nghiệm thu** · 28/12/2026 · `hoian-d8454900b5eeb4a7` · [c349ee7](https://github.com/quannm198/hoi-an/commit/c349ee7). Đã xác nhận đúng mã trên màn đầu [localhost](http://localhost:4193/?qa=1) trong app Codex, gửi yêu cầu qua tab Muse. Chưa xác nhận Muse điều khiển được tab. Không hẹn giờ.
+**Đã gửi Muse QA, chưa nghiệm thu** · 28/12/2026 · `hoian-c5f315a8503acaa5` · [b920d54](https://github.com/quannm198/hoi-an/commit/b920d54). Đã kiểm mã màn đầu [localhost](http://localhost:4193/?qa=1) và gửi qua tab Muse trong app. Đề nghị trọn lượt đi về không tải lại, không dùng Về đường đi. Dừng sau bàn giao, không hẹn giờ.
 
-- [Muse đính chính](docs/qa/codex-brief-hoian-after-3a588c81-20261228.md) i73 X+39,23 thuộc bờ tây. Lượt trước thiếu ảnh X âm, chưa kiểm chứng Hoàng Văn Thụ và Lê Lợi.
-- Đã sửa HUD theo chặng, dự báo phím có xét va chạm, lối chéo cổng đông, lát dốc, camera tránh tiền cảnh, dáng chân, nhãn, biển và chi tiết phố. Xem [nhật ký](docs/design-log.md).
-- Build và 15/15 test đạt. Playwright Edge offline chạy tuyến cũ và lượt qua chín nút về bến X2 Z−0,04. [Ảnh hai góc](docs/qa/d8454900) tại X−15,2 và X−33. Đây là kiểm tra của Codex.
-- Đã yêu cầu Muse đi về không tải lại, không dùng Về đường đi, kiểm đủ mốc đã đạt, phím HUD, i58, ảnh biển ba trục, camera và che chân. Chờ tọa độ vật nghi nổi i55/i81 trước khi kết luận.
+- Theo [QA d8454900](docs/qa/qa-hoian-d8454900b5eeb4a7.md) và [brief](docs/qa/codex-brief-hoian-after-d8454900-20261228.md), sửa góc 3 dọc chậu và cầu nhỏ, tư thế chân, cửa, lát phố, biển và móng. Gỡ vệt trang trí vượt mặt đường. [Nhật ký thiết kế](docs/design-log.md) và [ảnh Codex](docs/qa/c5f315a8).
+- Build, 15/15 test, Playwright Edge hai đầu cầu A3/W8, xoay máy phố tây, 9 nút, tuyến cũ offline và về bến hiện E đều đạt. Kiểm riêng bằng máy chủ thử đặt điểm đầu X21,40 Z14,78 và nhấn A hướng 303°, lên sàn X20,73 Z17,00 Y0,19. Ảnh đặt tư thế tại i57–i61 thấy nhân vật và chân. i56 X33,64 Z9,23 ngoài biên đi bộ nên yêu cầu Muse ghi điểm gần nhất đi được.
+- Chờ Muse kiểm độc lập tính liên tục của camera, che khuất, hướng chéo, các điểm còn thiếu ảnh và đồ họa. Chưa đóng Phase 1.
 
 ### Lượt trước · 27/12/2026
 
