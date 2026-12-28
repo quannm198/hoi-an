@@ -43,3 +43,19 @@ Anh duyệt Lê Lợi nối ba trục và giữ biên Hoàng Văn Thụ. Các l�
 ### Kiểm tra trước bàn giao · hoian-3a588c81f21a8e7d
 
 12/12 test đạt. TK10, TK13–15 đi được cả chín nút và về X2 Z−0,04 bằng Playwright offline, nút trò chuyện hiện lại. TK11 ở X9,66 Z4,38 hướng 33° trước sửa khoảng cách camera bằng 0, sau sửa khoảng 2,66. Test chiếu đầu và chân trong khung tại tám vị trí × năm hướng. Chưa xác nhận che khuất thực tế, độ mượt khi quay, tự tìm đường và hình ảnh TK12. Chờ Muse đánh giá độc lập trên Chrome.
+
+## 28/12/2026 · Brief 3a588c81
+
+Muse yêu cầu sửa HUD, hướng đi, cổng đông và góc 3. Giữ các cảnh hé mái và chức năng đã đạt. Codex chọn các chi tiết dưới đây để thử.
+
+- TK16 · Giữ một câu mục tiêu cho mỗi chặng. Mũi tên kèm phím tương ứng theo trục điều khiển, kể cả khi camera tự xoay. Dò lối trên lưới nửa đơn vị có va chạm để tránh chỉ xuyên nhà. Kiểm bằng cách bám chỉ dẫn từ các giao lộ.
+- TK17 · Làm nền đá đỡ kín mép đông, kéo vệt đá sáng hình chữ L tới chân dốc và hạ các viên lát từng nổi trên dốc. Tách biển tên và dòng cuối tuyến ở X âm. Chưa chuyển biên theo i73, đã hỏi Muse về dấu tọa độ.
+- TK18 · Dùng vùng tránh camera cho lá, biển và lan can thấp, giữ bàn chân lệch nhẹ theo chiều ngang khung khi nhìn nghiêng. Lát đá xám xen sắc thay vân nâu, thêm chớp cửa, chân trụ và kè đá. Kiểm lại ở cầu nhỏ, hàng chậu, cửa phố và bến.
+- TK19 · Bỏ phương án hai biển giữa cửa. Ảnh edge-tran-v của bản 99ff1646 cho thấy đầu và vai che chữ. Chuyển tên phố lên xà trên, đặt dòng hết tuyến ngay dưới, cùng cao hơn nhân vật. Nới nhãn giao lộ trên máy tính để giữ trọn tên phố.
+- TK20 · i58 đi chéo 303° trước sửa dừng ở X21,4 Z14,879. Chọn trượt theo mép khi chạm cột rồi đi vòng chân trụ ở dốc, chỉ tác động vùng tiếp giáp. Kiểm lại đầu đông và tuyến cũ.
+- TK21 · Bản 30c59aa8 còn xà cắt ngang dòng dưới và góc 1 cắt đỉnh. Gộp thành một biển ngang cao 2,54 đặt trước xà tại X−35,18, kiểm lại ảnh cả hai góc từ X−33. Biên đi bộ không đổi.
+- TK22 · Ảnh góc 1 ở Nguyễn Thái Học cho thấy nhãn HUD chạm chữ đầu. Hạ tâm biển từ 2,54 xuống 2,37 để chữ nằm giữa HUD và đầu nhân vật khi đứng tại X−33.
+
+### Kết quả · hoian-d8454900b5eeb4a7
+
+Muse đã đính chính i73 là bờ tây và rút kết luận về ngõ Lê Lợi do thiếu ảnh X âm (502d270). 15/15 test đạt, gồm các chặng bám phím HUD, i58 và kiểm khung tại tám điểm. Playwright Edge offline đi qua chín giao lộ, qua cầu rồi về bến, kiểm riêng tuyến cũ hai góc. [Ảnh hai góc ở Lê Lợi và Hoàng Văn Thụ](qa/d8454900) chụp bằng Playwright. Chữ trên biển đọc được từ X−33. Chờ Muse kiểm độc lập che khuất khi đi, chân, móng và vật nghi nổi i55/i81. Chưa đủ dữ liệu xác định vật này, giữ nguyên mái chèo bác lái đò.

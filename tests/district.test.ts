@@ -54,3 +54,40 @@ test('east rail deflects forward movement to open end',()=>{
  for(let i=0;i<70;i++)p=travel(p.x,p.z,0,.06,blockers)
  assert.ok(p.x<19.3 && p.z>16,JSON.stringify(p))
 })
+
+import {navigatorFor} from '../src/world/navigation.ts'
+test('follow HUD keys from the reported wall and all nine junctions',()=>{
+ const nav=navigatorFor(blockers)
+ const starts=[[11.87,11.24],[21,2],[21.4,14.78],[19.6,13.83],[1,0]]
+ for(const x of [7.5,-15.2,-33])for(const z of [2,10.5,17.5])starts.push([x,z])
+ const failures=[]
+ for(const stage of ['exploring','guided'] as const)for(const [x,z] of starts){
+  let p={x,z}
+  const yaw=Math.PI*146.91/180
+  const done=()=>stage==='guided'?p.x>=21.5&&Math.abs(p.z-17)<1.5:Math.hypot(p.x-1,p.z+.8)<2.55
+  for(let i=0;i<230&&!done();i++){
+   const {key}=nav(p.x,p.z,yaw,stage,false)
+   const a=key*Math.PI/4-yaw
+   for(let j=0;j<4;j++)p=travel(p.x,p.z,Math.sin(a)*.11,-Math.cos(a)*.11,blockers,1)
+  }
+  if(!done())failures.push([stage,x,z,p.x.toFixed(2),p.z.toFixed(2)])
+ }
+ assert.equal(failures.length,0,JSON.stringify(failures))
+})
+
+test('i58 diagonal input at heading 303 clears the east post',()=>{
+ let p={x:21.4,z:14.78}
+ for(let i=0;i<95;i++)p=travel(p.x,p.z,.05,.033,blockers,1)
+ assert.ok(p.x>=19.64 && Math.abs(p.z-17)<1.5,JSON.stringify(p))
+})
+test('return prompts route through the small crossing',()=>{
+ const nav=navigatorFor(blockers)
+ let p={x:34.6,z:17},crossed=false
+ const yaw=Math.PI*146.91/180
+ for(let i=0;i<190 && Math.hypot(p.x-1,p.z+.8)>2.5;i++){
+  const a=nav(p.x,p.z,yaw,'arrived',true).key*Math.PI/4-yaw
+  for(let j=0;j<4;j++)p=travel(p.x,p.z,Math.sin(a)*.11,-Math.cos(a)*.11,blockers,-1)
+  if(p.x>24 && p.x<26 && p.z<3)crossed=true
+ }
+ assert.ok(crossed && Math.hypot(p.x-1,p.z+.8)<2.55,JSON.stringify(p))
+})

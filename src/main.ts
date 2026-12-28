@@ -1,9 +1,10 @@
-import {districtName,districtGuide} from './world/district'
+import {navigatorFor} from './world/navigation'
+import {districtName} from './world/district'
 import * as T from 'three'
 import './style.css'
 import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
-import {rampLength,guide,bridgeView,route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
+import {rampLength,bridgeView,route,deckEdges,onBridgeDeck,floorHeight,travel,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
 import {follow,westQuayView} from './player/camera'
 import {Journey} from './story/journey'
@@ -99,6 +100,7 @@ function begin(){
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  resize();window.addEventListener('resize',resize)
  cover.hidden=true;hud.hidden=false
+ const navigate=navigatorFor(world.blockers)
  let visitedWest=false, reachedPortal=false
  let crossingDirection=0, sideApproach=0, approachPresses=0, forwardPresses=0
  let lastApproachInput=0, approachYaw=0
@@ -189,6 +191,9 @@ function begin(){
   }
   const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?62+30*(1-T.MathUtils.smoothstep(eyeDistance,1,2.6)):62
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
+  // Shift stance along local depth only when the two feet overlap in profile.
+  const sideView=Math.sin(player.group.rotation.y-Math.atan2(camera.position.x-p.x,camera.position.z-p.z))
+  player.legs.forEach((leg,i)=>leg.position.z=(i===0?-1:1)*(.075+.105*sideView**4))
   player.group.visible=!first && eyeDistance>.95
   cameraMarker.hidden=first||inDialogue||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
@@ -196,7 +201,7 @@ function begin(){
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
-  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
+  const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':p.x>=31.55&&p.z<4.5?'Hàng chậu · Bờ tây':p.x>21.5&&p.x<31.55&&p.z<3?'Cầu nhỏ':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
   const placeText=el('place').querySelector('strong')!
   if(placeText.textContent!==place){
    placeText.textContent=place
@@ -204,11 +209,8 @@ function begin(){
   }
   const arrived=journey.stage==='arrived'
   if(arrived && p.x>=deckEdges[1]+rampLength && acrossBridge)visitedWest=true
-  const [waypoint,instruction]=districtGuide(p.x,p.z,journey.stage==='guided'||(arrived&&!visitedWest)) ?? (journey.stage==='exploring' ? [route.ferryman,'Gặp bác lái đò ở bến sông'] : guide(p.x,p.z,arrived,visitedWest))
-  const message=journey.stage==='exploring'?'Gặp bác lái đò ở bến sông':instruction
-  const bearing=Math.atan2(waypoint[0]-p.x,waypoint[1]-p.z)-input.yaw-Math.PI
-  const towardBoat=['↑','↗','→','↘','↓','↙','←','↖'][((Math.round(-bearing/(Math.PI/4))%8)+8)%8]
-  const hint=modal||(near&&arrived)?'':atBridge&&journey.stage==='exploring'?'Bác lái đò ở bến sông có chuyện muốn kể.':message+' '+towardBoat
+  const {message,prompt}=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest)
+  const hint=modal||(near&&arrived)?'':message+(near&&journey.stage==='exploring'?' · E':' · '+prompt)
   if(tip.textContent!==hint)tip.textContent=hint
   if(qa){
    const direction=camera.getWorldDirection(new T.Vector3())

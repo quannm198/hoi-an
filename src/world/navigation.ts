@@ -1,0 +1,64 @@
+import {travel,walkable} from './route.ts'
+
+type Obstacles=Parameters<typeof travel>[4]
+type Stage='exploring'|'guided'|'arrived'
+const prompts=['↑ W','↗ W+D','→ D','↘ S+D','↓ S','↙ S+A','← A','↖ W+A']
+const width=176, size=width*76
+const cell=(x:number,z:number)=>Math.round(2*x)+76+width*(Math.round(2*z)+4)
+
+// Flood from each destination only once. A blocked corner cannot connect two streets.
+export function navigatorFor(bounds:Obstacles){
+ const open=new Uint8Array(size)
+ for(let i=0;i<size;i++){
+  const x=(i%width-76)/2,z=(Math.floor(i/width)-4)/2
+  if(walkable(x,z) && !bounds.some(({min,max})=>{
+   const a=Math.max(min.x-x,0,x-max.x),b=Math.max(min.z-z,0,z-max.z)
+   return a*a+b*b<.46*.46
+  }))open[i]=1
+ }
+ const maps=new Map<number,Int16Array>()
+ function distances(goal:number){
+  const cached=maps.get(goal)
+  if(cached)return cached
+  const d=new Int16Array(size).fill(30000),queue=[goal]
+  d[goal]=0
+  for(let k=0;k<queue.length;k++){
+   const i=queue[k]
+   for(const j of [i+1,i-1,i+width,i-width]){
+    if(open[j] && d[j]===30000){d[j]=d[i]+1;queue.push(j)}
+   }
+  }
+  maps.set(goal,d)
+  return d
+ }
+ let previous:{x:number,z:number,yaw:number,stage:Stage,west:boolean,message:string,key:number,prompt:string}|undefined
+ return (x:number,z:number,yaw:number,stage:Stage,west:boolean)=>{
+  if(previous && previous.stage===stage && previous.west===west && previous.yaw===yaw &&
+    Math.hypot(x-previous.x,z-previous.z)<.08)return previous
+  const returning=stage==='arrived' && west
+  const boat=stage==='exploring'||returning
+  const goal=boat?(x>31.5 && z>3?cell(32.5,2):cell(1,0)):
+   x<17 && z<4.3 && x> -3?cell(18,2):cell(34.5,17)
+  const message=stage==='exploring'?'Gặp bác lái đò ở bến sông':returning?'Về bến gặp bác lái đò':
+   stage==='guided'?'Đi dọc phố tới Chùa Cầu':'Qua cầu sang Nguyễn Thị Minh Khai'
+  const d=distances(goal)
+  // Score real key directions, including sliding, instead of the auto-framed view.
+  let best=Infinity,key=0
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4-yaw,dx=Math.sin(a)*.11,dz=-Math.cos(a)*.11
+   let p={x,z}
+   for(let n=0;n<5;n++)p=travel(p.x,p.z,dx,dz,bounds)
+   const progress=Math.hypot(p.x-x,p.z-z)
+   if(progress<.12)continue
+   let cost=Infinity
+   for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){
+    const cx=Math.round(p.x*2)+u,cz=Math.round(p.z*2)+v
+    cost=Math.min(cost,d[cell(cx/2,cz/2)]*.5+Math.hypot(cx/2-p.x,cz/2-p.z))
+   }
+   cost-=progress*.3
+   if(cost<best){best=cost;key=i}
+  }
+  previous={x,z,yaw,stage,west,message,key,prompt:prompts[key]}
+  return previous
+ }
+}

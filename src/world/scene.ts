@@ -30,10 +30,12 @@ export function buildWorld(scene:T.Scene){
    obstacle(x,z,.76,.76,1.45)
    put(new T.CylinderGeometry(.38,.24,.44,10),0x986b4d,x,.22,z)
    box(x,.85,z,.09,1.04,.09,wood)
+   const leaves=parts.length
    for(let j=0;j<8;j++){
      const angle=j*Math.PI/4
      put(new T.SphereGeometry(1,6,4).scale(.63,.09,.17),0x70854c,x+Math.cos(angle)*.38,1.4,z+Math.sin(angle)*.38,0,-angle,-.19)
    }
+   cameraPieces.push(...parts.slice(leaves))
  }
  function lantern(x:number,y:number,z:number,c=0xb44229){
    box(x,y+.5,z,.03,.7,.03,dark);oval(x,y,z,.26,.35,.26,c)
@@ -86,6 +88,7 @@ export function buildWorld(scene:T.Scene){
  const canalStart=parts.length, canalBlockers=blockers.length
  function quay(z:number){
    box(42,-.79,z,40,1.58,6,stone)
+   if(z<12)box(42,-.77,-3.1,40,1.54,8.1,stone)
    const edge=z<12?z+3:z-3
    const face=edge+(z<12?.035:-.035)
    for(let row=0;row<4;row++)for(let j=0;j<34;j++){
@@ -177,15 +180,16 @@ export function buildWorld(scene:T.Scene){
    box(x-.14,.48,z,.42,.08,.78,0xa99478)
    box(x,1.38,z,.62,.12,2.12,0x96816b)
    for(let j=0;j<12;j++)box(x-.258,.06+(j%3)*.05,z-.89+j*.16,.025,.13,.16,0x93856c)
+   box(x,-.76,z,.76,1.54,2.2,stone)
    obstacle(x,z,.64,2.13,1.46)
  }
  // A short crossing at the canal mouth gives the same transverse view as
  // the Street View reference; the playable route continues on the right quay.
- box(27,.015,11.65,2.2,.22,11.9,stone)
+ box(27,-.11,11.65,2.2,.22,11.9,stone)
  for(const x of [25.97,28.03]){
    obstacle(x,11.55,.09,9.65,.85)
    box(x,.8,11.55,.09,.1,9.65,0x4c5653)
-   for(let z=6.9;z<16.5;z+=.62)box(x,.48,z,.06,.63,.06,0x53605e)
+   for(let z=6.9;z<16.5;z+=.62)box(x,.4,z,.06,.8,.06,0x53605e)
  }
  box(50.75,-.72,34,42.5,1.4,21,0xb6a888)
  box(68,-.72,14,13,1.4,48,0xb6a888)
@@ -318,7 +322,10 @@ export function buildWorld(scene:T.Scene){
    const corner=(x:number,z:number)=>new T.Vector3(x,x===edge?deckHeight:0,17+z)
    board(corner(left,-deckHalfWidth),corner(left,deckHalfWidth),corner(right,deckHalfWidth),corner(right,-deckHalfWidth),stone)
  }
- for(let i=0;i<6;i++)box(18.5,.012,13.5+i*.65,.62,.024,.55,0xe0c998)
+ // The rendered quay must support the entire east approach, including feet at the edge.
+ box(20.5,-.76,14.12,2.9,1.52,2.5,stone)
+ for(let i=0;i<7;i++)box(18.46,.042,12.9+i*.64,.78,.012,.59,0xe0c998)
+ for(let i=0;i<4;i++)box(19.15+i*.64,.042,14.1,.59,.012,.78,0xe0c998)
  // Low ochre quay wall screens the canal at the turn. Its end opens the view upstream.
  box(20.9,1.24,5.53,.38,2.48,1.36,0xcaa353)
  box(20.9,2.54,5.53,.49,.12,1.46,0x86715b)
@@ -336,8 +343,8 @@ export function buildWorld(scene:T.Scene){
  }
  buildDistrict(scene,box,obstacle,house,lantern)
  // Paving leads into the centre of each portal from the adjoining quay.
- for(const x of [18.9,34.2]){
-   for(let i=-2;i<=2;i++)box(x+i*.47,.046,17,.43,.035,2.35,0xb8aa95)
+ for(const x of [17.65,35.3]){
+   for(let i=-2;i<=2;i++)box(x+i*.47,.04,17,.43,.01,2.35,0xb8aa95)
  }
  tree(-19,3.76,3.55);tree(-8,3.76,3.85)
  // Open clinker hull, built in transverse stations from stern to bow.
@@ -378,6 +385,20 @@ export function buildWorld(scene:T.Scene){
  spar(new T.Vector3(boatX+.31,.59,boatZ),new T.Vector3(boatX+1.18,-1.02,boatZ+.74),.04,0x805536)
  put(new T.SphereGeometry(1,8,5).scale(.115,.37,.055),0x976544,boatX+1.26,-1.16,boatZ+.8,-.37,0,.44)
  const cameraBounds=blockers.concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
+ // Low rails obscure the feet even when a chest-height ray clears them.
+ for(const b of blockers){
+   if(b.max.y===.85 || b.max.y===.55){
+    const rail=b.clone()
+    rail.max.y=2.2
+    cameraBounds.push(rail)
+   }
+   if(b.max.y===3 && b.min.x<12 && b.max.x-b.min.x<.15){
+    const sign=b.clone()
+    sign.min.y=1.85
+    sign.max.z+=1.1;sign.min.z-=1.1
+    cameraBounds.push(sign)
+   }
+ }
  // Keep the lens inside the rails even when the eye ray clears the top bar.
  for(const rail of blockers.slice(bridgeBounds,bridgeBounds+2)){
    const screen=rail.clone()

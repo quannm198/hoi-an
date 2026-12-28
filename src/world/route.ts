@@ -83,9 +83,13 @@ export function travel(x:number,z:number,dx:number,dz:number,obstacles:readonly 
     return gapX*gapX+gapZ*gapZ<radius*radius
   })
   // Slide toward the open end only on contact with the east rail.
-  if(!onDeck && x>=19.15 && x<=21.4 && z>14.6 && z<15.3 && dz>Math.abs(dx) && !clear(x,z+Math.max(.16,dz))){
+  if(!onDeck && x>=19.15 && x<=21.4 && z>14.6 && z<15.3 && dz>speed*.25 && !clear(x,z+Math.max(.16,dz))){
     dx=-speed
     dz=Math.max(-speed,Math.min(0,14.76-z))
+  }else if(x>=18.92 && x<19.35 && z>=14.6 && z<15.95 && dx>0 && dz>speed*.25){
+    // Let diagonal movement round the foot of the post before turning onto the ramp.
+    dx=0
+    dz=speed
   }
   if(clear(x+dx,z)) x+=dx
   if(clear(x,z+dz)) z+=dz
@@ -115,24 +119,4 @@ export function enterLanding(x:number,z:number,distance:number,inward:number,obs
 
 export function bridgeView(x:number,z:number){
   return x>=eastEntrance-rampLength-.6 && x<=westEntrance+rampLength+.6 && Math.abs(z-bridgeCenter)<=deckHalfWidth
-}
-
-type Guide = [readonly number[],string]
-export function guide(x:number,z:number,arrived:boolean,visitedWest:boolean):Guide {
-  if(arrived && visitedWest){
-    if(x<21 && z<4.5)return [route.ferryman,'Đi dọc bến về gặp bác lái đò']
-    if(x<31.55 && z>4.5)return x<18.8 ? [route.cornerA,'Men theo bờ kênh về bến'] : [[18,17],'Qua cổng đông về bờ kênh']
-    if(x<31.55 || (x<=33 && z>=1.65 && z<=2.35))return [[18,2],'Qua cầu nhỏ về bến']
-    if(z>15 && x<34)return [[34.6,17],'Ra khỏi cổng tây']
-    if(z>14.8)return [[34.6,14.5],'Rẽ về phía cầu nhỏ']
-    if(z>11.8 && Math.abs(x-32.7)>.2)return [[32.7,Math.min(z,14.5)],'Men theo hàng chậu về cầu nhỏ']
-    return [[32.7,2],'Theo bờ kênh tới cầu nhỏ']
-  }
-  if(z>12 && x<18.3)return [[18.7,17],'Trở ra bờ kênh, tới cổng đông']
-  if(z>15 && Math.abs(z-17)<1.45 && x>=18.3)return [[34.6,17],'Qua Chùa Cầu sang Nguyễn Thị Minh Khai']
-  if(z>=12 && x>21 && x<33.4)return [[34.6,17],'Qua Chùa Cầu sang Nguyễn Thị Minh Khai']
-  if(z>=12)return [[18.7,17],'Đi tới cổng đông Chùa Cầu']
-  if(x<16.4 && z<5)return [route.cornerA,'Đi dọc bến tới cầu nhỏ']
-  if(z<5)return [x>21?route.cornerA:route.revealB,'Rẽ trước cầu nhỏ, theo bờ kênh']
-  return [[18.7,17],'Đi dọc bờ kênh tới Chùa Cầu']
 }

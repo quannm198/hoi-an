@@ -2,18 +2,21 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Scene,PerspectiveCamera,Vector3} from 'three'
 import {buildWorld} from '../src/world/scene.ts'
-import {bridgeView,guide,travel,floorHeight} from '../src/world/route.ts'
+import {navigatorFor} from '../src/world/navigation.ts'
+import {bridgeView,travel,floorHeight} from '../src/world/route.ts'
 import {follow} from '../src/player/camera.ts'
 
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},strokeRect(){},fillText(){}})})}
 const {blockers,cameraBounds}=buildWorld(new Scene())
 
+const nav=navigatorFor(blockers)
+
 test('no reset in Tran Phu or arrow reversal on the east deck',()=>{
   for(const [x,z] of [[16.29,16.66],[16.26,16.66],[15.8,21.07],[20.16,17],[20.13,17]]){
-    const [[tx,tz]]=guide(x,z,false,false)
-    assert.ok(tx>x && tz===17)
+    const {key}=nav(x,z,Math.PI,'guided',false)
+    assert.ok([5,6,7,4].includes(key),JSON.stringify({x,z,key}))
   }
-  assert.deepEqual(guide(18,17,true,true)[0],[18,2])
+  assert.match(nav(18,17,Math.PI,'arrived',true).message,/Về bến/)
 })
 
 test('follow arrows around the west rail, down the quay and over the small bridge',()=>{
@@ -22,8 +25,8 @@ test('follow arrows around the west rail, down the quay and over the small bridg
     if(p.x>21.5)arrived=true
     if(p.x>=34.12)west=true
     if(west && Math.hypot(p.x-1,p.z+.8)<2.55)break
-    const [[x,z]]=guide(p.x,p.z,arrived,west)
-    const angle=Math.round(Math.atan2(z-p.z,x-p.x)*4/Math.PI)*Math.PI/4
+    const {key}=nav(p.x,p.z,Math.PI,arrived?'arrived':'guided',west)
+    const angle=Math.PI/2+key*Math.PI/4
     p=travel(p.x,p.z,.06*Math.cos(angle),.06*Math.sin(angle),blockers,p.x>32.8?-1:1)
   }
   assert.ok(west && Math.hypot(p.x-1,p.z+.8)<2.55,JSON.stringify(p))

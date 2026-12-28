@@ -15,20 +15,6 @@ export function districtName(x:number,z:number){
  return cross && !middle?axis+' · '+cross:cross||axis
 }
 
-// Route through the nearest open connector, never through a row of houses.
-export function districtGuide(x:number,z:number,toBridge:boolean):[number[],string]|undefined{
- if(x>15.8 || z<=3.25 || z>19.5)return
- if(z<4.25)return
- if(toBridge && z>=16)return [[18.7,17],'Theo Trần Phú tới Chùa Cầu']
- if(x>=10 && z>=8.5 && z<=11.9 && toBridge)return [[18,10.5],'Ra bờ kênh, rẽ về phía cầu']
- const lane=[streets.chau,streets.le,streets.hoang].reduce((a,b)=>Math.abs(x-a)<Math.abs(x-b)?a:b)
- if(Math.abs(x-lane)>1.6 && (z>=16.35 || z>=8.65 && z<=11.4)){
-  const row=z>14?streets.tran:z<6?streets.bach:streets.nguyen
-  return [[lane,row],toBridge?'Qua đường ngang lên Trần Phú':'Ra đường ngang về bến']
- }
- return [[lane,toBridge?streets.tran:streets.bach],toBridge?'Đi tới Trần Phú':'Ra Bạch Đằng về bến']
-}
-
 type Box=(x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>void
 type Block=(x:number,z:number,w:number,d:number,h:number)=>void
 type House=(x:number,z:number,w:number,c:number,floors:number)=>void
@@ -42,10 +28,10 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   for(const side of [-1,1])box(-10,.013,z+side*1.72,51,.01,.065,0xeee0bd)
  }
  for(const x of [streets.chau,streets.le,streets.hoang]){
-  box(x,.018,9.5,4,.012,19,0xb29b84)
+  box(x,.018,9.5,4,.012,19,0x676e68)
   for(let i=0;i<19;i++)for(let j=0;j<4;j++){
-   const tone=[0xcabcaa,0xbcae9b,0xc4b39a][(i+j*2)%3]
-   box(x+j-1.5,.026,i+.5+(j%2)*.4,.98,.008,.98,tone)
+   const tone=[0xa8afab,0x8e9998,0xc0c3b8][(i+j*2)%3]
+   box(x+j-1.5,.026,i+.5+(j%2)*.4,.95,.008,.95,tone)
   }
  }
  function row(x:number,z:number,w:number,i:number){
@@ -56,6 +42,7 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
    box(x+w*dx,1.05,z-2.12,w*.24,2.1,.09,wood)
    box(x+w*dx,1.13,z-2.18,w*.19,1.8,.04,0x342f29)
    for(const side of [-1,1])box(x+w*dx+side*w*.10,1.04,z-2.25,.08,2.08,.21,0x925a36)
+   if(floors===2)for(let j=-2;j<=2;j++)box(x+w*dx,3.45+j*.2,z-2.22,.82,.07,.12,0x76846c)
    if(floors===2)box(x+w*dx,2.81,z-2.23,1,.11,.32,stone)
    if(floors===2)box(x+w*dx,3.45,z-2.14,.84,1.24,.09,0x48534b)
   }
@@ -106,7 +93,10 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   const sign=new T.Mesh(plane,mats.get(name))
   sign.position.set(x,y,z);sign.rotation.y=angle;scene.add(sign)
  }
- for(const z of [2,10.5,17.5])label('Hoàng Văn Thụ · Hết tuyến',-35.55,1.5,z,Math.PI/2)
+ for(const z of [2,10.5,17.5]){
+  box(-35.29,2.37,z,.18,.56,2.38,wood)
+  label('Hoàng Văn Thụ · Hết tuyến',-35.18,2.37,z,Math.PI/2)
+ }
  for(const [x,name] of [[7.5,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[-33,'Hoàng Văn Thụ']] as const){
   for(const [z,axis] of [[2,'Bạch Đằng'],[10.5,'Nguyễn Thái Học'],[17.5,'Trần Phú']] as const){
    const px=x+2.03,pz=z+(z===2?1.91:-1.9)

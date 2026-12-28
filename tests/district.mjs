@@ -37,6 +37,14 @@ try{
   await page.keyboard.down(key);await page.clock.runFor(Math.round(Math.abs(delta)*1000/3.7));await page.keyboard.up(key)
   assert.ok(Math.abs((await pos())[axis]-v)<.24,JSON.stringify({v,p:await pos()}))
  }
+ async function faceEast(name){
+  for(const delta of [262,-262]){
+   await page.mouse.move(350,220);await page.mouse.down()
+   await page.mouse.move(350+delta,220);await page.mouse.up()
+   await page.clock.runFor(32)
+   if(delta>0)await shot(name)
+  }
+ }
  await go(0,2);await go(1,0)
  for(let i=0;i<4;i++)await page.keyboard.press('e')
  await go(1,2);await go(0,7.5);await shot('chau-bach')
@@ -46,9 +54,9 @@ try{
  await go(0,-15.2);await shot('le-tran')
  await go(1,10.5);await shot('le-nguyen')
  await go(1,2);await shot('le-bach')
- await go(1,17.5);await go(0,-33);await shot('hoang-tran')
- await go(1,10.5);await shot('hoang-nguyen')
- await go(0,7.5);await go(1,2);await go(0,-33);await shot('hoang-bach')
+ await go(1,17.5);await go(0,-33);await shot('hoang-tran');await faceEast('edge-tran')
+ await go(1,10.5);await shot('hoang-nguyen');await faceEast('edge-nguyen')
+ await go(0,7.5);await go(1,2);await go(0,-33);await shot('hoang-bach');await faceEast('edge-bach')
  await page.keyboard.press('v');await go(1,10.5);await go(0,18.5)
  await go(1,17);await page.keyboard.down('a');await page.clock.runFor(1300);await page.keyboard.up('a')
  assert.equal(await page.locator('#speaker').innerText(),'Đã đến Chùa Cầu')
