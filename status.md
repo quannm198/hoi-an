@@ -2,11 +2,16 @@
 
 ## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
 
-**Đã gửi Muse QA, chưa nghiệm thu** · 28/12/2026 · `hoian-c5f315a8503acaa5` · [b920d54](https://github.com/quannm198/hoi-an/commit/b920d54). Đã kiểm mã màn đầu [localhost](http://localhost:4193/?qa=1) và gửi qua tab Muse trong app. Đề nghị trọn lượt đi về không tải lại, không dùng Về đường đi. Dừng sau bàn giao, không hẹn giờ.
+**Đã bàn giao nhóm A, chờ Muse QA** · 28/12/2026 · `hoian-888ab47c73507bd7` · [0907b5f](https://github.com/quannm198/hoi-an/commit/0907b5f). Đã kiểm hash trên màn đầu [localhost](http://localhost:4193/?qa=1) và gửi Muse qua tab trong app. Một lượt đi về không tải lại, không dùng Về đường đi. Chưa nghiệm thu, không hẹn giờ.
 
-- Theo [QA d8454900](docs/qa/qa-hoian-d8454900b5eeb4a7.md) và [brief](docs/qa/codex-brief-hoian-after-d8454900-20261228.md), sửa góc 3 dọc chậu và cầu nhỏ, tư thế chân, cửa, lát phố, biển và móng. Gỡ vệt trang trí vượt mặt đường. [Nhật ký thiết kế](docs/design-log.md) và [ảnh Codex](docs/qa/c5f315a8).
-- Build, 15/15 test, Playwright Edge hai đầu cầu A3/W8, xoay máy phố tây, 9 nút, tuyến cũ offline và về bến hiện E đều đạt. Kiểm riêng bằng máy chủ thử đặt điểm đầu X21,40 Z14,78 và nhấn A hướng 303°, lên sàn X20,73 Z17,00 Y0,19. Ảnh đặt tư thế tại i57–i61 thấy nhân vật và chân. i56 X33,64 Z9,23 ngoài biên đi bộ nên yêu cầu Muse ghi điểm gần nhất đi được.
-- Chờ Muse kiểm độc lập tính liên tục của camera, che khuất, hướng chéo, các điểm còn thiếu ảnh và đồ họa. Chưa đóng Phase 1.
+- [Cổng A/B](docs/qa/phase1-exit-gate-ab-20261228.md) và [brief](docs/qa/codex-brief-hoian-after-c5f315a-20261228.md). Giữ hướng camera giữa cầu nhỏ và hàng chậu, làm mờ vật cản tầm nhìn, tách hướng phím và mũi tên màn hình, chỉnh biển theo nút giao và xử lý bấm nhanh A ở cổng đông. Nhóm B chuyển [backlog Phase 4](docs/backlog.md).
+- Muse xác nhận điểm đầu X21,40 Z14,78 hoặc Z14,59 Y0. Chỉ A với hướng điều khiển 33°, nhân vật đi 303° vào sàn X19,64–33,32 Z15,298–18,702 Y0,19. X33 là mép hợp lệ ở hàng chậu.
+- Build, 18/18 test và các lượt Playwright Edge A3/W8, 9 nút, tuyến cũ offline đều đạt. Thử riêng trên máy chủ kiểm tra, bấm rời A từ Z14,59 lên sàn sau 11 lần, giữ A từ Z14,78 cũng lên sàn. i112–i116 giữ góc 258°. [Ảnh Codex](docs/qa/888ab47c) và [nhật ký](docs/design-log.md).
+- Chờ biên bản độc lập, chỉ nhóm A quyết định kết thúc Phase 1.
+
+### Lượt trước · 28/12/2026
+
+[QA c5f315a8](docs/qa/qa-hoian-c5f315a8503acaa5.md) đi trọn tuyến nhưng còn vướng camera, mũi tên, biển và cổng đông.
 
 ### Lượt trước · 27/12/2026
 
