@@ -43,3 +43,7 @@ Chấp nhận tuyến chơi đơn theo [biên bản Muse](qa/qa-hoian-4e8d4217c1
 ## D12 · Thứ tự phase sau tuyến chính · 24/12/2026
 
 Anh chốt: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Thụ → Phase 2 NPC/nhiệm vụ nhỏ → Phase 3 âm thanh**, rồi mới tới hình ảnh, thiết bị/offline, mở rộng tiếp theo và bạn đồng hành. Phase 1 khoanh sẵn điểm neo để Phase 2 đặt NPC/nhiệm vụ; Phase 3 phủ âm thanh lên lõi bản đồ và điểm NPC đã có. Thứ tự này thay việc chọn A/B/C trong bản roadmap trước. Anh cho phép chuyển sang tạo Phase 3 ngay khi Phase 2 hoàn thành, không cần xin phép lại bước khởi động; demo vẫn phải qua anh nghe duyệt trước khi tích hợp, và giọng bác lái đò vẫn là quyết định riêng.
+
+## D13 · Nghiệm thu Phase 1 · 29/12/2026
+
+Chủ dự án chốt hoàn thành Phase 1 trên bản `hoian-989de04098386616` theo [biên bản Muse](qa/qa-hoian-989de04098386616.md). Phase 2 mới được phép lập kế hoạch cùng Muse. Phạm vi NPC, nhiệm vụ và vị trí tương tác cụ thể chờ chủ dự án duyệt trước khi triển khai. Giữ thứ tự ở D12.

@@ -116,3 +116,15 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 ### Kết quả TK40–41 · hoian-989de04098386616
 
 Đạt nội bộ. [Ảnh](qa/989de040) gồm i55-before, approach-12.4-0 và inside-17.2-0 trước/sau ranh giới, east-taps và east-offset ở 0/5/10 lần A trên máy chủ thử, ảnh tên phố từ bản đóng gói. Đo 750 tư thế, 42 lượt đặt khung kiểm ranh giới vào/ra. Mở rộng từ 16 lên 380 điểm đầu 303° đều lên sàn. Ở 2 mốc Playwright sau 10 A lần lượt X20,00 và 19,80, cùng Z17 Y0,19. Chưa đo bàn phím vật lý hay điện thoại thật. Chờ Muse đánh giá độc lập. Chưa có quyết định cần anh chốt.
+
+### 29/12/2026 · TK42 · Phạm vi dự thảo Phase 2
+
+- Chủ dự án đã nghiệm thu Phase 1, yêu cầu lập kế hoạch và chờ duyệt trước khi làm game.
+- Muse đề xuất chuỗi năm NPC để người chơi khám phá nhiều phố. Em đề xuất thử một lượt giao chè với hai NPC mới trước, kết thúc khi về bến. Luồng ngắn giúp kiểm tra chọn đúng NPC, tác động lên phím E và khả năng bỏ qua trước khi đưa tương tác tới gần cầu. Đánh đổi là lượt đầu chưa đi hết ba trục.
+- Chờ phản biện và duyệt. Kiểm bằng hai lượt nhận và bỏ qua, đối chiếu bản 989de040. Chưa thay đổi game.
+
+### 29/12/2026 · TK43 · Bát chè cho người làm đèn
+
+- Muse đồng ý thử hai NPC trước. Nếu mở rộng, Muse đề nghị treo đèn ở phía Minh Khai sau khi qua cầu, cách trục hàng chậu. Chưa đặt điểm treo trong đợt thử.
+- Em đề xuất lời nhắn của người thợ làm đoạn kết ở bến. Bác xác nhận đã nhận lời nhắn rồi vẫn cho nghe lại chỉ đường. Giữ nhánh phụ độc lập để người chơi có thể ghé cầu trước hoặc sau khi giao chè. Chỉ lưu trong lượt, không thêm túi đồ hay mũi tên phụ. Đánh đổi là người chơi phải hỏi lại khi quên đường.
+- Hai bên đã thống nhất phạm vi đề nghị, chưa kiểm game. [Kế hoạch và các tình huống nghiệm thu](phase-2-npc.md). Chờ anh duyệt 2A, chưa duyệt các vai còn lại.

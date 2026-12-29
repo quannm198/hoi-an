@@ -1,12 +1,21 @@
 # Trạng thái dự án Hội An
 
-## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
+## 29/12/2026 · Phase 1 hoàn thành · Phase 2 chờ duyệt
 
-**29/12/2026 · hoian-989de04098386616 · Đã gửi Muse, chờ QA độc lập** · [localhost](http://localhost:4193/?qa=1)
+Chủ dự án đã nghiệm thu **hoian-989de04098386616** ([1533a50](https://github.com/quannm198/hoi-an/commit/1533a50)). Đây là bản đối chiếu cho các lượt sau. [Quyết định D13](docs/decisions.md) · [Lộ trình](docs/roadmap.md) · [Kế hoạch Phase 2](docs/phase-2-npc.md)
+
+- [Muse xác nhận nhóm A đạt](docs/qa/qa-hoian-989de04098386616.md) trong một lượt không tải lại và không dùng Về đường đi. Đủ 36 ô biển và HUD, gồm 9 nút × hai trục tiếp cận × hai camera. Thoại E, báo đến cầu một lần và quay về bến qua hàng chậu, cầu nhỏ ở 258° đều đạt.
+- Cổng đông 303° lên sàn Y0,19 sau 2 × 5 A. Muse xuất phát gần hai mốc, Playwright kiểm đúng hai tọa độ. [Brief kết thúc](docs/qa/codex-brief-hoian-after-989de040-20261229.md).
+- Phase 4 theo dõi camera góc 1 sát tường và vị trí biển thay đổi theo camera. Giữ phím thật còn chờ thử trên thiết bị. Không chặn nghiệm thu theo [tiêu chí A/B](docs/qa/phase1-exit-gate-ab-20261228.md).
+- **Việc tiếp theo** là chủ dự án duyệt phạm vi NPC và nhiệm vụ. Chưa triển khai Phase 2, chưa tạo âm thanh.
+
+## Lịch sử bàn giao Phase 1
+
+**29/12/2026 · hoian-989de04098386616 · Phiếu giao Muse trước nghiệm thu** · [localhost](http://localhost:4193/?qa=1)
 
 - Theo [biên bản](docs/qa/qa-hoian-f0e0b48964a00355.md) và [brief Muse](docs/qa/codex-brief-hoian-after-f0e0b489-20261229.md), dùng chung vùng giao lộ cho biển và HUD. Ngoài vùng chỉ hiện tên phố trên HUD. Trong vùng biển đọc đủ hai tên. Sửa bước nhanh chéo và xử lý vướng chân cột đông bằng kiểm tra va chạm. [Nhật ký](docs/design-log.md) · [Ảnh đối chiếu](docs/qa/989de040).
 - Build, 19/19 kiểm thử, 750 khung biển và HUD, 42 khung qua ranh giới, 380 điểm đầu 303° đạt. Playwright 2×5 A từ X21,37 Z14,72 và X21,22 Z14,59 cùng lên sàn Y0,19. Bản đóng gói đạt 9 nút, về bến, A3/W8 hai đầu, hai camera, cảm ứng mô phỏng và offline.
-- Đã mở tab mới, xác minh mã và gửi Muse trong app. Yêu cầu 9 nút × 2 hướng × 2 camera, 2 mốc cổng đông, đi về trọn lượt không tải lại hay dùng Về đường đi, kiểm lại E, mốc một lần, HUD, hướng 258° hai chiều và biển đông 90°. Chưa xác nhận Muse nhận quyền điều khiển tab. Chưa đóng Phase 1. Không hẹn giờ.
+- Đã mở tab mới, xác minh mã và gửi Muse trong app. Yêu cầu 9 nút × 2 hướng × 2 camera, 2 mốc cổng đông, đi về trọn lượt không tải lại hay dùng Về đường đi, kiểm lại E, mốc một lần, HUD, hướng 258° hai chiều và biển đông 90°. Kết quả nghiệm thu ở đầu trang.
 
 ### Lịch sử · Bản f0e0b489
 

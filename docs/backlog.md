@@ -31,3 +31,8 @@ Phiên bản hiện tại ưu tiên chơi đơn offline. Âm thanh theo vị tr�
 ## Phase 4 · Nhóm B từ QA c5f315a8
 
 Theo [phân nhóm đã duyệt](qa/phase1-exit-gate-ab-20261228.md), dành cho Phase 4 các chi tiết cửa và tay nắm, lát phố và vệt gỗ, tường trống, móng, hình lá cọ và đất chậu, dầm dưới cầu nhỏ và que gỗ nếu không cản đường. Khi vật thể cản di chuyển hoặc che nhân vật trên tuyến chính, xử lý phần ảnh hưởng lối chơi ở nhóm A.
+
+## Ý tưởng ngoài đợt thử 2A · 29/12/2026
+
+- Phương án cũ trong roadmap cho người chơi quan sát một chi tiết trên mái Chùa Cầu rồi kể lại cho người làm đèn, có thể trả lời sai và thử lại. Cần kiểm chứng chi tiết trước khi viết thoại.
+- Ba vai phụ và điểm treo đèn do Muse đề xuất được giữ trong [kế hoạch Phase 2](phase-2-npc.md). Chờ anh chọn sau khi thử vòng giao chè.
