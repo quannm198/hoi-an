@@ -6,13 +6,24 @@ export const anchors={
  lantern:[6,6], assembly:[-22,18.9], oldHouse:[-5,9.3], lookout:[9,1]
 } as const
 
+const connectors=[[streets.chau,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[streets.hoang,'Hoàng Văn Thụ']] as const
+const axes=[[streets.bach,'Bạch Đằng'],[streets.nguyen,'Nguyễn Thái Học'],[streets.tran,'Trần Phú']] as const
+
+// Share both boundaries with the HUD, including the approach to each junction.
+function atJunction(x:number,z:number,cx:number,cz:number){
+ return z<=19.5 && Math.abs(x-cx)<=3 && Math.abs(z-cz)<=2.5
+}
+
 export function districtName(x:number,z:number){
  if(x>15.8 || z>19.5)return
  if(Math.hypot(x-1,z+.8)<2.55)return 'Bến sông'
+ for(const [cx,cross] of connectors)for(const [cz,axis] of axes){
+  if(atJunction(x,z,cx,cz))return axis+' · '+cross
+ }
  const cross=x<=-30.5?'Hoàng Văn Thụ':Math.abs(x-streets.le)<2.45?'Lê Lợi':Math.abs(x-streets.chau)<2.45?'Châu Thượng Văn':''
  const axis=z<4.3?'Bạch Đằng':z<11.9?'Nguyễn Thái Học':'Trần Phú'
  const middle=z>=4.3 && z<8.5 || z>=11.9 && z<16
- return cross && !middle?axis+' · '+cross:cross||axis
+ return middle && cross?cross:axis
 }
 
 type Box=(x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>void
@@ -86,8 +97,8 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
 
  const signs: {x:number,z:number,anchor:T.Vector3,face:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>,canvas:HTMLCanvasElement}[]=[]
  const plane=new T.PlaneGeometry(2.24,.88)
- for(const [x,cross] of [[streets.chau,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[streets.hoang,'Hoàng Văn Thụ']] as const){
-  for(const [z,axis] of [[streets.bach,'Bạch Đằng'],[streets.nguyen,'Nguyễn Thái Học'],[streets.tran,'Trần Phú']] as const){
+ for(const [x,cross] of connectors){
+  for(const [z,axis] of axes){
    const gate=x===streets.hoang
    const px=gate?-35.29:x+(x===streets.le?-2.3:z===2?1.32:2.03)
    const pz=gate?z:z+(z===2 || (z===10.5 && x===streets.chau)?1.68:-1.68)
@@ -103,7 +114,7 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
    ctx.fillText(cross,280,end?130:165,522)
    if(end){ctx.fillStyle='#ebca83';ctx.font='bold 39px Arial';ctx.fillText('Hết tuyến',280,188)}
    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
-   const material=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})
+   const material=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,depthTest:false})
    const anchor=new T.Vector3(px,gate?2.37:1.94,pz)
    const face=new T.Mesh(plane,material)
    face.renderOrder=10;face.visible=false;scene.add(face)
@@ -114,14 +125,11 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
  // viewed edge-on, or hidden behind the camera at the junction.
  const point=new T.Vector3()
  return (p:T.Vector3,camera:T.Camera,first:boolean)=>{
-  const nearest=p.z<6.25?streets.bach:p.z<14?streets.nguyen:streets.tran
   camera.updateMatrixWorld()
   for(const {x,z,anchor,face,canvas} of signs){
-   const active=z===nearest && Math.abs(p.x-x)<7
+   const active=atJunction(p.x,p.z,x,z)
    face.visible=false
    if(!active){canvas.hidden=true;continue}
-   const atNode=Math.abs(p.x-x)<=3.4 && Math.abs(p.z-z)<=2.5
-   face.material.depthTest=!atNode
    const w=innerWidth,h=innerHeight
    const hud=document.getElementById('hud')!
    const top=w<=650?150:Math.max(document.getElementById('place')!.getBoundingClientRect().bottom,
@@ -156,7 +164,7 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
      face.visible=true
     }
    }
-   canvas.hidden=face.visible || !atNode
+   canvas.hidden=face.visible
    if(!canvas.hidden && !canvas.parentElement)hud.append(canvas)
   }
  }

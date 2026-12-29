@@ -70,6 +70,35 @@ try{
  for(const [x,cross] of [[7.5,'Châu Thượng Văn'],[-15.2,'Lê Lợi'],[-33,'Hoàng Văn Thụ']]){
   for(const [z,axis] of [[2,'Bạch Đằng'],[10.5,'Nguyễn Thái Học'],[17.5,'Trần Phú']])nodes.push([x,z,axis,cross])
  }
+ // Outside a junction neither the board nor the HUD should claim two streets.
+ const approaches=[[12.40,17.20,74],[13.33,11.39,74],[-29.05,1.26,90],[13.44,2,90]]
+ // Cross both sides of the switch in successive frames, including 74° at i55.
+ for(const [x,z,h,axis,cross] of [[10.5,17.2,74,'Trần Phú','Châu Thượng Văn'],
+  [10.5,11.39,74,'Nguyễn Thái Học','Châu Thượng Văn'],[-30,1.26,90,'Bạch Đằng','Hoàng Văn Thụ']]){
+  approaches.push([x+.02,z,h])
+  for(const v of [false,true])for(const step of [.2,.02,-.02,-.2,-.02,.02,.2]){
+   await page.evaluate(args=>window.pose(args),[x+step,z,h,v])
+   await page.clock.runFor(16)
+   const {labels}=await page.evaluate(()=>window.readSigns())
+   const hud=await page.locator('#place strong').innerText()
+   assert.equal(labels.length,step<0?1:0)
+   assert.equal(hud,step<0?axis+' · '+cross:axis)
+   if(step<0)assert.deepEqual(labels[0].text.slice(0,2),[axis,cross])
+   if(step===-.2)await page.screenshot({path:dir+'/inside-'+z+'-'+Number(v)+'.jpg'})
+  }
+  nodes.push([x-.02,z,axis,cross])
+ }
+ const errors=[]
+ for(const [x,z,h] of approaches)for(const v of [false,true]){
+  await page.setViewportSize({width:900,height:560})
+  await page.evaluate(args=>window.pose(args),[x,z,h,v])
+  await page.clock.runFor(32)
+  const {labels}=await page.evaluate(()=>window.readSigns())
+  const hud=await page.locator('#place strong').innerText()
+  await page.screenshot({path:dir+'/approach-'+x+'-'+Number(v)+'.jpg'})
+  if(labels.length || hud.includes('·'))errors.push({x,z,h,hud,labels})
+ }
+ assert.deepEqual(errors,[])
  let count=0,physical=0
  for(const [width,height] of [[900,560],[390,844],[844,390]]){
   await page.setViewportSize({width,height})
@@ -82,6 +111,7 @@ try{
    const msg=JSON.stringify({name,labels,avoid})
    if(labels[0]?.physical)physical++
    assert.equal(labels.length,1,msg)
+   assert.equal(await page.locator('#place strong').innerText(),axis+' · '+cross,msg)
    const [{text,box:[l,t,r,b]}]=labels
    assert.deepEqual(text,axis==='Bạch Đằng'&&cross==='Hoàng Văn Thụ'?[axis,cross,'Hết tuyến']:[axis,cross],msg)
    assert.ok(l>=0&&t>=0&&r<=width&&b<=height&&r-l>=124&&b-t>=40,msg)

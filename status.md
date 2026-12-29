@@ -2,7 +2,15 @@
 
 ## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
 
-**29/12/2026 · Đã gửi Muse QA, chờ kết quả** · hoian-f0e0b48964a00355 · [8352f11](https://github.com/quannm198/hoi-an/commit/8352f11) · [localhost](http://localhost:4193/?qa=1)
+**29/12/2026 · hoian-989de04098386616 · Đã gửi Muse, chờ QA độc lập** · [localhost](http://localhost:4193/?qa=1)
+
+- Theo [biên bản](docs/qa/qa-hoian-f0e0b48964a00355.md) và [brief Muse](docs/qa/codex-brief-hoian-after-f0e0b489-20261229.md), dùng chung vùng giao lộ cho biển và HUD. Ngoài vùng chỉ hiện tên phố trên HUD. Trong vùng biển đọc đủ hai tên. Sửa bước nhanh chéo và xử lý vướng chân cột đông bằng kiểm tra va chạm. [Nhật ký](docs/design-log.md) · [Ảnh đối chiếu](docs/qa/989de040).
+- Build, 19/19 kiểm thử, 750 khung biển và HUD, 42 khung qua ranh giới, 380 điểm đầu 303° đạt. Playwright 2×5 A từ X21,37 Z14,72 và X21,22 Z14,59 cùng lên sàn Y0,19. Bản đóng gói đạt 9 nút, về bến, A3/W8 hai đầu, hai camera, cảm ứng mô phỏng và offline.
+- Đã mở tab mới, xác minh mã và gửi Muse trong app. Yêu cầu 9 nút × 2 hướng × 2 camera, 2 mốc cổng đông, đi về trọn lượt không tải lại hay dùng Về đường đi, kiểm lại E, mốc một lần, HUD, hướng 258° hai chiều và biển đông 90°. Chưa xác nhận Muse nhận quyền điều khiển tab. Chưa đóng Phase 1. Không hẹn giờ.
+
+### Lịch sử · Bản f0e0b489
+
+**29/12/2026 · Muse đã QA, còn lỗi tiếp cận biển** · hoian-f0e0b48964a00355 · [8352f11](https://github.com/quannm198/hoi-an/commit/8352f11) · [localhost](http://localhost:4193/?qa=1)
 
 - [QA trước](docs/qa/qa-hoian-888ab47c73507bd7.md) chỉ còn lỗi biển che hoặc cắt. Theo [brief](docs/qa/codex-brief-hoian-after-888ab47c-20261228.md), biển dùng chung chữ xuôi cả hai hướng và chuyển sang góc khi thiếu chỗ. Giữ va chạm đi bộ, bỏ giới hạn camera riêng của biển. [Nhật ký](docs/design-log.md) và [ảnh đối chiếu](docs/qa/f0e0b489).
 - Build, 18/18 test đạt. Playwright đo 660/660 khung tại 13 mốc và 9 tâm giao lộ, 5 hướng, 2 camera, 3 kích thước. 71 biển trong cảnh, 589 dùng góc dự phòng. Đã qua district, east-qa, walk, mobile và offline. Màn điện thoại mô phỏng. Chưa kết luận cảm giác chuyển biển khi di chuyển.

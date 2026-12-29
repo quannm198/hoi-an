@@ -105,3 +105,14 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 ### Kết quả TK33–39 · hoian-f0e0b48964a00355
 
 Đạt kiểm tra nội bộ. [Ảnh](qa/f0e0b489) gồm before.jpg tái hiện i30 bản cũ, ảnh tên số đặt tư thế thử và ảnh tên phố từ bản đóng gói. Đã kiểm lại viền ở chau-nguyen.jpg. 660/660 phép đo nhãn và khung chiếu đạt, 71 bám cột và 589 ở góc dự phòng. Đây là các góc cố định, chưa đánh giá cảm giác chuyển vị trí trong lúc đi. Build, 18 test, 9 nút đi về, A3/W8, hành trình cảm ứng và offline đạt. Chờ Muse kiểm tra độc lập độ đọc chữ và chuyển vị trí. Chưa có bất đồng cần anh quyết.
+
+### 29/12/2026 · TK40–41 · Tiếp cận giao lộ và cổng đông
+
+- Anh yêu cầu xử lý cắt biển khi tới gần, đồng bộ HUD và kiểm mốc lệch. Muse ghi i55, i81, bổ sung i11 và cổng đông X21,22 Z14,59. Em tái hiện i55 hướng 74° với tường và đèn che chữ, 10 A tại điểm lệch chỉ Y0,134 và tại mốc chuẩn Y0,17 trong mô phỏng bước.
+- TK40 · Em chọn dùng chung vùng ±3 theo X và ±2,5 theo Z cho biển và HUD hai tên. Ngoài vùng chỉ ghi tên đường, trong vùng luôn ưu tiên đủ chữ. Giữ X5,60 Z17,50 trong giao lộ vì cách trục Châu Thượng Văn 1,9, gần hơn i90 đã duyệt cách trục Lê Lợi 2,64. Đánh đổi là biển xuất hiện muộn hơn. Kiểm hai phía đường biên, 9 tâm và mốc cũ.
+- TK41 · Thử tăng độ dài bước bấm nhanh chéo trong vùng dẫn vào cổng từ 0,42 lên 0,47 để đủ vòng qua cột trong 10 lần A. Giữ phím liên tục, hình học cột, va chạm và mặt sàn như cũ. Kiểm 16 điểm đầu, hai đợt A và hành trình cũ. Đang kiểm.
+- TK41 bổ sung · Tăng bước riêng lẻ chưa đủ. Tại X19,1496, mép cột X19,5464 trừ bán kính 0,40 chỉ còn X19,1464. Ngưỡng trượt cũ 19,15 làm kẹt trong khe 0,0036. Đổi sang kiểm tra đường đi thực bằng cùng phép va chạm khi vòng cột, giữ hình học.
+
+### Kết quả TK40–41 · hoian-989de04098386616
+
+Đạt nội bộ. [Ảnh](qa/989de040) gồm i55-before, approach-12.4-0 và inside-17.2-0 trước/sau ranh giới, east-taps và east-offset ở 0/5/10 lần A trên máy chủ thử, ảnh tên phố từ bản đóng gói. Đo 750 tư thế, 42 lượt đặt khung kiểm ranh giới vào/ra. Mở rộng từ 16 lên 380 điểm đầu 303° đều lên sàn. Ở 2 mốc Playwright sau 10 A lần lượt X20,00 và 19,80, cùng Z17 Y0,19. Chưa đo bàn phím vật lý hay điện thoại thật. Chờ Muse đánh giá độc lập. Chưa có quyết định cần anh chốt.

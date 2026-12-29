@@ -131,3 +131,13 @@ test('i140 points toward boat and separates screen direction from movement keys'
  assert.match(screenPrompt(step,-78*Math.PI/180),/^↓ S$/)
  assert.match(screenPrompt(step,102*Math.PI/180),/^↑ S$/)
 })
+
+test('east 303° reaches the deck with two sets of five taps even off-centre',()=>{
+ const a=303*Math.PI/180
+ for(let i=0;i<=18;i++)for(let j=0;j<=19;j++){
+  const x=21.22+i/100,z=14.59+j/100
+  let p={x,z}
+  for(let i=0;i<10;i++)p=streetStep(p.x,p.z,-Math.sin(a),Math.cos(a),.016,true,blockers,1)
+  assert.ok(onBridgeDeck(p.x,p.z),JSON.stringify({x,z,p,y:floorHeight(p.x,p.z)}))
+ }
+})
