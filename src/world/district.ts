@@ -18,7 +18,7 @@ export function districtName(x:number,z:number){
 type Box=(x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>void
 type Block=(x:number,z:number,w:number,d:number,h:number)=>void
 type House=(x:number,z:number,w:number,c:number,floors:number)=>void
-export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lantern:(x:number,y:number,z:number)=>void){
+export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lantern:(x:number,y:number,z:number)=>void,post:(x:number,z:number)=>void){
  const wood=0x543b2f,stone=0xb99875
  const colors=[0xd8a33f,0xe5ba65,0xc48648,0xe7c985,0xcc9846]
  // A single paved base supports all turning and stopping areas.
@@ -83,40 +83,81 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   block(x,-.88,w,.24,.55)
   for(let i=0;i<=w;i++)box(x-w/2+i,.34,-.88,.16,.68,.18,wood)
  }
- const mats=new Map<string,T.MeshBasicMaterial>()
- const signs:{sign:T.Mesh,x:number,z:number}[]=[]
- const plane=new T.PlaneGeometry(2.24,.48)
- function label(name:string,x:number,y:number,z:number,angle:number,axisZ=z){
-  if(!mats.has(name)){
-   const c=document.createElement('canvas'); c.width=512;c.height=112
+
+ const signs: {x:number,z:number,anchor:T.Vector3,face:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>,canvas:HTMLCanvasElement}[]=[]
+ const plane=new T.PlaneGeometry(2.24,.88)
+ for(const [x,cross] of [[streets.chau,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[streets.hoang,'Hoàng Văn Thụ']] as const){
+  for(const [z,axis] of [[streets.bach,'Bạch Đằng'],[streets.nguyen,'Nguyễn Thái Học'],[streets.tran,'Trần Phú']] as const){
+   const gate=x===streets.hoang
+   const px=gate?-35.29:x+(x===streets.le?-2.3:z===2?1.32:2.03)
+   const pz=gate?z:z+(z===2 || (z===10.5 && x===streets.chau)?1.68:-1.68)
+   if(!gate)post(px,pz)
+   const c=document.createElement('canvas')
+   c.className='street-board';c.width=560;c.height=220;c.hidden=true
    const ctx=c.getContext('2d')!
-   ctx.fillStyle='#194844';ctx.fillRect(0,0,512,112)
-   ctx.strokeStyle='#ebca83';ctx.lineWidth=4;ctx.strokeRect(5,5,502,102)
-   ctx.font='bold 46px Arial';ctx.fillStyle='#fff2cf';ctx.textAlign='center'
-   ctx.fillText(name,256,72,485)
+   ctx.fillStyle='#194844';ctx.fillRect(0,0,560,220)
+   ctx.strokeStyle='#ebca83';ctx.lineWidth=5;ctx.strokeRect(6,6,548,208)
+   ctx.font='bold 47px Arial';ctx.fillStyle='#fff2cf';ctx.textAlign='center'
+   const end=gate && z===streets.bach
+   ctx.fillText(axis,280,end?67:91,522)
+   ctx.fillText(cross,280,end?130:165,522)
+   if(end){ctx.fillStyle='#ebca83';ctx.font='bold 39px Arial';ctx.fillText('Hết tuyến',280,188)}
    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
-   mats.set(name,new T.MeshBasicMaterial({map}))
+   const material=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})
+   const anchor=new T.Vector3(px,gate?2.37:1.94,pz)
+   const face=new T.Mesh(plane,material)
+   face.renderOrder=10;face.visible=false;scene.add(face)
+   signs.push({x,z,anchor,face,canvas:c})
   }
-  const sign=new T.Mesh(plane,mats.get(name))
-  sign.position.set(x,y,z);sign.rotation.y=angle;scene.add(sign);signs.push({sign,x,z:axisZ})
  }
- // Only the riverside gate carries the end-of-route notice.
- for(const [z,title] of [[2,'Hoàng Văn Thụ · Hết tuyến'],[10.5,'Nguyễn Thái Học · Hoàng Văn Thụ'],[17.5,'Trần Phú · Hoàng Văn Thụ']] as const){
-  box(-35.29,2.37,z,.18,.56,2.38,wood)
-  label(title,-35.18,2.37,z,Math.PI/2)
- }
- for(const [x,name] of [[streets.chau,'Châu Thượng Văn'],[streets.le,'Lê Lợi']] as const){
-  for(const [z,axis] of [[2,'Bạch Đằng'],[10.5,'Nguyễn Thái Học'],[17.5,'Trần Phú']] as const){
-   const px=x+(x===streets.le?-2.3:z===2?1.32:2.03),pz=z+(z===2 || (z===10.5 && x===streets.chau)?1.68:-1.68)
-   box(px,1.11,pz,.13,2.22,.13,wood);block(px,pz,.13,.13,2.22)
-   for(const side of [-1,1]){
-    label(name,px+side*.08,1.94,pz,side*Math.PI/2,z)
-    label(axis,px,1.43,pz+side*.08,side===1?0:Math.PI,z)
+ // Use the same printed canvas in the safe area if a face would be clipped,
+ // viewed edge-on, or hidden behind the camera at the junction.
+ const point=new T.Vector3()
+ return (p:T.Vector3,camera:T.Camera,first:boolean)=>{
+  const nearest=p.z<6.25?streets.bach:p.z<14?streets.nguyen:streets.tran
+  camera.updateMatrixWorld()
+  for(const {x,z,anchor,face,canvas} of signs){
+   const active=z===nearest && Math.abs(p.x-x)<7
+   face.visible=false
+   if(!active){canvas.hidden=true;continue}
+   const atNode=Math.abs(p.x-x)<=3.4 && Math.abs(p.z-z)<=2.5
+   face.material.depthTest=!atNode
+   const w=innerWidth,h=innerHeight
+   const hud=document.getElementById('hud')!
+   const top=w<=650?150:Math.max(document.getElementById('place')!.getBoundingClientRect().bottom,
+     hud.querySelector('.tools')!.getBoundingClientRect().bottom)+10
+   const bottom=Math.min(h-110,hud.querySelector('#qa-position')?.getBoundingClientRect().top??h)
+   let head=h,left=w,right=0
+   if(!first)for(const dx of [-.4,.4])for(const dz of [-.4,.4])for(const y of [0,1.92]){
+    point.set(p.x+dx,p.y+y,p.z+dz).project(camera)
+    head=Math.min(head,(1-point.y)*h/2-6)
+    left=Math.min(left,(1+point.x)*w/2-6)
+    right=Math.max(right,(1+point.x)*w/2+6)
    }
+   // A single billboard presents the same upright lettering on either approach.
+   // Allow a shift only while the post still meets the board.
+   point.copy(anchor).applyMatrix4(camera.matrixWorldInverse)
+   const depth=-point.z
+   if(depth>.85){
+    const units=2*depth/(h*camera.projectionMatrix.elements[5])
+    const width=T.MathUtils.clamp(2.24/units,166,222)
+    const height=width*plane.parameters.height/plane.parameters.width
+    const u=w/2+point.x/units,v=h/2-point.y/units
+    const cx=T.MathUtils.clamp(u,8+width/2,w-8-width/2)
+    const cy=T.MathUtils.clamp(v,top+height/2,bottom-8-height/2)
+    const clear=cy+height/2<head || cx+width/2<left || cx-width/2>right
+    if(clear && cy-height/2>=top && cy+height/2<bottom &&
+       Math.abs(cx-u)<width*.46 && Math.abs(cy-v)<height*.48){
+     // Move just in front of the post, maintaining the projected size.
+     const scale=units*(depth-.14)/depth
+     face.position.set((cx-w/2)*scale,(h/2-cy)*scale,.14-depth).applyMatrix4(camera.matrixWorld)
+     face.quaternion.copy(camera.quaternion)
+     face.scale.setScalar(scale*width/plane.parameters.width)
+     face.visible=true
+    }
+   }
+   canvas.hidden=face.visible || !atNode
+   if(!canvas.hidden && !canvas.parentElement)hud.append(canvas)
   }
- }
- return (p:T.Vector3)=>{
-   const nearest=p.z<6.25?streets.bach:p.z<14?streets.nguyen:streets.tran
-   for(const {sign,x,z} of signs)sign.visible=z===nearest && Math.abs(p.x-x)<7
  }
 }

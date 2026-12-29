@@ -359,7 +359,12 @@ export function buildWorld(scene:T.Scene){
    box(x,.32,z,w,.64,d,stone)
    box(x,.68,z,w+.05,.09,d+.05,dark)
  }
- const updateSigns=buildDistrict(scene,box,obstacle,house,lantern)
+ const updateSigns=buildDistrict(scene,box,obstacle,house,lantern,(x,z)=>{
+   box(x,1.11,z,.13,2.22,.13,0x543b2f)
+   obstacle(x,z,.13,.13,2.22)
+   softBounds.add(blockers.at(-1)!)
+   foreground.push([parts.at(-1)!])
+ })
  // Paving leads into the centre of each portal from the adjoining quay.
  for(const x of [17.65,35.3]){
    for(let i=-2;i<=2;i++)box(x+i*.47,.04,17,.43,.01,2.35,0xb8aa95)
@@ -410,12 +415,7 @@ export function buildWorld(scene:T.Scene){
     rail.max.y=2.2
     cameraBounds.push(rail)
    }
-   if(b.max.y===2.22 && b.max.x-b.min.x<.15){
-    const sign=b.clone()
-    sign.min.y=1.72
-    sign.max.z+=1.1;sign.min.z-=1.1
-    cameraBounds.push(sign)
-   }
+
  }
  // Keep the lens inside the rails even when the eye ray clears the top bar.
  for(const rail of blockers.slice(bridgeBounds,bridgeBounds+2)){
@@ -440,7 +440,7 @@ export function buildWorld(scene:T.Scene){
  })
  const ray=new T.Ray(),hit=new T.Vector3()
  function updateVisibility(camera:T.Camera,p:T.Vector3,first:boolean){
-   updateSigns(p)
+   updateSigns(p,camera,first)
    for(const {bounds,material} of masks){
      let blocked=false
      if(!first)for(const y of [.06,.75,1.6]){

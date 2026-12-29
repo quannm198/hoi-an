@@ -89,3 +89,19 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 ### Kết quả · hoian-888ab47c73507bd7
 
 18/18 test đạt. [Ảnh kiểm tra của Codex](qa/888ab47c) gồm edge-* chụp bằng Playwright trên bản đóng gói và các mốc còn lại đặt tư thế trên máy chủ thử. Bài thử giữ A từ Z14,78 tới X20,81 Z17,00 Y0,19. Bấm rời từ Z14,59 tới X19,25 Z14,81 sau 6 lần, X19,76 Z16,98 Y0,19 sau 11 lần. Số lần chỉ để tham khảo. Thử camera dọc cầu nhỏ tới hàng chậu và ngược lại, giữ hướng phím 258°, ảnh i112–i116 giữ hướng máy 258°. Tại i140 gợi ý S về bến. Ảnh i34 và i73 đọc đúng tên. Kiểm riêng tuyến chơi offline, A3/W8 và chín giao lộ đạt. Chờ Muse xác minh độc lập chuyển cảnh, mũi tên, độ rõ của biển và che khuất khi di chuyển.
+### 29/12/2026 · TK33 · Biển tại chín giao lộ
+
+- Anh yêu cầu đọc được hai mặt, tránh che người và bị HUD cắt. Muse ghi nhận i20–i38, i90 và yêu cầu giữ một thông báo hết tuyến.
+- Em chọn ghép hai tên thành hai dòng trên một biển xanh viền vàng, hai mặt có cùng nét chữ xuôi. Khi góc nhìn quá xiên, quá gần, khuất hoặc sát HUD, chuyển chính nội dung biển sang vị trí an toàn trong khung hình tại nút giao. Đánh đổi là biển có thể tách khỏi cột khi đổi hướng. Không đổi va chạm người chơi. Giữ một dòng phụ Hết tuyến ở Bạch Đằng × Hoàng Văn Thụ.
+- Đang thử. Kiểm tra cả hai phía ở 9 nút, hai camera, màn hình hẹp và các tọa độ Muse, sau đó chạy lại tuyến cũ.
+- TK34 · Ảnh tái hiện i30 hướng 33° cho thấy camera ép sát người. Em đưa cột biển vào nhóm vật cản mờ khi đứng giữa người và ống kính, bỏ riêng giới hạn camera của biển để tránh ép góc. Kiểm lại khung hình và hành trình sau sửa.
+- TK35 · Bỏ phương án chọn bên trái/phải theo khoảng trống vì có thể nhảy bên khi xoay. Ở 390×844 biển dưới HUD đã chạm tóc i30. Chốt vị trí dự phòng bên phải dưới dãy nút, trên màn hẹp dành hàng chung cho tên nơi và biển, thu gọn tọa độ QA để tránh dòng chỉ đường. Kiểm lại trên màn dọc và ngang.
+- TK36 · Màn dọc 390×844 còn 7 trường hợp chạm vùng người. Dành góc trên phải từ đầu màn cho biển, xếp nút thành hai hàng bên trái ở màn hẹp tại giao lộ. Không can thiệp góc quay hay di chuyển.
+- TK37 · Bỏ giới hạn kích thước cứng cho biển tĩnh vì chỉ 2/312 góc đo giữ được biển trong cảnh. Giữ hai mặt chữ xuôi, hướng mặt đọc về người xem và co giãn theo khoảng cách, cho phép dịch trong phạm vi còn gắn với cột. Chỉ chuyển ra góc khi không đủ chỗ. Đánh đổi là góc biển phụ thuộc góc quan sát. Kiểm lại số góc bám cột và ảnh.
+- TK37 bổ sung · Một mặt phẳng tự quay dùng chung chữ cho hai phía, tránh tạo hai lưới trùng nhau. Giữ khoảng an toàn cố định phía trên ở màn dọc để biển không đổi qua lại khi HUD đổi chiều cao.
+- TK38 · Ảnh đóng gói tại X7,49 Z10,44 hướng 0° còn mất viền trái do tường dù chữ đủ. Trong phạm vi nút giao, vẽ biển sau cảnh sau khi đo vùng trống, tránh tường cắt nét. Ngoài nút vẫn kiểm tra độ sâu để không xuyên công trình. Bổ sung hướng 0° và tâm 9 nút.
+- TK39 · Ở hướng 0° tại X7,09 Z1,11, đỉnh nhân vật cách mép trên 59,65 px trên màn dọc. Giới hạn biển dự phòng dọc ở 138 px rộng, cách mép trên 3 px để chừa khoảng trống.
+
+### Kết quả TK33–39 · hoian-f0e0b48964a00355
+
+Đạt kiểm tra nội bộ. [Ảnh](qa/f0e0b489) gồm before.jpg tái hiện i30 bản cũ, ảnh tên số đặt tư thế thử và ảnh tên phố từ bản đóng gói. Đã kiểm lại viền ở chau-nguyen.jpg. 660/660 phép đo nhãn và khung chiếu đạt, 71 bám cột và 589 ở góc dự phòng. Đây là các góc cố định, chưa đánh giá cảm giác chuyển vị trí trong lúc đi. Build, 18 test, 9 nút đi về, A3/W8, hành trình cảm ứng và offline đạt. Chờ Muse kiểm tra độc lập độ đọc chữ và chuyển vị trí. Chưa có bất đồng cần anh quyết.
