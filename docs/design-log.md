@@ -128,3 +128,15 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 - Muse đồng ý thử hai NPC trước. Nếu mở rộng, Muse đề nghị treo đèn ở phía Minh Khai sau khi qua cầu, cách trục hàng chậu. Chưa đặt điểm treo trong đợt thử.
 - Em đề xuất lời nhắn của người thợ làm đoạn kết ở bến. Bác xác nhận đã nhận lời nhắn rồi vẫn cho nghe lại chỉ đường. Giữ nhánh phụ độc lập để người chơi có thể ghé cầu trước hoặc sau khi giao chè. Chỉ lưu trong lượt, không thêm túi đồ hay mũi tên phụ. Đánh đổi là người chơi phải hỏi lại khi quên đường.
 - Hai bên đã thống nhất phạm vi đề nghị, chưa kiểm game. [Kế hoạch và các tình huống nghiệm thu](phase-2-npc.md). Chờ anh duyệt 2A, chưa duyệt các vai còn lại.
+
+### 29/12/2026 · TK44 · Từ khách lạ đến người quen
+
+- Anh chọn hướng C và yêu cầu giữ khoảnh khắc hé mái. Dự thảo TK42–43 cho nhận việc ngay sau thoại bác có thể dẫn người chơi rẽ sớm lên Trần Phú.
+- Em đề nghị chỉ mời sau mốc đến cầu. Giữ phố mở, không ép máy, không chấm điểm việc đã nhìn đúng hướng. Nhớ cuộc gặp trong lượt bằng lời chào khác nhau, không bắt trả lời đúng. Đổi lại, người đi thẳng về có thể bỏ qua cuộc gặp.
+- Cần kiểm tuyến rẽ ở hai góc, người chơi tự đi tắt, lần chào đầu và quay lại. Đang đối chiếu với Muse, chưa triển khai.
+
+### 29/12/2026 · TK45 · Người thợ kể chuyện và ký ức trong lượt
+
+- Muse đề nghị thợ tự kể để người đi tắt không bị hỏi về cảnh chưa nhìn thấy, đặt bà trong tầm nhìn từ Z1–2,8 và kiểm lời chào bằng bảng trạng thái. Em tiếp thu và bỏ phương án yêu cầu chọn chi tiết trong đợt này.
+- Em đề xuất để thợ liên hệ đường cong mái ngói với nan đèn đang uốn. Lời chào dựa trên điều từng NPC trực tiếp biết, không giả định bà biết chè đã giao. Khi mang chè, tạm ẩn gợi ý về bến nếu nó chỉ ngược hướng, cho phép xem lại tuyến chính. Không thay đổi đích thật hay vẽ mũi tên phụ. Kiểm hỏi lại, đi tắt, bỏ qua, và về bến. Chờ anh duyệt.
+- Muse đã xác nhận không còn bất đồng về thời điểm mở, đi tắt, lời kể của thợ, vị trí bà, ghi nhớ riêng và các lượt QA. [Dự thảo 2A](phase-2-npc.md) ghi bảng lời chào và kiểm các nhánh độc lập. Lời thoại mẫu và cách tạm ẩn gợi ý ngược hướng là đề xuất của Codex, chưa được anh duyệt. Chưa có bản chơi mới.

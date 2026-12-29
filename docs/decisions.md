@@ -47,3 +47,6 @@ Anh chốt: **Phase 1 mở rộng một phần bản đồ tới Hoàng Văn Th�
 ## D13 · Nghiệm thu Phase 1 · 29/12/2026
 
 Chủ dự án chốt hoàn thành Phase 1 trên bản `hoian-989de04098386616` theo [biên bản Muse](qa/qa-hoian-989de04098386616.md). Phase 2 mới được phép lập kế hoạch cùng Muse. Phạm vi NPC, nhiệm vụ và vị trí tương tác cụ thể chờ chủ dự án duyệt trước khi triển khai. Giữ thứ tự ở D12.
+## D14 · Hướng trải nghiệm Phase 2A · 29/12/2026
+
+Anh chọn C — khách du lịch dần trở thành người quen của khu phố. Giữ trải nghiệm hé mái Chùa Cầu. Đây là quyết định về định hướng. [Dự thảo 2A](phase-2-npc.md) chờ anh duyệt trước khi triển khai.

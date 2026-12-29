@@ -1,13 +1,14 @@
 # Trạng thái dự án Hội An
 
-## 29/12/2026 · Phase 1 hoàn thành · Phase 2 chờ duyệt
+## 29/12/2026 · Phase 1 hoàn thành · Hướng C đã chốt · 2A chờ duyệt
 
 Chủ dự án đã nghiệm thu **hoian-989de04098386616** ([1533a50](https://github.com/quannm198/hoi-an/commit/1533a50)). Đây là bản đối chiếu cho các lượt sau. [Quyết định D13](docs/decisions.md) · [Lộ trình](docs/roadmap.md) · [Kế hoạch Phase 2](docs/phase-2-npc.md)
 
 - [Muse xác nhận nhóm A đạt](docs/qa/qa-hoian-989de04098386616.md) trong một lượt không tải lại và không dùng Về đường đi. Đủ 36 ô biển và HUD, gồm 9 nút × hai trục tiếp cận × hai camera. Thoại E, báo đến cầu một lần và quay về bến qua hàng chậu, cầu nhỏ ở 258° đều đạt.
 - Cổng đông 303° lên sàn Y0,19 sau 2 × 5 A. Muse xuất phát gần hai mốc, Playwright kiểm đúng hai tọa độ. [Brief kết thúc](docs/qa/codex-brief-hoian-after-989de040-20261229.md).
 - Phase 4 theo dõi camera góc 1 sát tường và vị trí biển thay đổi theo camera. Giữ phím thật còn chờ thử trên thiết bị. Không chặn nghiệm thu theo [tiêu chí A/B](docs/qa/phase1-exit-gate-ab-20261228.md).
-- **Việc tiếp theo** là chủ dự án duyệt phạm vi NPC và nhiệm vụ. Chưa triển khai Phase 2, chưa tạo âm thanh.
+- Anh chọn hướng C theo [D14](docs/decisions.md). Codex và Muse đã thống nhất [dự thảo 2A](docs/phase-2-npc.md). Mở lời nhờ sau mốc đến cầu, giữ hé mái trên tuyến bác chỉ và cho đi tắt tự do. Không còn bất đồng cần phân xử.
+- **Chờ anh duyệt dự thảo** trước khi làm game. Chưa có bản mới hay QA Phase 2A, chưa tạo âm thanh.
 
 ## Lịch sử bàn giao Phase 1
 
