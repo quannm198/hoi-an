@@ -2,12 +2,20 @@
 
 ## Phase 1 · Mở rộng một phần bản đồ tới Hoàng Văn Thụ
 
-**Đã bàn giao nhóm A, chờ Muse QA** · 28/12/2026 · `hoian-888ab47c73507bd7` · [0907b5f](https://github.com/quannm198/hoi-an/commit/0907b5f). Đã kiểm hash trên màn đầu [localhost](http://localhost:4193/?qa=1) và gửi Muse qua tab trong app. Một lượt đi về không tải lại, không dùng Về đường đi. Chưa nghiệm thu, không hẹn giờ.
+**29/12/2026 · Đã gửi Muse QA, chờ kết quả** · hoian-f0e0b48964a00355 · [8352f11](https://github.com/quannm198/hoi-an/commit/8352f11) · [localhost](http://localhost:4193/?qa=1)
+
+- [QA trước](docs/qa/qa-hoian-888ab47c73507bd7.md) chỉ còn lỗi biển che hoặc cắt. Theo [brief](docs/qa/codex-brief-hoian-after-888ab47c-20261228.md), biển dùng chung chữ xuôi cả hai hướng và chuyển sang góc khi thiếu chỗ. Giữ va chạm đi bộ, bỏ giới hạn camera riêng của biển. [Nhật ký](docs/design-log.md) và [ảnh đối chiếu](docs/qa/f0e0b489).
+- Build, 18/18 test đạt. Playwright đo 660/660 khung tại 13 mốc và 9 tâm giao lộ, 5 hướng, 2 camera, 3 kích thước. 71 biển trong cảnh, 589 dùng góc dự phòng. Đã qua district, east-qa, walk, mobile và offline. Màn điện thoại mô phỏng. Chưa kết luận cảm giác chuyển biển khi di chuyển.
+- Đã xác minh hash màn đầu sau cập nhật cache và gửi Muse trong app. Một lượt bến, nghe bác, 9 nút chụp biển hai chiều cùng HUD và tọa độ, cổng đông 303° chỉ A, Chùa Cầu một lần, Minh Khai, hàng chậu và cầu nhỏ 258° hai chiều, về bến hiện E. Không tải lại hoặc dùng Về đường đi trong lượt. Chờ biên bản độc lập trước khi đóng Phase 1. Nhóm B giữ ở Phase 4. Không hẹn giờ.
+
+### Lịch sử · Bản 888ab47c
+
+**Muse đã QA, còn lỗi biển** · 28/12/2026 · `hoian-888ab47c73507bd7` · [0907b5f](https://github.com/quannm198/hoi-an/commit/0907b5f). Đã kiểm hash trên màn đầu [localhost](http://localhost:4193/?qa=1) và gửi Muse qua tab trong app. Một lượt đi về không tải lại, không dùng Về đường đi.
 
 - [Cổng A/B](docs/qa/phase1-exit-gate-ab-20261228.md) và [brief](docs/qa/codex-brief-hoian-after-c5f315a-20261228.md). Giữ hướng camera giữa cầu nhỏ và hàng chậu, làm mờ vật cản tầm nhìn, tách hướng phím và mũi tên màn hình, chỉnh biển theo nút giao và xử lý bấm nhanh A ở cổng đông. Nhóm B chuyển [backlog Phase 4](docs/backlog.md).
 - Muse xác nhận điểm đầu X21,40 Z14,78 hoặc Z14,59 Y0. Chỉ A với hướng điều khiển 33°, nhân vật đi 303° vào sàn X19,64–33,32 Z15,298–18,702 Y0,19. X33 là mép hợp lệ ở hàng chậu.
 - Build, 18/18 test và các lượt Playwright Edge A3/W8, 9 nút, tuyến cũ offline đều đạt. Thử riêng trên máy chủ kiểm tra, bấm rời A từ Z14,59 lên sàn sau 11 lần, giữ A từ Z14,78 cũng lên sàn. i112–i116 giữ góc 258°. [Ảnh Codex](docs/qa/888ab47c) và [nhật ký](docs/design-log.md).
-- Chờ biên bản độc lập, chỉ nhóm A quyết định kết thúc Phase 1.
+- Biên bản đã có ở liên kết QA trước phía trên.
 
 ### Lượt trước · 28/12/2026
 
@@ -278,7 +286,7 @@ Muse xác minh mã bản trên màn hình đầu. Biên bản trong chat Muse ma
 - **Toàn cảnh đạt một phần.** Sau vài bước cả hai góc đều thấy trọn mái và hai đầu mái cong, nhưng đầu cầu xa còn khuất sau trụ/tường (i19–i20). Đi tiếp thì mái trái cũng bị che (i22–i23).
 - **Cả hai lối vào lệch còn cần căn lại.** Ở đầu phía Trần Phú, bấm A ba nhịp rồi W tám nhịp đưa nhân vật dọc nhà vàng (i29–i31). Ở cổng tây, thao tác tương tự đưa nhân vật ra mép nước (i39–i40).
 - **Lượt về chưa đạt.** Sau khi căn lại, Muse đã lên được sàn cổng tây (i44), nhưng nhiều lần thử đi tiếp về phía đông vẫn dừng ở đoạn sàn đầu tây (i45–i52). Tổng cộng 0 tải lại và 0 lần dùng “Về đường đi”. Cần tái hiện từ chính vị trí này với camera hướng bắc về lan can.
- 
+
 ## Giai đoạn tiếp theo
 
 Sau khi Muse xác nhận các mục trên đạt, lập kế hoạch mở rộng khu Chùa Cầu, đường Châu Thượng Văn, đường Nguyễn Thị Minh Khai và Cầu An Hội. Bác lái đò trên sông tiếp tục là điểm tương tác.
