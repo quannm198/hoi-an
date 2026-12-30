@@ -45,3 +45,11 @@
  #tip:has(#guide:not([hidden])){font-size:12px;padding:6px 9px}
 }
 #talk.optional{background:#25352ae8;color:#fff7df;font-size:13px;font-weight:400;padding:10px 12px}
+#hud #place small.context{display:block;letter-spacing:.06em}
+#hud #talk{background-repeat:no-repeat;background-position:4px center;background-size:42px 42px;padding:8px 12px 8px 55px;min-height:50px}
+#talk[data-side]:not([data-side=""])::after{content:attr(data-side);display:block;font-size:11px;font-weight:400}
+@media(max-width:650px){
+ #hud #talk{background-size:36px 36px;font-size:13px;padding:6px 8px 6px 46px;min-height:44px}
+ #hud:has(#talk:not([hidden])) #qa-position{left:4px!important;font-size:10px!important}
+ #place:has(small.context){left:8px;top:66px;padding:5px 8px}
+}

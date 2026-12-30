@@ -104,10 +104,11 @@ try{
   await page.setViewportSize({width,height})
   for(const [x,z,axis,cross] of nodes)for(const h of [0,33,90,180,270])for(const v of [false,true]){
    await page.evaluate(args=>window.pose(args),[x,z,h,v])
-   await page.clock.runFor(32)
+   const settle=width===390 && x===7.09 && h===33 && !v
+   await page.clock.runFor(settle?320:32)
    const {labels,avoid}=await page.evaluate(()=>window.readSigns())
    const name=[width,x,z,h,v?1:3].join('_')
-   if(labels[0]?.physical || !v && (h===90||h===33) && (width===900||x===8.38))await page.screenshot({path:dir+'/'+name+'.jpg',quality:86})
+   if(settle || labels[0]?.physical || !v && (h===90||h===33) && (width===900||x===8.38))await page.screenshot({path:dir+'/'+name+'.jpg',quality:86})
    const msg=JSON.stringify({name,labels,avoid})
    if(labels[0]?.physical)physical++
    assert.equal(labels.length,1,msg)

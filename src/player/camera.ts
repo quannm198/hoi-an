@@ -51,6 +51,26 @@ export function westQuayView(p:T.Vector3){
  return p.x>=31.55 && p.x<=36 && p.z>=1.5 && p.z<15.29
 }
 
+// A short sideways slide separates two aligned faces without steering the view.
+export function frameNeighbour(camera:T.PerspectiveCamera,p:T.Vector3,x:number,z:number,slide:number,dt:number,world:readonly T.Box3[]){
+ camera.getWorldDirection(view)
+ right.set(-view.z,0,view.x).normalize()
+ const across=(x-p.x)*right.x+(z-p.z)*right.z
+ const ahead=(x-p.x)*view.x+(z-p.z)*view.z
+ const space=camera.position.distanceTo(p)*camera.aspect/camera.projectionMatrix.elements[5]
+ const side=Math.abs(across)<.1?Math.sign(slide)||1:Math.sign(across)
+ const amount=T.MathUtils.smoothstep(ahead,.2,1.2)*(1-T.MathUtils.smoothstep(Math.abs(across),.55,1.35))
+ const next=T.MathUtils.damp(slide,side*amount*Math.min(.85,space*(camera.aspect<.8?.3:.48)),10,dt)
+ if(Math.abs(next)<.002)return 0
+ offset.copy(right).multiplyScalar(next)
+ const safe=Math.sign(next)*clearance(camera.position,offset,world)
+ anchor.copy(p);anchor.y+=1.2
+ offset.copy(camera.position).addScaledVector(right,safe).sub(anchor)
+ if(clearance(anchor,offset,world)<offset.length()-.001)return 0
+ camera.position.addScaledVector(right,safe)
+ return safe
+}
+
 export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:number,first:boolean,world:readonly T.Box3[],shoulder=0,covered=false,turn=0,panorama=0){
  const bank=!shoulder && westQuayView(p)
  const crossing=!shoulder && p.x>21.45 && p.x<31.55 && p.z<3

@@ -11,6 +11,12 @@ const {blockers,cameraBounds}=buildWorld(new Scene())
 
 const nav=navigatorFor(blockers)
 
+test('return HUD explains the west quay and the intermediate street before the boat',()=>{
+ const quay=nav(34.89,16.98,Math.PI,'arrived',true,'seller')
+ assert.match(quay.message,/hàng chậu.*cầu nhỏ.*bà bán chè/)
+ assert.match(nav(5.37,4.42,Math.PI-33*Math.PI/180,'arrived',true,'boat').message,/Bạch Đằng.*bác/)
+})
+
 test('no reset in Tran Phu or arrow reversal on the east deck',()=>{
   for(const [x,z] of [[16.29,16.66],[16.26,16.66],[15.8,21.07],[20.16,17],[20.13,17]]){
     const {key}=nav(x,z,Math.PI,'guided',false)
@@ -66,7 +72,7 @@ test('Phase 2A: follow the indicated keys from Muse stops to real NPCs, with or 
  const failures=[]
  for(const [target,tx,tz,starts] of [
    ['maker',6.05,19.05,[[6.69,1.35],[9.92,17.53],[12.78,19.47],[16.96,18.83],[15.65,3.95],[2,0]]],
-   ['seller',6.05,3.8,[[18.09,2.67],[13,1],[14,2.8]]],
+   ['seller',6.05,3.8,[[18.09,2.67],[13,1],[14,2.8],[34.89,16.98],[32.88,8.28]]],
    ['boat',1,-.8,[[7.5,17.5],[6,17.5]]]
  ] as const)for(const [x,z] of starts)for(const heading of [0,22,33,90,258]) {
   const yaw=Math.PI-heading*Math.PI/180

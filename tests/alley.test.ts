@@ -2,13 +2,57 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {PerspectiveCamera,Raycaster,Scene,Vector3} from 'three'
 import {buildWorld} from '../src/world/scene.ts'
-import {closeFov,follow} from '../src/player/camera.ts'
+import {closeFov,follow,frameNeighbour} from '../src/player/camera.ts'
 import {streetStep} from '../src/world/route.ts'
 
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},strokeRect(){},fillText(){}})})}
 const scene=new Scene()
-const {cameraBounds,blockers}=buildWorld(scene)
+const {cameraBounds,blockers,clearSight}=buildWorld(scene)
 scene.updateMatrixWorld()
+
+test('sliding the camera at i62 separates the two faces without turning or hiding the visitor',()=>{
+ for(const aspect of [1.6,390/844]){
+  const camera=new PerspectiveCamera(62,aspect,.045,160)
+  const p=new Vector3(6.65,0,14.95)
+  let slide=0
+  for(let i=0;i<30;i++){
+   follow(camera,p,Math.PI,0,false,cameraBounds,0,true)
+   slide=frameNeighbour(camera,p,6.05,19.05,slide,.016,cameraBounds)
+  }
+  camera.updateMatrixWorld()
+  const head=p.clone().setY(1.58).project(camera)
+  const maker=new Vector3(6.05,1.58,19.05).project(camera)
+  assert.ok((maker.x-head.x)*aspect>.19,JSON.stringify({head,maker}))
+  assert.ok(Math.abs(head.x)<.6)
+  assert.ok(Math.abs(camera.getWorldDirection(new Vector3()).x)<.001)
+ }
+})
+
+test('B2 and B5 keep the original 33 degree bearing when brushing posts and the tree',()=>{
+ const camera=new PerspectiveCamera(62,1.6,.045,160)
+ for(const [x,z,y] of [[19.43,16.47,.14],[19.1,15.39,0],...Array.from({length:19},(_,i)=>[14.25,7.21-i*.1,0])]){
+  const arm=follow(camera,new Vector3(x,y,z),Math.PI-33*Math.PI/180,0,false,cameraBounds,0,true)
+  const d=camera.getWorldDirection(new Vector3())
+  const heading=Math.atan2(-d.x,d.z)*180/Math.PI
+  assert.ok(arm>.95 && Math.abs(heading-33)<.1,JSON.stringify({x,z,arm,heading}))
+ }
+})
+
+test('west bank at 258 degrees leaves space in front of the eye',()=>{
+ const a=258*Math.PI/180
+ for(const [x,z] of [[32.88,8.28],[32.95,1.55]]){
+  const ray=new Raycaster(new Vector3(x,1.57,z),new Vector3(-Math.sin(a),0,Math.cos(a)),0,2)
+  assert.equal(ray.intersectObjects(scene.children).length,0)
+ }
+})
+
+test('a corner blocks conversation, the open approaches to the neighbours do not',()=>{
+ assert.equal(clearSight(new Vector3(4,0,8.9),6.05,3.8),false)
+ for(const [x,z] of [[6.65,14.95],[5.37,15.66],[9.92,17.53]]){
+  assert.equal(clearSight(new Vector3(x,0,z),6.05,19.05),true)
+ }
+ assert.equal(clearSight(new Vector3(7.5,0,2),6.05,3.8),true)
+})
 
 test('exact contact permits tangent motion but never a step into the house',()=>{
  const p=streetStep(14.25,8,-.6,.8,.05,false,blockers,1)

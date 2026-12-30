@@ -30,20 +30,38 @@ try{
   }
   for(let i=0;i<=10;i++){
    if(i)await press('a')
+   assert.match(await coords(),/Camera 33°.*Phím 33°/)
    if(i%5===0){console.log(key,i,await position());await shot('gate-'+key+'-'+i)}
   }
   assert.equal((await position())[2],.19)
+ }
+ // Alternate taps between frames with taps sampled while A is still down.
+ for(const key of ['2','1'])for(const sample of [6,10,0]){
+  await press(key)
+  for(let i=1;i<=10;i++){
+   if(sample===0||sample===i){
+    await page.keyboard.down('a');await page.clock.runFor(16)
+    await page.keyboard.up('a');await tick()
+   }else await press('a')
+   if(i===5)assert.match(await coords(),/Phím 33°/)
+  }
+  const [x,z,y]=await position()
+  console.log('mixed',key,sample,x,z,y)
+  assert.ok(x>=19.64&&Math.abs(z-17)<1.7&&y===.19,await coords())
+  assert.match(await coords(),/Phím 33°/)
  }
  await press('3')
  assert.match(await coords(),/Camera 258°.*Phím 258°/)
  const walk=async (key,ms)=>{await page.keyboard.down(key);await page.clock.runFor(ms);await page.keyboard.up(key);await tick()}
  await shot('planters')
- await press('4');await walk('s',1000)
+ await press('v');await shot('planters-eye');await press('v')
+ await press('4');await press('v');await shot('crossing-eye');await press('v');await walk('s',1000)
  assert.ok((await position())[0]<30)
  await shot('crossing')
  assert.match(await coords(),/Camera 258°.*Phím 258°/)
  await walk('w',1000);assert.ok((await position())[0]>31.8)
  await press('5');await shot('wall')
+ assert.match(await coords(),/Camera 33°.*Phím 33°/)
  for(let i=0;i<30;i++){
   await page.keyboard.down('s');await page.keyboard.down('d');await page.clock.runFor(16)
   await page.keyboard.up('d');await page.keyboard.up('s')
@@ -61,6 +79,7 @@ try{
     assert.match(await coords(),key==='j'?/Camera 90°.*Phím 90°/:/Phím 0°/)
     for(let view=0;view<2;view++){
      assert.equal(await page.locator('#place strong').innerText(),street+' · '+cross)
+     if(street==='Bạch Đằng'&&cross==='Hoàng Văn Thụ')assert.match(await page.locator('#place').innerText(),/Hết tuyến/i)
      await shot('junction-'+(++count));await press('v')
     }
    }

@@ -14,7 +14,8 @@ export function makeCompass(plaques:T.Box3[]=[],talk?:HTMLElement){
  }
  piece(dial,new T.CylinderGeometry(.86,.80,.19,24),0x102d2c,0,0)
  piece(dial,new T.CylinderGeometry(.78,.81,.07,24),0x28706b,.11,1)
- piece(dial,new T.BoxGeometry(.14,.08,.37),0xfff8df,.16,2).position.z=-.89
+ piece(dial,new T.BoxGeometry(.36,.09,.49),0x102d2c,.38,6).position.z=-.93
+ piece(dial,new T.BoxGeometry(.24,.10,.35),0xfffdf3,.41,7).position.z=-.93
  const shape=new T.Shape()
  shape.moveTo(0,.94);shape.lineTo(-.57,-.63);shape.lineTo(0,-.38);shape.lineTo(.57,-.63);shape.closePath()
  const face=new T.ExtrudeGeometry(shape,{depth:.12,bevelSegments:1,bevelThickness:.04,bevelSize:.045})
@@ -25,7 +26,7 @@ export function makeCompass(plaques:T.Box3[]=[],talk?:HTMLElement){
  piece(needle,new T.ShapeGeometry(bevel).rotateX(-Math.PI/2),0xfff3b0,.36,5)
 
  const point=new T.Vector3(),projection=new T.Matrix4(),bounds=new T.Box3()
- function update(camera:T.PerspectiveCamera,player:T.Group,step:{dx:number,dz:number},bearing:number,marker:HTMLElement,tip:HTMLElement,compact:boolean,shoulder=0){
+ function update(camera:T.PerspectiveCamera,player:T.Group,step:{dx:number,dz:number},bearing:number,marker:HTMLElement,tip:HTMLElement,compact:boolean,shoulder=0,junction=false){
   group.visible=!marker.hidden
   if(!group.visible)return
   const facing=player.visible?player.rotation.y:bearing
@@ -36,7 +37,7 @@ export function makeCompass(plaques:T.Box3[]=[],talk?:HTMLElement){
   const w=innerWidth,h=innerHeight
   const unit=2/(h*camera.projectionMatrix.elements[5])
   // At the shoulder angle, stay over the left side of the hair, clear of the roof tip.
-  const radius=compact?12:Math.min(20,h*.041)
+ const radius=compact?13:Math.min(21,h*.041)
   const depth=-point.copy(player.position).setY(player.position.y+1.88).applyMatrix4(camera.matrixWorldInverse).z
   const scale=radius*unit*depth
   group.position.copy(player.position)
@@ -60,7 +61,8 @@ export function makeCompass(plaques:T.Box3[]=[],talk?:HTMLElement){
    }
   }
   // At eye level (or when the head is off screen) dock beside the route text.
-  if(!player.visible||depth<=0||y<radius+3||x<radius||x>w-radius){
+  const underBoard=junction&&w<=650&&h>w&&y<84&&(x+23>w-8-Math.min(.42*w,138)||x-23<152)
+  if(!player.visible||depth<=0||underBoard||y<radius+3||x<radius||x>w-radius){
    const box=tip.getBoundingClientRect()
    x=(box.left+box.right)/2;y=box.top-radius-7
    if(talk&&!talk.hidden){

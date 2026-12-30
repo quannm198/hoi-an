@@ -105,8 +105,13 @@ export function buildWorld(scene:T.Scene){
  for(let i=0;i<6;i++){
    const x=27+i*5.65
    if(i===3)continue // Street openings at the two bridgeheads.
-   box(x+(i===2?-1.35:i===4?1.35:0),-.72,i===2||i===4?.45:1.85,5.49,1.45,4.36,stone)
-   house(x+(i===2?-1.35:i===4?1.35:0),i===2||i===4?.45:1.85,5.45,[0xd6a956,0xe4bd69,0xc89c54][i%3],i%3===1?1:2)
+   const centre=x+(i===2?-1.35:i===4?1.35:0),wall=i<2?-.05:i===2?.2:i===4?.45:1.85
+   box(centre,-.72,wall,5.49,1.45,4.36,stone)
+   if(i<2){
+     box(x,.11,3.26,5.6,.22,2.05,stone)
+     box(x,.055,4.52,5.6,.11,.46,0xc6b493)
+   }
+   house(centre,wall,5.45,[0xd6a956,0xe4bd69,0xc89c54][i%3],i%3===1?1:2)
    if(i<3)continue // Keep the riverside approach open at the canal mouth.
    // The quay frontage is a row of plaster gables with recessed shutters.
    const h=[4.8,4.5,3.35,0,3.6,4.2][i], z=26.6
@@ -153,6 +158,10 @@ export function buildWorld(scene:T.Scene){
      put(geo,0x625448,mid.x,mid.y,mid.z)
    }
    branch(base,fork,.24,.18)
+   if(x===31){
+     softBounds.add(blockers.at(-1)!)
+     foreground.push([parts.at(-1)!])
+   }
    for(let j=0;j<7;j++){
      const angle=j*2.4,dx=Math.cos(angle),dz=Math.sin(angle)
      const elbow=fork.clone().add(new T.Vector3(dx*.91,1+j%2*.36,dz*.9))
@@ -200,8 +209,14 @@ export function buildWorld(scene:T.Scene){
  for(const side of [-1,1]){
    const z=18+side*1.80
    obstacle(32.08,z,19.2,.14,1.21)
-   box(32.08,1.14,z,19.2,.13,.14,wood)
-   for(let j=0;j<38;j++)box(22.72+j*.50,.65,z,.09,1.04,.10,wood)
+   softBounds.add(blockers.at(-1)!)
+   // The last bay can fade independently without opening a gap in the physical rail.
+   for(const [centre,width,first,last] of [[23.73,2.5,0,5],[32.08,14.2,5,33],[40.43,2.5,33,38]]){
+     const start=parts.length
+     box(centre,1.14,z,width,.13,.14,wood)
+     for(let j=first;j<last;j++)box(22.72+j*.50,.65,z,.09,1.04,.10,wood)
+     if(first!==5)foreground.push(parts.slice(start))
+   }
  }
  box(32,.0,18,19,.38,3.7,wood)
  for(let i=0;i<9;i++){
@@ -211,7 +226,10 @@ export function buildWorld(scene:T.Scene){
      const postOffset=1.80
      obstacle(x,18+side*postOffset,.22,.22,3)
      box(x,1.5,18+side*postOffset,.18,3,.18,dark)
-
+     if(i===0||i===8){
+       softBounds.add(blockers.at(-1)!)
+       foreground.push([parts.at(-1)!])
+     }
    }
    box(x,-.1,16.13,2.18,.32,.19,0x87846f)
    box(x,-.1,19.87,2.18,.32,.19,0x87846f)
@@ -265,6 +283,8 @@ export function buildWorld(scene:T.Scene){
      spar(top,eave,.10,0x958470)
      box(end,1.5,18+side*1.80,.20,3,.22,wood)
      obstacle(end,18+side*1.80,.22,.23,3)
+     softBounds.add(blockers.at(-1)!)
+     foreground.push([parts.at(-1)!])
    }
    box(end,2.84,18,.26,.24,3.38,0x784832)
    box(end,2.72,18,.3,.33,1.12,0x886139)
@@ -303,6 +323,7 @@ export function buildWorld(scene:T.Scene){
  const signMaterial=new T.MeshBasicMaterial({map:signTexture})
  const plaqueGeometry=new T.PlaneGeometry(1.82,.40)
  const plaques:T.Box3[]=[]
+ const gateSigns:T.Mesh[]=[]
  for(const end of [-1,1])for(const face of [-1,1]){
    const plaque=new T.Mesh(plaqueGeometry,signMaterial)
    plaque.position.set(32.08+end*9.60+face*.27,2.68,18)
@@ -310,6 +331,7 @@ export function buildWorld(scene:T.Scene){
    plaque.applyMatrix4(bridgeTransform)
    plaque.applyMatrix4(new T.Matrix4().makeRotationY(-Math.PI/2).setPosition(38,0,-25))
    scene.add(plaque)
+   gateSigns.push(plaque)
    plaques.push(new T.Box3().setFromObject(plaque))
  }
  // Rotate both scenery and camera colliders around the mouth crossing.
@@ -425,13 +447,15 @@ export function buildWorld(scene:T.Scene){
    }
    obstacle(stall,z,.57,.42,role==='seller'?.95:2.48)
    softBounds.add(blockers.at(-1)!)
+   foreground.push(parts.slice(start))
+   const actorStart=parts.length
    const {group}=person(false,role)
    group.position.set(x,.02,z);group.rotation.y=-.36
    group.updateMatrixWorld()
    group.traverse(node=>{
      if(node instanceof T.Mesh)put(node.geometry.applyMatrix4(node.matrixWorld),node.material.color.getHex(),0,0,0)
    })
-   foreground.push(parts.slice(start))
+   foreground.push(parts.slice(actorStart))
    obstacle(x,z,.46,.34,1.85)
    softBounds.add(blockers.at(-1)!)
  }
@@ -448,6 +472,8 @@ export function buildWorld(scene:T.Scene){
  // Keep the lens inside the rails even when the eye ray clears the top bar.
  for(const rail of blockers.slice(bridgeBounds,bridgeBounds+2)){
    const screen=rail.clone()
+   screen.min.x+=2.5*.72
+   screen.max.x-=2.5*.72
    screen.max.y=2.5
    cameraBounds.push(screen)
  }
@@ -467,8 +493,21 @@ export function buildWorld(scene:T.Scene){
    return {bounds:g.boundingBox!.clone().expandByScalar(.24),material}
  })
  const ray=new T.Ray(),hit=new T.Vector3()
+ function clearSight(p:T.Vector3,x:number,z:number){
+   ray.origin.set(p.x,p.y+1.5,p.z)
+   ray.direction.set(x-p.x,0,z-p.z)
+   const length=ray.direction.lengthSq()
+   ray.direction.normalize()
+   return !cameraBounds.some(box=>ray.intersectBox(box,hit)&&hit.distanceToSquared(ray.origin)<length)
+ }
+ const projection=new T.Matrix4(),screen=new T.Box3()
  function updateVisibility(camera:T.Camera,p:T.Vector3,first:boolean){
    updateSigns(p,camera,first)
+   projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+   for(const [i,sign] of gateSigns.entries()){
+     screen.copy(plaques[i]).applyMatrix4(projection)
+     sign.visible=screen.min.z> -1 && screen.max.z<1 && screen.min.x> -1 && screen.max.x<1 && screen.min.y> -1 && screen.max.y<.99
+   }
    for(const {bounds,material} of masks){
      let blocked=false
      if(!first)for(const y of [.06,.75,1.6]){
@@ -487,7 +526,7 @@ export function buildWorld(scene:T.Scene){
  const geometry=mergeGeometries(parts.filter(g=>!separate.has(g)))!
  const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true}))
  mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);parts.forEach(g=>g.dispose())
- return {blockers,cameraBounds,updateVisibility,plaques}
+ return {blockers,cameraBounds,updateVisibility,plaques,clearSight}
 }
 
 export function person(boatman=false,role?:keyof typeof neighbours){

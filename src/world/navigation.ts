@@ -47,13 +47,15 @@ export function navigatorFor(bounds:Obstacles){
     Math.hypot(x-previous.x,z-previous.z)<.08)return previous
   const returning=stage==='arrived' && west
   const boat=target?target==='boat':stage==='exploring'||returning
+  const quay=(boat||target==='seller') && x>31.5 && z>3
   // Aim at the open junction in front of the stall, never inside its collider.
-  const goal=target==='maker'?cell(streets.chau,streets.tran):target==='seller'?cell(streets.chau,streets.bach):
-   boat?(x>31.5 && z>3?cell(32.5,2):cell(1,0)):
+  const goal=quay?cell(32.5,2):target==='maker'?cell(streets.chau,streets.tran):target==='seller'?cell(streets.chau,streets.bach):
+   boat?cell(1,0):
    x<17 && z<4.3 && x> -3?cell(18,2):cell(34.5,17)
   const message=target==='maker'?'Mang chè tới thợ đèn · Trần Phú × Châu Thượng Văn':
-   target==='seller'?'Ghé bà bán chè · Bạch Đằng × Châu Thượng Văn':
-   target==='boat'?'Nhắn bác lái đò · Bến sông':
+   target==='seller'?(quay?'Men hàng chậu qua cầu nhỏ · Ghé bà bán chè':
+     x>18.5?'Qua cầu nhỏ · Ghé bà bán chè bên Bạch Đằng':'Ghé bà bán chè · Bạch Đằng × Châu Thượng Văn'):
+   target==='boat'?(z>3.1&&x>4?'Ra Bạch Đằng · Nhắn bác lái đò':'Nhắn bác lái đò · Bến sông'):
    stage==='exploring'?'Gặp bác lái đò ở bến sông':returning?'Về bến gặp bác lái đò':
    stage==='guided'?'Đi dọc phố tới Chùa Cầu':'Qua cầu sang Nguyễn Thị Minh Khai'
   const d=distances(goal)

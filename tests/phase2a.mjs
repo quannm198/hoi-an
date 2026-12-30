@@ -23,6 +23,7 @@ try{
   const step=()=>page.locator('#qa-position').getAttribute('data-progress')
   const key=async(k='e')=>{await page.keyboard.press(k);await tick()}
   const chat=async speaker=>{
+   assert.equal(await page.locator('#talk').evaluate(b=>getComputedStyle(b).backgroundImage.includes('data:image/')),true)
    if(touch)await press('talk');else await key()
    assert.equal(await read('speaker'),speaker)
    assert.ok(await page.isVisible('#card'))
@@ -59,7 +60,12 @@ try{
    await x(7.5);await chat(seller);assert.doesNotMatch(await read('line'),/chè|mái/);await press('close')
    await z(17);await chat(maker);assert.doesNotMatch(await read('line'),/chè|mái/);await press('close');await z(2)
   }
-  await x(2);await z(0);await chat(boat)
+  await x(2);await z(0)
+  if(branch==='full'){
+   assert.equal(await page.locator('#talk').getAttribute('data-side'),'Phía sau')
+   await shot('boat-prompt')
+  }
+  await chat(boat)
   for(let i=0;i<3;i++)await key()
   assert.equal(await step(),'guided/east/idle')
   await z(2)
@@ -70,7 +76,13 @@ try{
   await x(21.64)
   assert.equal(await read('speaker'),'Đã đến Chùa Cầu');await press('next')
   if(shortcut){await x(18);await z(2)}
-  else{await x(34.6);await z(14.5);await x(32.7);await z(2)}
+  else{
+   await x(34.6)
+   assert.match(await read('hint'),/hàng chậu.*cầu nhỏ.*bà bán chè/)
+   assert.ok(await arrow.isVisible())
+   await z(14.5);await x(32.7);await z(2)
+   assert.match(await read('hint'),/cầu nhỏ.*bà bán chè/)
+  }
   await x(14)
   assert.match(await read('hint'),/bà bán chè/)
   assert.ok(await arrow.isVisible())
@@ -116,7 +128,8 @@ try{
     await shot('maker')
     await x(9.92);await z(17.53)
     assert.ok(await page.isVisible('#talk'))
-    await chat(maker);await press('close')
+    assert.equal(await page.locator('#talk').getAttribute('data-side'),'Bên phải')
+    await shot('maker-side');await chat(maker);await shot('maker-side-chat');await press('close')
     await x(12.78);await z(19.47)
     assert.ok(await page.isHidden('#talk'))
     assert.ok(await arrow.isVisible())
@@ -125,10 +138,18 @@ try{
     await shot('lost')
     await followHUD(maker)
     await x(7.5)
+    await z(14.90);await x(6.64)
+    await key('v');await shot('maker-range')
    }
    await chat(maker);if(branch==='full')await shot('deliver')
    await key();assert.match(await step(),/tea$/)
    await press('next');assert.match(await read('line'),/mái/);await press('close')
+   if(branch==='full'){
+    await shot('after-delivery')
+    assert.ok(await page.isVisible('#talk'),'i62: talk must remain available where the tea was delivered')
+    assert.match(await read('talk'),/thợ đèn/)
+    assert.doesNotMatch(await read('talk'),/· E/)
+   }
    await chat(maker);assert.match(await read('line'),/sửa xong/);await key()
    if(branch==='full'){
     await page.mouse.move(204,220);await page.mouse.down();await page.mouse.move(300,220);await page.mouse.up();await tick()
@@ -150,6 +171,10 @@ try{
     await chat(seller);assert.match(await read('next'),/chè/)
     await press('next');assert.match(await read('line'),/Cảm ơn/)
     await press('close');await chat(seller);assert.doesNotMatch(await read('next'),/chè/)
+    await press('close');await z(15.66);await x(5.37)
+    await shot('revisit-maker')
+    assert.equal(await read('talk'),maker+' · E')
+    await chat(maker);assert.match(await read('line'),/Chè bà nấu/)
     assert.match(await step(),/done$/)
    }
   }

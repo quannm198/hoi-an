@@ -8,7 +8,7 @@ import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
 import {bridgeView,route,deckEdges,onBridgeDeck,floorHeight,streetStep,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
-import {closeFov,follow} from './player/camera'
+import {closeFov,follow,frameNeighbour,westQuayView} from './player/camera'
 import {Journey} from './story/journey'
 import lines from './story/ferryman.vi.json'
 import {offline} from './offline/register'
@@ -56,7 +56,7 @@ function begin(){
  scene.add(compass.group)
  let offered=false,turnedBack=false,backAtDock=false
  let nearby:'boat'|keyof typeof neighbours|undefined
- let mainGuide=false
+ let mainGuide=false,slide=0
  guide.onclick=()=>{mainGuide=!mainGuide}
  const qa=new URLSearchParams(location.search).has('qa') ? document.createElement('output') : null
  let measuring=false,junction=-1
@@ -147,7 +147,7 @@ function begin(){
  }
  input.enabled=true
  el('help').onclick=()=>{
-  show('help','Đi dạo phố cổ','Đi theo mũi tên vàng bằng phím hoặc cần tròn. Kéo để nhìn quanh, V để đổi góc. Nhấn E hoặc chạm tên để nói chuyện. Chọn câu trả lời bằng nút hoặc Tab và Enter.','Tiếp tục','ĐIỀU KHIỂN')
+  show('help','Đi dạo phố cổ','Kim vàng chỉ lối đi. Khấc trắng trên vành la bàn chỉ hướng nhân vật ở góc 3, hướng nhìn ở góc 1. Dùng phím hoặc cần tròn để đi. Kéo để nhìn quanh, V để đổi góc. Nhấn E hoặc chạm tên để nói chuyện. Chọn câu trả lời bằng nút hoặc Tab và Enter.','Tiếp tục','ĐIỀU KHIỂN')
   other.hidden=false;other.textContent='Bắt đầu chuyến mới'
   other.onclick=()=>{
    show('restart','Trở về màn hình đầu?','Tiến độ và những lần gặp trong chuyến này sẽ được xóa.','Bắt đầu lại','CHUYẾN MỚI')
@@ -175,6 +175,27 @@ function begin(){
  }
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  resize();window.addEventListener('resize',resize)
+ // Capture the actual stalls and boat once. Turning away never forces a new camera angle.
+ function portrait(x:number,y:number,z:number,boat=false){
+  const eye=new T.PerspectiveCamera(40,1,.045,60)
+  eye.position.set(x+.7,y+1.47,z+(boat?2.45:-2.45))
+  eye.lookAt(x+(boat?.18:-.12),y+1.22,z)
+  const crop=document.createElement('canvas')
+  crop.width=crop.height=96
+  const size=Math.round(crop.width*renderer.getPixelRatio())
+  renderer.setViewport(0,0,crop.width,crop.height)
+  renderer.render(scene,eye)
+  renderer.setViewport(0,0,innerWidth,innerHeight)
+  const frame=renderer.domElement
+  crop.getContext('2d')!.drawImage(frame,0,frame.height-size,size,size,0,0,crop.width,crop.height)
+  return 'url('+crop.toDataURL()+')'
+ }
+ compass.group.visible=false
+ const portraits={
+  boat:portrait(npc.group.position.x,npc.group.position.y,npc.group.position.z,true),
+  seller:portrait(neighbours.seller[0],0,neighbours.seller[1]),
+  maker:portrait(neighbours.maker[0],0,neighbours.maker[1])
+ }
  cover.hidden=true;hud.hidden=false
  const navigate=navigatorFor(world.blockers)
  let visitedWest=false, reachedPortal=false
@@ -230,7 +251,9 @@ function begin(){
   const entering=sideApproach===side && input.forward && forwardPresses>=2 && !modal
   const assistedStep=side===1?1.65:1.35
   const guidingEast=sideApproach===1
-  const pos=entering?enterLanding(p.x,p.z,input.tapped?assistedStep:dt*3.7,side,world.blockers):streetStep(p.x,p.z,m.x,m.z,dt,input.quickTap,world.blockers,crossingDirection)
+  // The first A step at the rail must not depend on which side of a frame keyup lands.
+  const railTap=input.quickTap||input.leftPressed
+  const pos=entering?enterLanding(p.x,p.z,input.tapped?assistedStep:dt*3.7,side,world.blockers):streetStep(p.x,p.z,m.x,m.z,dt,railTap,world.blockers,crossingDirection)
   const directionX=entering&&guidingEast?pos.x-p.x:m.x
   const directionZ=entering&&guidingEast?pos.z-p.z:m.z
   p.set(pos.x,floorHeight(pos.x,pos.z),pos.z)
@@ -287,7 +310,8 @@ function begin(){
    view.lerp(new T.Vector3(Math.sin(bearing),.035,Math.cos(bearing)),panorama)
    camera.lookAt(view.add(eye))
   }
-  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?closeFov(eyeDistance):62
+  const bankView=first&&westQuayView(p)?T.MathUtils.smoothstep(-Math.sin(yaw),.55,.95)*T.MathUtils.smoothstep(p.x,31.55,32.65):0
+  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?closeFov(eyeDistance):62+16*bankView
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   // Shift stance along local depth only when the two feet overlap in profile.
   const sideView=Math.sin(player.group.rotation.y-Math.atan2(camera.position.x-p.x,camera.position.z-p.z))
@@ -301,6 +325,14 @@ function begin(){
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
   const place=districtName(p.x,p.z) ?? (deck?'Chùa Cầu':p.x>=31.55&&p.x<=34&&p.z<11.5?'Hàng chậu · Bờ tây':p.x>=20.7&&p.x<31.55&&p.z>=1.3&&p.z<=2.7?'Cầu nhỏ':acrossBridge?'Nguyễn Thị Minh Khai':p.x<16&&p.z>=15.9?'Trần Phú':p.z>4.5?'Bờ kênh':p.x>18?'Nguyễn Thái Học' :'Bến sông')
   const placeText=el('place').querySelector('strong')!
+  const subtitle=el('place').querySelector('small')!
+  const gate=side===1?'Cổng đông':'Cổng tây'
+  const context=place==='Bạch Đằng · Hoàng Văn Thụ'?'Hết tuyến':
+   nearGate&&Math.abs(p.z-17)<2.7?(deck?gate:'Chùa Cầu · '+gate):'HỘI AN'
+  if(subtitle.textContent!==context){
+   subtitle.textContent=context
+   subtitle.classList.toggle('context',context!=='HỘI AN')
+  }
   if(placeText.textContent!==place){
    placeText.textContent=place
    placeText.parentElement!.classList.toggle('junction',place.includes('·'))
@@ -310,29 +342,41 @@ function begin(){
   if(arrived&&!visitedWest&&p.x<18.8&&!deck)turnedBack=true
   const returning=visitedWest||turnedBack
   const free=visits.step==='done'||(backAtDock&&visits.step==='idle')
-  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&p.x<=18.5&&p.z<4.3
+  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&(p.z<4.3||visitedWest&&p.x>=31.55)
   const task=visits.step==='tea'?'maker':visits.step==='news'?'boat':passingSeller?'seller':undefined
   const destination=mainGuide?undefined:task
   const goal=destination??(!free&&(journey.stage==='exploring'||returning)?'boat':undefined)
   const within=(name:keyof typeof neighbours)=>{
    const [x,z]=neighbours[name]
-   return Math.hypot(p.x-x,p.z-z)<(goal===name?4.3:2.95) &&
-    (Math.abs(p.z-z)<3.1 || (p.x>5.35&&p.x<9.95))
+   const familiar=name==='seller'?offered:visits.step==='news'||visits.step==='done'
+   return Math.hypot(p.x-x,p.z-z)<(goal===name||familiar?4.3:2.95) &&
+    (Math.abs(p.z-z)<3.1 || (p.x>5.35&&p.x<9.95)) && world.clearSight(p,x,z)
   }
   const target=near?'boat':within('seller')?'seller':within('maker')?'maker':undefined
   const atGoal=!!goal&&target===goal
   const guiding=!modal&&!atGoal&&!free
   if(!modal)nearby=target
   talk.hidden=!!modal||!target
-  if(target){
+  const [tx,tz]=target==='boat'?[npc.group.position.x,npc.group.position.z]:target?neighbours[target]:[p.x,p.z]
+  slide=player.group.visible&&!modal&&(target||slide)?frameNeighbour(camera,p,tx,tz,slide,dt,world.cameraBounds):0
+  const direction=camera.getWorldDirection(new T.Vector3())
+  if(target&&!modal){
    const name=target==='seller'?'Bà bán chè':target==='maker'?'Chú thợ đèn':'Bác lái đò'
    const label=guiding?'Ghé '+name:name+' · E'
-   if(talk.textContent!==label)talk.textContent=label
+   if(talk.textContent!==label){
+    talk.textContent=label
+    talk.style.backgroundImage=portraits[target]
+   }
+   const face=new T.Vector3(tx,target==='boat'?.8:1.58,tz).project(camera)
+   const across=(tz-p.z)*direction.x-(tx-p.x)*direction.z
+   const ahead=(tx-p.x)*direction.x+(tz-p.z)*direction.z
+   const side=face.z>1||face.z< -1||Math.abs(face.x)>.95||Math.abs(face.y)>.95?
+    ahead< -Math.abs(across)?'Phía sau':across>0?'Bên phải':'Bên trái':''
+   if(talk.dataset.side!==side)talk.dataset.side=side
    talk.classList.toggle('street',target!=='boat'||guiding)
    talk.classList.toggle('optional',guiding)
   }
   const guidance=navigate(p.x,p.z,input.yaw,journey.stage,returning,destination)
-  const direction=camera.getWorldDirection(new T.Vector3())
   const bearing=Math.atan2(-direction.x,-direction.z)
   const message=guidance.message,prompt=screenPrompt(guidance,bearing)
   guide.hidden=!!modal||!task||task==='seller'
@@ -348,7 +392,7 @@ function begin(){
   }
   camera.updateMatrixWorld()
   arrow.hidden=!guiding||(!guidance.dx&&!guidance.dz)
-  compass.update(camera,player.group,guidance,bearing,arrow,tipBox,atTurn,turn)
+  compass.update(camera,player.group,guidance,bearing,arrow,tipBox,atTurn,turn,place.includes('·'))
   world.updateVisibility(camera,p,first)
   if(qa)qa.dataset.progress=[journey.stage,visitedWest?'west':'east',visits.step].join('/')
   animateRiver(time);renderer.render(scene,camera);requestAnimationFrame(frame)
