@@ -21,7 +21,7 @@ Người chơi tự do khám phá Hội An, từ bước chân đầu tiên bên
 | 0 · Tuyến chính | Nghe bác lái đò, tìm Chùa Cầu rồi trở về bến | Đã đạt trên Chrome Windows |
 | 1 · Mở rộng một phần bản đồ | Rẽ vào lưới phố Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ và tự tìm đường về | Đã nghiệm thu ngày 29/12/2026 |
 | 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Đang QA năm lượt](phase-2-npc.md) |
-| 2B · Điều khiển và camera (A) | Đi bộ, chạy, xoay nhìn, đổi góc và tương tác tự nhiên | Lập kế hoạch cùng Muse, chờ anh duyệt |
+| 2B · Điều khiển và camera (A) | Đi bộ, chạy, xoay nhìn, đổi góc và tương tác tự nhiên | [Dự thảo đã đối chiếu với Muse, chờ anh duyệt](phase-2b-controls.md) |
 | 3 · Sinh hoạt khu phố (C) và âm thanh | Quan sát nhịp sống trên phố, nhận biết từng nơi bằng âm thanh | Sinh hoạt chờ brief. Âm thanh giữ mốc D12 sau khi khép Phase 2 |
 | 4 · Hình ảnh (B) | Nhận ra Hội An từ màu tường, mái ngói, ánh sáng, nước và cảnh xa | Sau phần sinh hoạt, chờ duyệt mức chi tiết |
 | 5 · Phương tiện, tương tác và thiết bị | Khám phá theo cách khác đi bộ, kiểm chứng trên máy thật và offline | Chưa chọn phương tiện hoặc địa điểm |
@@ -61,13 +61,13 @@ Các vai mới và điểm treo đèn tiếp tục nằm trong [danh sách ý t�
 
 ## Phase 2B · Điều khiển nhân vật và camera
 
-**Chỉ lập kế hoạch.** Giữ nguyên bản Muse đang chơi. Đề xuất kiểm theo ba chặng trên cùng tuyến hiện tại.
+**[Kế hoạch chi tiết và ba lựa chọn trình duyệt](phase-2b-controls.md).** Giữ nguyên bản Muse đang chơi. Đề xuất kiểm theo ba chặng trên cùng tuyến hiện tại.
 
 1. Đi bộ, chạy, quay người và dừng đúng chỗ. Bàn phím và cảm ứng đều dùng được. Giữ nhịp bấm ngắn ở hai đầu cầu.
 2. Góc 3 mặc định bám nhân vật, nhìn quanh 360°, chuyển góc 1 bằng V hoặc chạm. Đi sát tường, đi lùi và xuống dốc vẫn kiểm soát được hướng.
 3. Thử trọn chuyến bến → Chùa Cầu → Minh Khai → cầu nhỏ → bến với các nhánh NPC. Giữ mái hé và hàng chậu khi vừa rẽ, sau vài bước thấy đủ cầu. Kiểm kim 3D, HUD, hai camera và thoại trong cùng lượt.
 
-**Trước khi làm**, đối chiếu phản biện độc lập của Muse với kế hoạch, tách lỗi có sẵn ở 2A và trình anh duyệt. Việc duyệt định hướng D chưa cấp phép sửa game. Chưa thêm người đi đường, phương tiện, nhạc, minimap hay thay công nghệ ở 2B.
+**Chờ anh duyệt.** Sau hai lượt trao đổi, Muse và Codex cùng đề xuất giữ góc ngắm khi đứng, chỉ hiện tên NPC khi chạy và lùi chậm hơn khi giữ phím. Phải tách lỗi có sẵn ở 2A và giữ chuẩn gõ ngắn của hai đầu cầu. Chưa thêm người đi đường, phương tiện, nhạc, minimap hay thay công nghệ ở 2B.
 
 ## Phase 3 · Sinh hoạt khu phố và âm thanh Hội An
 

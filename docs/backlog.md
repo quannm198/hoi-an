@@ -1,6 +1,12 @@
 # Backlog ý tưởng mở rộng Hội An
 
-Cập nhật ngày 24/12/2026. Lõi mở rộng đầu tiên tới Hoàng Văn Thụ và thứ tự Phase 1 bản đồ → Phase 2 NPC → Phase 3 âm thanh đã được anh chốt tại [D08/D12](decisions.md) và [brief mở rộng](expansion-hoang-van-thu-20261224.md). Các ý tưởng dưới đây là phần để sau, chưa chốt phạm vi hoặc lịch triển khai.
+Cập nhật ngày 30/12/2026. Xem [roadmap](roadmap.md) và [D18](decisions.md) để biết thứ tự hiện hành. Phạm vi lõi đến Hoàng Văn Thụ theo [brief mở rộng](expansion-hoang-van-thu-20261224.md). Các ý tưởng dưới đây chưa chốt phạm vi hoặc lịch triển khai.
+
+## Ý tưởng sau 2B · Chờ brief
+
+- Sinh hoạt trên phố có thể bắt đầu bằng người đi bộ nhường đường, chủ quầy đổi hoạt động và các cuộc gặp tùy chọn. Cần thử mật độ để giữ luồng đi lại.
+- Thử phản chiếu nước, ngày đêm và thời tiết riêng trên điện thoại trước khi chọn mức chi tiết. Chưa quyết định Blender.
+- Cân nhắc xe đạp, lên xuống thuyền, xe máy và ghé vào cửa hàng. Ưu tiên thử một phương tiện trước. Minimap cần giữ được trải nghiệm tự tìm đường.
 
 ## Camera · Ưu tiên thấp
 

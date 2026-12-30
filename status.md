@@ -1,5 +1,11 @@
 # Trạng thái dự án Hội An
 
+## 30/12/2026 · Đã cập nhật roadmap và lập kế hoạch 2B · Chờ anh duyệt
+
+- Anh chọn D theo thứ tự điều khiển và camera → sinh hoạt khu phố → hình ảnh. [Roadmap](docs/roadmap.md) đã cập nhật trước ở [babc9af](https://github.com/quannm198/hoi-an/commit/babc9af). Xem [D18](docs/decisions.md).
+- [Dự thảo 2B](docs/phase-2b-controls.md) đã tích hợp hai lượt phản biện của Muse. Ba lựa chọn chờ anh duyệt gồm cách căn camera khi tiến, điều kiện hiện E khi chạy qua NPC và tốc độ lùi khi giữ phím. Không có bất đồng nguyên tắc. Các thông số thử chưa được đo trên máy thật.
+- Trong lúc trao đổi, Muse đã nhận được tab game và đang chạy lượt 4 của 2A. Đây là trạng thái quan sát lúc lập kế hoạch. Chưa dùng trao đổi thiết kế để thay biên bản QA. Giữ nguyên bản `hoian-aad2ac7e3e3248b0`. Chỉ thay tài liệu, chưa triển khai 2B.
+
 ## 30/12/2026 · Phase 2A · Đã gửi Muse kiểm lại năm lượt và phần còn thiếu của Phase 1
 
 **hoian-aad2ac7e3e3248b0** · [1c53940](https://github.com/quannm198/hoi-an/commit/1c53940) · [Mở game](http://localhost:4196/?qa=1) · [Phiếu QA](docs/qa/handoff-hoian-aad2ac7e3e3248b0.md) · [D17](docs/decisions.md) · [Nhật ký](docs/design-log.md)
