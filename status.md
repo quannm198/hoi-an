@@ -1,5 +1,18 @@
 # Trạng thái dự án Hội An
 
+## 30/12/2026 · 2A đã sửa sau QA aad2ac7e · Đã gửi Muse kiểm lại năm lượt
+
+**hoian-ed74f9e7805a093a** · [Phiếu kiểm](docs/qa/handoff-hoian-ed74f9e7805a093a.md) · [Mã nguồn](https://github.com/quannm198/hoi-an/commit/b952d806f7e0bb791ffbc0b043e5cdd6822064d4) · [Nhật ký thiết kế](docs/design-log.md) · [Chơi trong ứng dụng](http://localhost:4196/?qa=1)
+
+Anh yêu cầu xử lý dứt điểm 2A trước. Chưa chốt 2A. Giữ D19, chưa triển khai 2B. Đã xác nhận mã trên màn đầu, trạng thái sẵn sàng offline trong ứng dụng và gửi yêu cầu QA độc lập cho Muse, chưa ghi nhận biên bản của bản này. Dừng tại bàn giao, không đặt lịch hoặc chờ phản hồi.
+
+### Kết quả kiểm cục bộ của Codex
+
+- **i62–63 và i88.** Ở X6,65 Z14,95, giao chè xong đứng nguyên chỗ vẫn bấm E hoặc Ghé thợ được và nghe đúng lời nhắn. Sau khi báo bác, trở lại X5,39 Z15,66 vẫn có E, thợ nhớ chè. Giữ tầm trò chuyện cho người quen, kiểm đường nhìn qua tường. Nút ghé người bên đường không thay kim hướng đến đích chính.
+- **Cổng đông.** Nhân vật 303°, phím và camera 33°. Sau đúng 10 A, mốc 1 đạt X20,00 Z17,00 Y0,19 và mốc lệch 2 đạt X19,80 Z17,00 Y0,19. Cả hai nằm trên sàn, qua mép X19,64. Đã thử gõ nhanh, giữ lần bấm thứ 6 hoặc 10 qua một khung hình và từng nhịp qua một khung hình. Camera giữ 33° tại các bước kiểm. Không đổi ranh sàn và va chạm đi bộ.
+- **Camera và chỉ dẫn.** S+D 30 nhịp trượt đến X14,25 Z5,47. Kiểm hai góc ở 258°, góc hé mái, hàng chậu, toàn cầu, A3/W8 hai đầu và qua lại. Gợi ý sau cầu nhắc ghé bà qua cầu nhỏ, vẫn được bỏ qua. Nhắn bác qua ngõ có mốc Bạch Đằng. Đã sửa chồng biển và la bàn ở 390 × 844. Người ngoài khung có chân dung và hướng tương đối. Cần Muse đánh giá lại độ rõ ngay trong cảnh, nhất là góc 1 và lúc sát cột.
+- **Kiểm thử.** Build thành công, 42 kiểm thử đơn vị, 5 nhánh Playwright, 36 ô đo giao lộ và 750 tư thế biển đạt. Đã kiểm tải lại offline, đi về, điều khiển chạm mô phỏng và dự phòng WebGL. Năm nhánh tự động chạy ở các trang độc lập, mỗi nhánh không tải lại. Không thay cho năm lượt liên tục của Muse. Chưa kiểm trên điện thoại thật hoặc phím giữ vật lý trong đợt này. Vite cảnh báo tệp JavaScript vượt 500 kB trước nén.
+
 ## 30/12/2026 · Đã QA đủ năm lượt 2A · Chưa đạt trọn vẹn · 2B đã duyệt, chưa triển khai
 
 **hoian-aad2ac7e3e3248b0** · [Biên bản Muse](docs/qa/qa-hoian-aad2ac7e3e3248b0.md) · [Brief](docs/qa/codex-brief-hoian-after-aad2ac7e-20261230.md) · [Tiêu chí 2A](docs/phase-2-npc.md) · [D19](docs/decisions.md)
