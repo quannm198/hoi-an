@@ -1,5 +1,13 @@
 # Trạng thái dự án Hội An
 
+## 30/12/2026 · Phase 2A đã triển khai và gửi Muse · Chờ QA
+
+Anh duyệt [D15](docs/decisions.md). Bản **hoian-64b63f196272403c** · [dcd05b9](https://github.com/quannm198/hoi-an/commit/dcd05b9) · [localhost](http://localhost:4196/?qa=1) · [Phiếu 5 lượt](docs/qa/handoff-hoian-64b63f196272403c.md) · [Nhật ký thiết kế](docs/design-log.md).
+
+- Hai agent phụ thực hiện logic NPC và kiểm thử độc lập. Đã nối bà bán chè, thợ đèn và lời nhắn tới bác với tuyến cũ. Từng NPC nhớ riêng trong lượt. Nhận việc sau mốc cầu, có thể bỏ qua, quay đầu trước Minh Khai hoặc hỏi lại. E không tự xác nhận lựa chọn, dùng nút hoặc Tab/Enter. Hướng chính có thể xem lại.
+- Kiểm cục bộ trên Windows · build và 22/22 test đạt. Edge Playwright đạt cả 5 lượt riêng, không tải lại trong lượt, không phục hồi. Bốn lượt khép việc, lượt bỏ qua giữ idle. Lượt tắt kết thúc arrived/east/done. Đạt offline, đi về qua cầu, A3/W8 hai bờ, cảm ứng mô phỏng và 750 tư thế biển trên máy chủ kiểm thử. Đã thêm phase2a vào CI. Chưa xác nhận kết quả Actions, máy thật khác hay nghiệm thu Muse. Không dùng A3/W8 thay chứng cứ hai mốc 303°.
+- Đã mở tab trong app đúng mã và thấy sẵn sàng offline, gửi Muse yêu cầu QA năm lượt và hồi quy Phase 1, lưu biên bản cùng brief trên GitHub. Chưa xác nhận Muse điều khiển được tab. Nếu bị chặn cần chia sẻ tab cho Muse. Dừng sau bàn giao, không hẹn giờ. Chưa chốt 2A, chưa làm 2B hoặc Phase 3.
+
 ## 29/12/2026 · Phase 1 hoàn thành · Hướng C đã chốt · 2A chờ duyệt
 
 Chủ dự án đã nghiệm thu **hoian-989de04098386616** ([1533a50](https://github.com/quannm198/hoi-an/commit/1533a50)). Đây là bản đối chiếu cho các lượt sau. [Quyết định D13](docs/decisions.md) · [Lộ trình](docs/roadmap.md) · [Kế hoạch Phase 2](docs/phase-2-npc.md)
