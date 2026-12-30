@@ -64,3 +64,9 @@ Sau [lượt đầu chưa đạt](qa/qa-hoian-64b63f196272403c.md), anh yêu c�
 Anh ưu tiên mũi tên 3D xoay trên đầu nhân vật, đồng bộ HUD, xử lý ngõ kẹt, camera và trí nhớ theo [brief Muse](qa/codex-brief-hoian-after-d26d1eed-20261230.md). Giữ năm lượt độc lập và đo bổ sung các mục Phase 1 còn thiếu. Chưa nghiệm thu 2A.
 
 Phương án Codex đưa vào kiểm thử dùng vạch trắng theo hướng nhân vật và kim vàng theo lối đi. Bác nhận ra khách cũ kể cả khi về sớm. Người chơi có thể kể cho bà biết mình đã giao chè. Việc báo bà không bắt buộc. Xem [nhật ký thiết kế](design-log.md).
+
+## D18 · Thứ tự phát triển trải nghiệm thế giới mở · 30/12/2026
+
+Anh chọn D, ưu tiên **A điều khiển và camera → C sinh hoạt và tương tác tự do trong phố → B hình ảnh**. Cập nhật [roadmap](roadmap.md) trước, phối hợp với Muse lập kế hoạch 2B để anh duyệt. Giữ bản 2A đang QA. Chưa triển khai 2B hay nghiệm thu 2A.
+
+Giữ cam kết D12 về demo âm thanh sau khi anh khép Phase 2 và nghe duyệt trước tích hợp. Chưa chọn công nghệ mới, phương tiện hay phạm vi mở rộng. Không đổi hướng kể chuyện đã duyệt ở D14–D17.

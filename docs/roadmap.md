@@ -1,25 +1,34 @@
 # Hội An · Lộ trình dự án
 
-**30/12/2026 · Phase 1 đã hoàn thành.** Chủ dự án đã nghiệm thu bản hoian-989de04098386616. [Kế hoạch Phase 2](phase-2-npc.md) đã có bản 2A chờ Muse kiểm thử theo D15. Chưa mở Phase 3.
+**30/12/2026 · Anh đã chọn D, theo thứ tự A → C → B.** Phase 1 đã nghiệm thu. Muse đang QA [2A](qa/handoff-hoian-aad2ac7e3e3248b0.md) trên bản `hoian-aad2ac7e3e3248b0`. Phase 2B đang lập kế hoạch để anh duyệt, chưa triển khai.
 
 [Trạng thái bản dựng](../status.md) · [Quyết định](decisions.md) · [Backlog](backlog.md) · [Biên bản QA](qa/) · [Brief mở rộng Hoàng Văn Thụ](expansion-hoang-van-thu-20261224.md)
 
 ## Tổng quan
 
-Mục tiêu là cho người chơi tự tìm đường bằng những gì họ thấy và nghe ở Hội An. Trước mắt, một người có thể đi trọn chuyến trên trình duyệt dù mất mạng sau lần tải đầu. Về sau, bạn bè có thể cùng khám phá và nghe một câu chuyện.
+Người chơi tự do khám phá Hội An, từ bước chân đầu tiên bên sông đến những lần quay lại gặp người quen trong phố. Chơi đơn trên trình duyệt và mở lại khi mất mạng vẫn là nền tảng. Về sau, bạn bè có thể cùng khám phá và nghe một câu chuyện.
+
+| Thứ tự đã chốt | Trải nghiệm cần đạt | Cách nhận biết |
+| --- | --- | --- |
+| **A · Điều khiển và camera** | Đi, chạy, rẽ, nhìn quanh và đổi góc trong cùng một chuyến | Dừng đúng chỗ bên NPC, nhìn sang sông rồi đi tiếp, qua cầu và trở lại mà không phải cứu camera |
+| **C · Khu phố có sinh hoạt** | Người dân có hoạt động, phản ứng và các cuộc gặp tự nguyện | Quay lại cùng một đoạn phố thấy có thay đổi, vẫn tìm được ba người quen và lối về |
+| **B · Hình ảnh** | Cải thiện chuyển động, vật liệu, ánh sáng và mặt nước, giữ nét Hội An cách điệu | Nhận ra dãy tường vàng, mái ngói và con kênh, đọc được biển và chơi ổn trên thiết bị mục tiêu |
+
+Đây là thứ tự ưu tiên trải nghiệm. Phạm vi từng đợt cần được duyệt riêng. Hướng C về **người quen** của 2A vẫn giữ nguyên. Các nhãn A/C/B ở đây thuộc quyết định mới [D18](decisions.md).
 
 | Phase | Người chơi trải nghiệm gì? | Trạng thái |
 | --- | --- | --- |
 | 0 · Tuyến chính | Nghe bác lái đò, tìm Chùa Cầu rồi trở về bến | Đã đạt trên Chrome Windows |
 | 1 · Mở rộng một phần bản đồ | Rẽ vào lưới phố Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ và tự tìm đường về | Đã nghiệm thu ngày 29/12/2026 |
-| 2 · NPC và nhiệm vụ nhỏ | Gặp người phố cổ tại các điểm đã khoanh và làm một việc nhỏ | [Đợt 2A đã duyệt, chờ QA](phase-2-npc.md) |
-| 3 · Âm thanh | Nhận ra bến, bờ kênh, phố và cầu qua âm thanh | Anh đã cho phép tạo ngay khi Phase 2 hoàn thành |
-| 4 · Hình ảnh | Nhận ra Hội An từ màu tường, mái ngói, ánh sáng và cảnh xa | Đề xuất |
-| 5 · Thiết bị và offline | Chơi bằng bàn phím hoặc cảm ứng, mở lại khi mất mạng | Đề xuất kiểm chứng trên máy thật |
+| 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Đang QA năm lượt](phase-2-npc.md) |
+| 2B · Điều khiển và camera (A) | Đi bộ, chạy, xoay nhìn, đổi góc và tương tác tự nhiên | Lập kế hoạch cùng Muse, chờ anh duyệt |
+| 3 · Sinh hoạt khu phố (C) và âm thanh | Quan sát nhịp sống trên phố, nhận biết từng nơi bằng âm thanh | Sinh hoạt chờ brief. Âm thanh giữ mốc D12 sau khi khép Phase 2 |
+| 4 · Hình ảnh (B) | Nhận ra Hội An từ màu tường, mái ngói, ánh sáng, nước và cảnh xa | Sau phần sinh hoạt, chờ duyệt mức chi tiết |
+| 5 · Phương tiện, tương tác và thiết bị | Khám phá theo cách khác đi bộ, kiểm chứng trên máy thật và offline | Chưa chọn phương tiện hoặc địa điểm |
 | 6 · Mở rộng tiếp theo | Đi xa hơn về Lê Lợi/chợ hoặc sang An Hội | Chưa chốt phạm vi |
 | 7 · Bạn đồng hành | Rủ bạn đi cùng và mời nghe chuyện NPC | Ý tưởng dài hạn, chưa triển khai online |
 
-Không có lịch phát hành cố định. Thứ tự Phase 1–3 do anh chốt ngày 24/12/2026, thay cho việc chọn A/B/C trong bản roadmap trước.
+Không ấn định lịch phát hành. Giữ mốc kiểm thiết bị và offline trong từng đợt. Phương tiện, mở rộng bản đồ và chơi cùng bạn vẫn cần brief trước khi làm.
 
 ## Phase 0 · Tuyến chính đã nghiệm thu
 
@@ -40,7 +49,7 @@ Mở lõi phố cổ chơi được gồm các đoạn **Trần Phú, Nguyễn T
 
 **Đã nghiệm thu ngày 29/12/2026.** [Muse xác nhận nhóm A đạt](qa/qa-hoian-989de04098386616.md) với 36 ô biển và HUD, hai lượt vào cổng đông 303° và hành trình về bến không tải lại. [Các ghi chú còn lại](qa/codex-brief-hoian-after-989de040-20261229.md) theo dõi ở Phase 4 và 5.
 
-## Phase 2 · NPC và nhiệm vụ nhỏ · Chờ duyệt
+## Phase 2A · NPC và nhiệm vụ nhỏ · Đang QA
 
 **Anh đã chọn hướng C — [Từ khách lạ đến người quen](phase-2-npc.md).** Giữ nguyên chỉ đường của bác và góc rẽ thấy một đoạn mái cùng hàng chậu rồi thấy trọn cầu. Chưa mời làm việc trên lượt đi. Người chơi vẫn được tự chọn đường.
 
@@ -48,9 +57,25 @@ Mở lõi phố cổ chơi được gồm các đoạn **Trần Phú, Nguyễn T
 
 **Nghiệm thu** bằng các lượt riêng cho bỏ qua, gặp sớm rồi trở lại, hoàn thành, đi tắt và gặp thợ trước bà trên đường về. Kiểm lời chào thay đổi, không lặp giao việc, không chiếm E, giữ hai góc hé mái và các tiêu chí Phase 1. Không chấm câu trả lời, sưu tầm hoặc chụp ảnh.
 
-Sau khi chơi thử, anh quyết định khép Phase 2 hoặc mở rộng với người gác cầu, cô bán vải và ông sửa xe đạp. Phương án chọn đáp án về mái cầu giữ ở [backlog](backlog.md). Chưa duyệt thêm NPC hay điểm treo đèn. Chỉ khởi động âm thanh sau khi Phase 2 hoàn thành.
+Các vai mới và điểm treo đèn tiếp tục nằm trong [danh sách ý tưởng](phase-2-npc.md). Chưa mở thêm việc khi Muse đang QA. Anh quyết định nghiệm thu 2A sau khi xem kết quả.
 
-## Phase 3 · Âm thanh Hội An
+## Phase 2B · Điều khiển nhân vật và camera
+
+**Chỉ lập kế hoạch.** Giữ nguyên bản Muse đang chơi. Đề xuất kiểm theo ba chặng trên cùng tuyến hiện tại.
+
+1. Đi bộ, chạy, quay người và dừng đúng chỗ. Bàn phím và cảm ứng đều dùng được. Giữ nhịp bấm ngắn ở hai đầu cầu.
+2. Góc 3 mặc định bám nhân vật, nhìn quanh 360°, chuyển góc 1 bằng V hoặc chạm. Đi sát tường, đi lùi và xuống dốc vẫn kiểm soát được hướng.
+3. Thử trọn chuyến bến → Chùa Cầu → Minh Khai → cầu nhỏ → bến với các nhánh NPC. Giữ mái hé và hàng chậu khi vừa rẽ, sau vài bước thấy đủ cầu. Kiểm kim 3D, HUD, hai camera và thoại trong cùng lượt.
+
+**Trước khi làm**, đối chiếu phản biện độc lập của Muse với kế hoạch, tách lỗi có sẵn ở 2A và trình anh duyệt. Việc duyệt định hướng D chưa cấp phép sửa game. Chưa thêm người đi đường, phương tiện, nhạc, minimap hay thay công nghệ ở 2B.
+
+## Phase 3 · Sinh hoạt khu phố và âm thanh Hội An
+
+### Sinh hoạt khu phố
+
+Đề xuất thử trên đoạn Bạch Đằng – Châu Thượng Văn trước. Một người đi bộ nhường lối khi người chơi tới gần, một chủ quầy thay đổi hoạt động khi người chơi quay lại. Người chơi có thể dừng trò chuyện hoặc đi qua. Không làm mất điểm gặp bác, bà và thợ, không chặn góc hé mái hay đường về. Cần thử trước khi tăng mật độ hoặc mở thêm tương tác trong nhà.
+
+### Âm thanh theo địa điểm
 
 Mục tiêu là giúp người chơi nhận ra từng khu vực bằng âm thanh và vẫn tập trung được vào lời chỉ đường. Bản gốc để đối chiếu là `hoian-4e8d4217c1428862`; vùng âm thanh phải bao phủ cả lõi bản đồ Phase 1 và điểm NPC Phase 2.
 
@@ -69,17 +94,19 @@ Mục tiêu là giúp người chơi nhận ra từng khu vực bằng âm thanh
 | Trần Phú/Nguyễn Thái Học | Chuyển phố và đổi góc nhìn không phát chồng hai lớp nhạc. |
 | Hoàng Văn Thụ → bến | Trở về đúng âm lượng ban đầu. Nếu người chơi đã tắt âm thì vẫn im lặng. |
 
-Muse kiểm thao tác và tuyến đi trên Chrome localhost. Anh đánh giá phần nghe. Ghi riêng hai kết quả trong biên bản GitHub theo mã build.
+Muse kiểm thao tác và tuyến đi trên tab localhost trong ứng dụng. Anh đánh giá phần nghe. Ghi riêng hai kết quả trong biên bản GitHub theo mã build.
 
 **Đề xuất bổ sung của Muse** · Chuẩn bị điều chỉnh âm lượng theo vùng, lưu tùy chọn tắt âm. Tiếng bước chân và âm báo giao diện chờ duyệt riêng. Chưa tạo giọng bác lái đò.
 
 ## Phase 4 · Nhà vàng, ánh sáng và cảnh xa
 
-Hoàn thiện hình ảnh một lần cho tuyến cũ và lõi bản đồ mới bằng hình khối 3D đồng nhất. Dùng [hai clip tham chiếu](qa/codex-brief-hoian-after-24589b2-20261223.md) cho màu, ánh sáng và nhịp máy. Giữ khoảng cách và thứ tự mốc trong game. Chưa cần Blender.
+Sau khi thử nhịp sống khu phố, hoàn thiện hình khối 3D, vật liệu tường vàng, mái ngói, ánh sáng và phản chiếu mặt nước. Dùng [hai clip tham chiếu](qa/codex-brief-hoian-after-24589b2-20261223.md) cho màu, ánh sáng và nhịp máy. Giữ khoảng cách và thứ tự mốc trong game. Chọn mức chi tiết sau khi đo trên điện thoại. Blender, chu kỳ ngày đêm và thời tiết cần thử riêng trước khi chốt.
 
 **Đạt khi** so ảnh ở bến, lúc rẽ, các giao lộ Châu Thượng Văn/Hoàng Văn Thụ và sau vài bước trong cả hai góc nhìn. Khi rẽ thấy mái hé cùng hàng chậu, sau đó thấy đủ hai đầu cầu mà không xoay tay. Góc 3 vẫn thấy nhân vật. Kiểm lại ba điểm che khuất cũ và so tốc độ khung hình trên cùng thiết bị.
 
-## Phase 5 · Kiểm chứng trên thiết bị thật
+## Phase 5 · Phương tiện, tương tác và kiểm chứng trên thiết bị thật
+
+So sánh một chuyến xe đạp ngắn với chuyến đò có thể lên xuống tại bến. Chọn một phương án thử trước. Kiểm lên, xuống, dừng, đổi camera, trở lại đi bộ và giữ lời nhờ của NPC. Xe máy và vào cửa hàng là ý tưởng để xét sau.
 
 Thử Windows và macOS với bàn phím, Android và iPhone với cảm ứng. Ghi thiết bị, trình duyệt, thời gian vào game và tốc độ khung hình tại bến, trên cầu, cạnh hàng chậu và tại giao lộ Hoàng Văn Thụ. Đo bản gốc trước khi chốt ngưỡng hiệu năng.
 
@@ -107,4 +134,4 @@ Thử với hai người tại cùng địa điểm. Họ nhìn thấy nhau, có
 
 ## Cách cập nhật
 
-Quyết định thứ tự và ranh giới ghi trong [decisions.md](decisions.md); ý tưởng chưa duyệt giữ trong [backlog](backlog.md). Theo dõi từng bản ở [status.md](../status.md). Muse kiểm trên Chrome localhost theo [phiếu QA](qa-handoff.md), lưu kết quả theo mã build trên GitHub.
+Quyết định thứ tự và ranh giới ghi trong [decisions.md](decisions.md). Ý tưởng chưa duyệt giữ trong [backlog](backlog.md). Theo dõi từng bản ở [status.md](../status.md). Muse kiểm trên tab localhost trong ứng dụng theo [phiếu QA](qa-handoff.md), lưu kết quả theo mã build trên GitHub.
