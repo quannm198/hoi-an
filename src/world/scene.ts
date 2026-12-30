@@ -137,16 +137,6 @@ export function buildWorld(scene:T.Scene){
    box(42,-.81,z,4.6,1.62,17.5,stone)
    for(const x of (z<0?[37.8,47.3]:[47.3]))house(x,z+(z<0?-4:5),4.8,0xd5a857,2)
  }
- for(let i=0;i<3;i++){
-   if(i===0)obstacle(30,23.47,3.6,1.42,.45)
-   const r=1.42-i*.28,h=.15*(i+1)
-   box(30,h/2,24.18-r/2,.76,h,r,0xaaa494)
-   for(const dx of [-.38,.38])
-     put(new T.CylinderGeometry(r,r,h,24),0xaaa494,30+dx,h/2,24.18)
- }
- box(32.92,.45,23.93,1.38,.9,.34,0xd8a748)
- box(32.92,.93,23.93,1.46,.08,.42,0xb19969)
- const quayCap=parts.at(-1)!
  for(let i=0;i<8;i++){
    const x=24.4+i*2.85
    if(x<36 || Math.abs(x-42)<3.8)continue // Leave the opposite landing open.
@@ -312,6 +302,7 @@ export function buildWorld(scene:T.Scene){
  signTexture.colorSpace=T.SRGBColorSpace
  const signMaterial=new T.MeshBasicMaterial({map:signTexture})
  const plaqueGeometry=new T.PlaneGeometry(1.82,.40)
+ const plaques:T.Box3[]=[]
  for(const end of [-1,1])for(const face of [-1,1]){
    const plaque=new T.Mesh(plaqueGeometry,signMaterial)
    plaque.position.set(32.08+end*9.60+face*.27,2.68,18)
@@ -319,6 +310,7 @@ export function buildWorld(scene:T.Scene){
    plaque.applyMatrix4(bridgeTransform)
    plaque.applyMatrix4(new T.Matrix4().makeRotationY(-Math.PI/2).setPosition(38,0,-25))
    scene.add(plaque)
+   plaques.push(new T.Box3().setFromObject(plaque))
  }
  // Rotate both scenery and camera colliders around the mouth crossing.
  const canalTransform=new T.Matrix4().makeRotationY(-Math.PI/2)
@@ -370,6 +362,9 @@ export function buildWorld(scene:T.Scene){
    softBounds.add(blockers.at(-1)!)
    foreground.push([parts.at(-1)!])
  })
+ // Keep the corner steps on the storefront, not across the through alley.
+ for(let i=0;i<3;i++)box(12.14,.06+i*.12,3.87+i*.1,2.68-i*.24,.12,.64-i*.2,0xaaa494)
+ obstacle(12.14,3.87,2.68,.64,.36)
  // Paving leads into the centre of each portal from the adjoining quay.
  for(const x of [17.65,35.3]){
    for(let i=-2;i<=2;i++)box(x+i*.47,.04,17,.43,.01,2.35,0xb8aa95)
@@ -441,8 +436,6 @@ export function buildWorld(scene:T.Scene){
    softBounds.add(blockers.at(-1)!)
  }
  const cameraBounds=blockers.filter(b=>!softBounds.has(b)).concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
- const wall=new T.Box3().setFromBufferAttribute(quayCap.getAttribute('position') as T.BufferAttribute)
- wall.min.y=0;wall.max.y=2.2;cameraBounds.push(wall)
  // Low rails obscure the feet even when a chest-height ray clears them.
  for(const b of blockers){
    if(b.max.y===.55){
@@ -494,7 +487,7 @@ export function buildWorld(scene:T.Scene){
  const geometry=mergeGeometries(parts.filter(g=>!separate.has(g)))!
  const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true}))
  mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);parts.forEach(g=>g.dispose())
- return {blockers,cameraBounds,updateVisibility}
+ return {blockers,cameraBounds,updateVisibility,plaques}
 }
 
 export function person(boatman=false,role?:keyof typeof neighbours){

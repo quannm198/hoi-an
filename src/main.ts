@@ -1,5 +1,6 @@
-import {navigatorFor,screenPrompt,screenIndex} from './world/navigation'
-import {districtName,neighbours} from './world/district'
+import {navigatorFor,screenPrompt} from './world/navigation'
+import {makeCompass} from './player/compass'
+import {districtName,neighbours,streets} from './world/district'
 import {Neighbours} from './story/neighbours'
 import * as T from 'three'
 import './style.css'
@@ -51,12 +52,14 @@ function begin(){
  const cameraMarker=el('cam-marker')
  const animateRiver=dressRiver(scene)
  let journey=new Journey(),visits=new Neighbours()
- const arrow=el('wayfinder'),head=new T.Vector3()
- let offered=false
+ const arrow=el('wayfinder'),tipBox=el('tip'),compass=makeCompass(world.plaques,talk)
+ scene.add(compass.group)
+ let offered=false,turnedBack=false,backAtDock=false
  let nearby:'boat'|keyof typeof neighbours|undefined
  let mainGuide=false
  guide.onclick=()=>{mainGuide=!mainGuide}
  const qa=new URLSearchParams(location.search).has('qa') ? document.createElement('output') : null
+ let measuring=false,junction=-1
  if(qa){
   qa.id='qa-position'
   qa.style.cssText='position:fixed;bottom:4rem;left:1rem;background:#172722;color:white;padding:.5rem;white-space:pre-line;font:14px monospace;pointer-events:none'
@@ -91,19 +94,23 @@ function begin(){
   const boat=nearby==='boat'
   const title=boat?'Bác lái đò':nearby==='seller'?'Bà bán chè':'Chú thợ đèn'
   const tag=boat?'BẾN SÔNG':nearby==='seller'?'BẠCH ĐẰNG':'TRẦN PHÚ'
-  let text:string,action:'accept'|'deliver'|'report'|undefined
+  let text:string,action:Parameters<Neighbours['confirm']>[0]|undefined
   if(nearby==='boat'){
+   if(journey.stage==='arrived')backAtDock=true
    if(visits.step==='news'){
-    text='Cháu có chuyện gì kể bác nghe không?'
+    text='Cháu quay lại rồi! Có chuyện gì kể bác nghe không?'
     action='report'
    }else if(visits.step==='done')text='À, cháu báo tin cái đèn cho bác đây rồi! Đi dạo thêm à?'
+   else if(visits.step==='tea')text='Cháu quay lại rồi à? Bát chè còn nóng đấy. Chú thợ đèn hay ngồi bên đôi đèn đỏ ở ngã tư Trần Phú và Châu Thượng Văn.'
+   else if(journey.stage==='arrived')text='Cháu quay lại rồi! Tìm được Chùa Cầu rồi chứ? Ngồi nghỉ với bác một lát nhé.'
+   else if(journey.stage==='guided')text='Cháu vẫn nhớ lối đi bác chỉ chứ? Cứ men theo bờ sông, tới cầu nhỏ thì rẽ phải nhé.'
    else return listen()
   }else{
    if(nearby==='seller'&&journey.stage==='arrived')offered=true
    const reply=visits.meet(nearby,journey.stage==='arrived')
    text=reply.text;action=reply.action
   }
-  const label=action==='accept'?'Để cháu mang giúp':action==='deliver'?'Giao chè':action==='report'?'Nhắn bác đèn đã sửa xong':'Đóng'
+  const label=action==='accept'?'Để cháu mang giúp':action==='deliver'?'Giao chè':action==='report'?'Nhắn bác đèn đã sửa xong':action==='tellSeller'?'Cháu đưa chè cho chú rồi ạ':'Đóng'
   show(action?'choice':'chat',title,text,label,tag)
   if(boat||action){
    other.hidden=false;other.textContent=boat?'Nghe lại chỉ đường':'Để lúc khác'
@@ -119,6 +126,8 @@ function begin(){
  const toggle=()=>{first=!first;player.group.visible=!first;el('view').textContent=first?'Góc 1 · V':'Góc 3 · V'}
  el('view').onclick=toggle
  const input=new Input(renderer.domElement,el('stick'),key=>{
+  if(qa&&!modal&&key==='KeyP')measuring=true
+  if(measuring&&!modal)measure(key)
   if(key==='Escape')close()
   if(key==='KeyV')toggle()
   if(key==='KeyE'){
@@ -151,7 +160,8 @@ function begin(){
     start.disabled=false;start.focus()
     start.onclick=()=>{
      journey=new Journey();visits=new Neighbours()
-     offered=mainGuide=visitedWest=reachedPortal=framedTurn=false
+     measuring=false;junction=-1
+     offered=mainGuide=visitedWest=reachedPortal=framedTurn=turnedBack=backAtDock=false
      sideApproach=approachPresses=forwardPresses=crossingDirection=revealYaw=0
      player.group.position.set(route.spawn[0],0,route.spawn[1])
      input.yaw=Math.PI-route.heading*Math.PI/180
@@ -171,6 +181,30 @@ function begin(){
  let crossingDirection=0, sideApproach=0, approachPresses=0, forwardPresses=0
  let lastApproachInput=0, approachYaw=0
  let previous=performance.now(), framedTurn=false, revealYaw=0, previousLook=0
+ // Mark the rest of this trip as a probe. Only a new trip clears the mark.
+ function measure(key:string){
+  function place(x:number,z:number,heading:number,facing=heading){
+   input.reset()
+   input.yaw=Math.PI-heading*Math.PI/180
+   input.pitch=0
+   player.group.position.set(x,floorHeight(x,z),z)
+   player.group.rotation.y=Math.PI-facing*Math.PI/180
+   crossingDirection=x>30?-1:1
+   sideApproach=approachPresses=forwardPresses=0
+  }
+  if(key==='Digit1')place(21.37,14.72,33,303)
+  if(key==='Digit2')place(21.22,14.59,33,303)
+  if(key==='Digit3')place(32.88,8.28,258)
+  if(key==='Digit4')place(32.95,1.55,258)
+  if(key==='Digit5')place(14.25,7.21,33,123)
+  if(key==='KeyJ')junction=(junction+1)%9
+  if(junction>=0&&(key==='KeyJ'||key==='KeyK')){
+   const x=[streets.chau,streets.le,streets.hoang][junction%3]
+   const z=[streets.bach,streets.nguyen,streets.tran][Math.floor(junction/3)]
+   if(key==='KeyJ')place(x+1.4,z,90)
+   else place(x,z-1.4,0)
+  }
+ }
  function frame(now:number){
   if(!input.enabled){requestAnimationFrame(frame);return}
   const dt=Math.min(.05,(now-previous)/1000);previous=now;time+=dt
@@ -262,15 +296,6 @@ function begin(){
   player.group.visible=!first && eyeDistance>.95
   cameraMarker.hidden=first||inDialogue||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
-  const within=([x,z]:readonly number[])=>Math.hypot(p.x-x,p.z-z)<4.3 &&
-    (Math.abs(p.z-z)<3.1 || (p.x>5.35&&p.x<9.95))
-  const target=near?'boat':within(neighbours.seller)?'seller':within(neighbours.maker)?'maker':undefined
-  if(nearby!==target){
-   nearby=target
-   talk.classList.toggle('street',!!target&&target!=='boat')
-   talk.textContent=target==='seller'?'Bà bán chè · E':target==='maker'?'Chú thợ đèn · E':'Trò chuyện · E'
-  }
-  talk.hidden=!!modal||!nearby
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
@@ -282,34 +307,48 @@ function begin(){
   }
   const arrived=journey.stage==='arrived'
   if(arrived && p.x>=deckEdges[1] && acrossBridge)visitedWest=true
-  const passingSeller=arrived&&!offered&&p.x>=neighbours.seller[0]&&p.x<=18.5&&p.z<4.3
+  if(arrived&&!visitedWest&&p.x<18.8&&!deck)turnedBack=true
+  const returning=visitedWest||turnedBack
+  const free=visits.step==='done'||(backAtDock&&visits.step==='idle')
+  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&p.x<=18.5&&p.z<4.3
   const task=visits.step==='tea'?'maker':visits.step==='news'?'boat':passingSeller?'seller':undefined
   const destination=mainGuide?undefined:task
-  const guidance=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest,destination)
+  const goal=destination??(!free&&(journey.stage==='exploring'||returning)?'boat':undefined)
+  const within=(name:keyof typeof neighbours)=>{
+   const [x,z]=neighbours[name]
+   return Math.hypot(p.x-x,p.z-z)<(goal===name?4.3:2.95) &&
+    (Math.abs(p.z-z)<3.1 || (p.x>5.35&&p.x<9.95))
+  }
+  const target=near?'boat':within('seller')?'seller':within('maker')?'maker':undefined
+  const atGoal=!!goal&&target===goal
+  const guiding=!modal&&!atGoal&&!free
+  if(!modal)nearby=target
+  talk.hidden=!!modal||!target
+  if(target){
+   const name=target==='seller'?'Bà bán chè':target==='maker'?'Chú thợ đèn':'Bác lái đò'
+   const label=guiding?'Ghé '+name:name+' · E'
+   if(talk.textContent!==label)talk.textContent=label
+   talk.classList.toggle('street',target!=='boat'||guiding)
+   talk.classList.toggle('optional',guiding)
+  }
+  const guidance=navigate(p.x,p.z,input.yaw,journey.stage,returning,destination)
   const direction=camera.getWorldDirection(new T.Vector3())
   const bearing=Math.atan2(-direction.x,-direction.z)
   const message=guidance.message,prompt=screenPrompt(guidance,bearing)
   guide.hidden=!!modal||!task||task==='seller'
   const guideLabel=mainGuide?'Xem lời nhờ':'Xem đường chính'
   if(guide.textContent!==guideLabel)guide.textContent=guideLabel
-  const atGoal=destination?target===destination:near&&(journey.stage==='exploring'||visitedWest)
-  const hint=modal||near&&arrived&&!destination?'':message+(atGoal?' · E':' · '+prompt)
+  const hint=modal?'':free?'Dạo phố tự do':atGoal?message:message+' · '+prompt
   if(tip.textContent!==hint)tip.textContent=hint
   if(qa){
    const heading=(dx:number,dz:number)=>(Math.atan2(-dx,dz)*180/Math.PI+360)%360
    const facing=player.group.rotation.y
    qa.textContent=`X ${p.x.toFixed(2)}  Z ${p.z.toFixed(2)}  Y ${p.y.toFixed(2)}\nNhân vật ${heading(-Math.sin(facing),-Math.cos(facing)).toFixed(0)}°  Camera ${heading(direction.x,direction.z).toFixed(0)}°  Phím ${heading(-Math.sin(input.yaw),-Math.cos(input.yaw)).toFixed(0)}°`
+   if(measuring)qa.textContent+='\nĐO RIÊNG'
   }
   camera.updateMatrixWorld()
-  arrow.hidden=!!modal||atGoal||(!guidance.dx&&!guidance.dz)
-  if(!arrow.hidden){
-   head.copy(p);head.y+=1.9;head.project(camera)
-   const x=player.group.visible?(head.x+1)*innerWidth/2:innerWidth/2
-   const y=player.group.visible&&!atTurn?(1-head.y)*innerHeight/2-26:innerWidth<650?154:76
-   arrow.style.left=Math.round(T.MathUtils.clamp(x,24,innerWidth-24))+'px'
-   arrow.style.top=Math.round(T.MathUtils.clamp(y,26,innerHeight-50))+'px'
-   arrow.style.transform='translate(-50%,-50%) rotate('+screenIndex(guidance,bearing)*45+'deg)'
-  }
+  arrow.hidden=!guiding||(!guidance.dx&&!guidance.dz)
+  compass.update(camera,player.group,guidance,bearing,arrow,tipBox,atTurn,turn)
   world.updateVisibility(camera,p,first)
   if(qa)qa.dataset.progress=[journey.stage,visitedWest?'west':'east',visits.step].join('/')
   animateRiver(time);renderer.render(scene,camera);requestAnimationFrame(frame)

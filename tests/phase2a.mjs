@@ -30,6 +30,19 @@ try{
   const shot=name=>page.screenshot({path:'test-results/'+branch+'-'+name+'.jpg',quality:85})
   const arrow=page.locator('#wayfinder')
   const pos=async()=> (await read('qa-position')).match(/-?\d+\.\d+/g).map(Number)
+  // Read the keys on screen, without looking up the destination coordinates.
+  async function followHUD(expected){
+   assert.ok(await arrow.isVisible())
+   for(let i=0;i<60&&await arrow.isVisible();i++){
+    const keys=(await read('hint')).split(' ').at(-1).toLowerCase().split('+')
+    for(const k of keys)await page.keyboard.down(k)
+    await page.clock.runFor(160)
+    for(const k of keys)await page.keyboard.up(k)
+    await tick()
+   }
+   assert.ok(await arrow.isHidden(),JSON.stringify([await pos(),await read('hint')]))
+   assert.equal(await read('talk'),expected+' · E')
+  }
   async function go(axis,v){
    const delta=v-(await pos())[axis]
    if(Math.abs(delta)<.06)return
@@ -40,6 +53,7 @@ try{
   const x=v=>go(0,v),z=v=>go(1,v)
   const seller='Bà bán chè',maker='Chú thợ đèn',boat='Bác lái đò'
   await press('start')
+  assert.equal(await page.locator('#wayfinder svg').count(),0,'remove floating SVG')
   await page.mouse.move(300,220);await page.mouse.down();await page.mouse.move(204,220);await page.mouse.up()
   if(touch){
    await x(7.5);await chat(seller);assert.doesNotMatch(await read('line'),/chè|mái/);await press('close')
@@ -61,8 +75,18 @@ try{
   assert.match(await read('hint'),/bà bán chè/)
   assert.ok(await arrow.isVisible())
   await x(7.5)
+  if(shortcut){
+   await x(5.02);await z(2.18)
+   assert.match(await read('hint'),/bà bán chè/)
+   assert.ok(await arrow.isHidden())
+   await x(7.5);await z(2)
+  }
   if(branch==='skip'){
    await x(2);await z(0);await chat(boat);assert.equal(await step(),'arrived/west/idle')
+   assert.match(await read('line'),/quay lại|trở về/)
+   await key();assert.ok(await arrow.isHidden());assert.match(await read('hint'),/Dạo phố/)
+   await z(2);await x(7.5);await chat(seller);await press('next')
+   assert.match(await step(),/tea$/)
   }else{
    if(branch==='maker-first'){
     await z(17);await chat(maker);assert.ok(await page.isHidden('#other'));await key();await z(2)
@@ -78,9 +102,15 @@ try{
    assert.match(await read('hint'),/Châu Thượng Văn/)
    assert.ok(await arrow.isVisible())
    if(touch||branch==='full')await shot('guide')
-   await press('guide');assert.match(await read('hint'),shortcut?/Minh Khai/:/Về bến/);await press('guide')
+   if(touch){
+    await key('v');await shot('guide-first')
+    const needle=await arrow.boundingBox(),button=await page.locator('#talk').boundingBox()
+    assert.ok(needle.y>=button.y+button.height || needle.x+needle.width<=button.x,JSON.stringify({needle,button}))
+    await key('v')
+   }
+   await press('guide');assert.match(await read('hint'),/Về bến/);await press('guide')
    if(branch==='maker-first'){
-    await x(2);await z(0);await chat(boat);await press('close');await z(2);await x(7.5)
+    await x(2);await z(0);assert.doesNotMatch(await read('talk'),/· E/);await chat(boat);assert.match(await read('line'),/chè/);await press('close');await z(2);await x(7.5)
    }
    await z(17);await key('v');if(branch==='full'){
     await shot('maker')
@@ -93,29 +123,35 @@ try{
     await z(17)
     await x(16.96)
     await shot('lost')
-    // Use only the displayed bearings, not the known NPC position.
-    for(let i=0;i<30&&await arrow.isVisible();i++){
-     const keys=(await read('hint')).split(' ').at(-1).toLowerCase().split('+')
-     for(const k of keys)await page.keyboard.down(k)
-     await page.clock.runFor(160)
-     for(const k of keys)await page.keyboard.up(k)
-     await tick()
-    }
-    assert.ok(await arrow.isHidden())
-    assert.match(await read('talk'),/thợ đèn/)
+    await followHUD(maker)
     await x(7.5)
    }
    await chat(maker);if(branch==='full')await shot('deliver')
    await key();assert.match(await step(),/tea$/)
    await press('next');assert.match(await read('line'),/mái/);await press('close')
    await chat(maker);assert.match(await read('line'),/sửa xong/);await key()
-   await z(2);await x(2);await z(0);await chat(boat)
+   if(branch==='full'){
+    await page.mouse.move(204,220);await page.mouse.down();await page.mouse.move(300,220);await page.mouse.up();await tick()
+    assert.match(await read('qa-position'),/Phím 33°/)
+    await followHUD(boat)
+    await page.mouse.down();await page.mouse.move(204,220);await page.mouse.up();await tick()
+   }else{await z(2);await x(2);await z(0)}
+   await chat(boat)
    for(let i=0;i<4;i++)await key()
    assert.equal(await step(),shortcut?'arrived/east/news':'arrived/west/news')
    await press('other');for(let i=0;i<3;i++)await key()
    await chat(boat);await press('next');await key();await chat(boat)
    assert.match(await read('line'),/báo tin/)
    assert.match(await step(),/done$/)
+   if(branch==='full'){
+    await press('close');await z(2);await x(7.5)
+    assert.ok(await arrow.isHidden())
+    assert.match(await read('hint'),/Dạo phố/)
+    await chat(seller);assert.match(await read('next'),/chè/)
+    await press('next');assert.match(await read('line'),/Cảm ơn/)
+    await press('close');await chat(seller);assert.doesNotMatch(await read('next'),/chè/)
+    assert.match(await step(),/done$/)
+   }
   }
   assert.deepEqual(errors,[])
   console.log('PASS',branch,await step())

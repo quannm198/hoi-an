@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {bridgeView} from '../world/route.ts'
 
 const ray=new T.Ray(),sweep=new T.Vector3(),eye=new T.Vector3(),anchor=new T.Vector3(),direction=new T.Vector3()
 const padded=new T.Box3(),hit=new T.Vector3(),offset=new T.Vector3(),candidate=new T.Vector3(),target=new T.Vector3()
@@ -18,6 +19,28 @@ function clearance(anchor:T.Vector3,offset:T.Vector3,world:readonly T.Box3[]){
   if(ray.intersectBox(padded,hit))limit=Math.min(limit,Math.max(0,anchor.distanceTo(hit)-.04))
  }
  return limit
+}
+
+// Check the middle half of the frame for nearby facades, even when the
+// centre ray to the avatar just grazes a corner.
+const lens=new T.Vector3(),view=new T.Vector3(),right=new T.Vector3()
+function clearFrame(arm:T.Vector3,distance:number,world:readonly T.Box3[],aspect:number){
+ lens.copy(anchor).addScaledVector(arm,distance/arm.length())
+ view.copy(anchor).addScaledVector(direction,distance<2.15?0:Math.min(.32,distance*.14)).sub(lens)
+ view.y-=.38
+ right.set(-view.z,0,view.x).normalize()
+ const depth=distance*.65
+ const halfWidth=depth*aspect*Math.tan(T.MathUtils.degToRad(closeFov(distance)/2))*.5
+ view.setLength(depth)
+ for(const sign of [-1,1]){
+  sweep.copy(view).addScaledVector(right,sign*halfWidth)
+  const length=sweep.length()
+  ray.set(lens,sweep.normalize())
+  for(const box of world){
+   if(box.min.y<=0 && box.max.y>2.5 && ray.intersectBox(box,hit) && lens.distanceTo(hit)<length)return false
+  }
+ }
+ return true
 }
 
 export function closeFov(distance:number){
@@ -49,14 +72,18 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  let limit=clearance(anchor,offset,world)
  // Search both sides, including the open side of a concave street corner.
  const minArm=covered && !bank ? 1.45 : 2.15
- if(limit<minArm && !shoulder && !turn && !panorama){
-  for(let i=1;i<=16 && limit<2.35;i++){
+ const street=covered && !bank && !crossing && !shoulder && !turn && !panorama && !bridgeView(p.x,p.z)
+ let clear=!street || (limit>=minArm && clearFrame(offset,limit,world,camera.aspect))
+ if((limit<minArm || !clear) && !shoulder && !turn && !panorama){
+  for(let i=1;i<=16 && (limit<2.35 || !clear);i++){
    const angle=yaw+Math.ceil(i/2)*(i%2?1:-1)*Math.PI/8
    candidate.set(Math.sin(angle)*2.65,.26,Math.cos(angle)*2.65)
    const available=clearance(anchor,candidate,world)
-   if(available>limit+.08){
+   const open=!street || (available>=minArm && clearFrame(candidate,available,world,camera.aspect))
+   if(open!==clear ? open : available>limit+.08){
     offset.copy(candidate)
     limit=available
+    clear=open
    }
   }
  }

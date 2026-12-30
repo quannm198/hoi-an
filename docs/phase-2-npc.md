@@ -25,9 +25,9 @@ Người chơi đến Hội An vì muốn tìm Chùa Cầu. Khi trở về, họ
 | --- | --- | --- | --- |
 | Lần đầu, chưa tới cầu | “Chào cháu, đi dạo sớm thế?” | “Chào cháu, chú đang uốn nan.” | Giữ ba trang gốc |
 | Đã chào, ghé lại trước cầu | “Cháu lại ghé đấy à?” | “Lại ghé xem chú làm à?” | Vẫn nghe lại chỉ đường |
-| Đã tới cầu, chưa nhận việc | Nếu từng gặp, “À, cháu lúc nãy! Bà nhờ chút được không?” Nếu mới gặp, “Chào cháu, bà nhờ chút được không?” | Chào theo lần gặp, không tự nhận chè | Vẫn trò chuyện như cũ |
-| Đang mang chè | “Cháu cứ theo Châu Thượng Văn, qua Nguyễn Thái Học…” | Nếu từng gặp, “À, cháu quay lại rồi!” Chỉ nhận khi chọn giao chè | Không nhận lời nhắn sớm |
-| Đã giao chè | “Cháu ghé nghỉ chân chút đi.” | Nghe lại lời nhắn, không giao lần hai | Chọn nhắn bác hoặc nghe lại chỉ đường |
+| Đã tới cầu, chưa nhận việc | Nếu từng gặp, “À, cháu lúc nãy! Bà nhờ chút được không?” Nếu mới gặp, “Chào cháu, bà nhờ chút được không?” | Chào theo lần gặp, không tự nhận chè | Chào khi trở về, hỏi thăm Chùa Cầu |
+| Đang mang chè | “Cháu cứ theo Châu Thượng Văn, qua Nguyễn Thái Học…” | Nếu từng gặp, “À, cháu quay lại rồi!” Chỉ nhận khi chọn giao chè | Nhớ bát chè và nhắc chỗ thợ đèn, không nhận lời nhắn sớm |
+| Đã giao chè | Bà hỏi đã gặp chú chưa. Có thể báo đã đưa chè, kể cả sau khi nhắn bác. Bà cảm ơn và nhớ việc ấy | Nghe lại lời nhắn, không giao lần hai | Chọn nhắn bác hoặc nghe lại chỉ đường |
 | Đã nhắn bác | Vẫn nhận ra khách cũ | “Chè bà nấu ngon thật đấy.” | “À, cháu báo tin cái đèn cho bác đây rồi! Đi dạo thêm à?” |
 
 **Đoạn nối câu chuyện của thợ đèn**, lời hư cấu để duyệt giọng kể
@@ -43,6 +43,8 @@ Trước khi chốt thoại, đối chiếu hướng nhìn và dáng mái với 
 - Tiến độ phụ tách khỏi tuyến chính. Chưa nhận → mang chè → mang lời nhắn → đã nhắn. Chỉ chuyển một lần khi xác nhận. Nếu đóng sau khi giao, có thể hỏi lại thợ. Đổi camera, đi lạc, ghé bến sớm hoặc quay lại cầu không làm mất bước.
 - Giữ biển và tên phố. Theo D16, một mũi tên chỉ lối theo camera và đường đi thực tế. Khi quay về gần Châu Thượng Văn, gợi ý ghé bà, vẫn có thể bỏ qua. Khi mang chè, ẩn toàn bộ hướng chính, cho xem lại. Nếu chưa qua Minh Khai, khi mang tin cũng không mặc định chỉ ngược ra cầu. Khi mang lời nhắn, tiếp tục dùng hướng về bến nếu tuyến chính đang ở bước đó. Không tự đánh dấu đã qua Minh Khai.
 - Không thêm túi đồ, chụp ảnh, sưu tầm, điểm thân thiết, âm thanh, đường mới hoặc NPC Lê Lợi. Bà cầm bát chè, việc mang chè được thể hiện qua lời thoại và HUD. Không cần làm cả năm NPC để thử câu chuyện.
+
+Theo [D17](decisions.md), bản thử dùng một la bàn 3D trên đầu ở góc 3, phía trên chỉ dẫn khi ở góc 1. Vạch trắng theo hướng nhân vật, kim vàng và HUD cùng chỉ bước đi được. Đến đúng đích thì hiện tên và E. Có thể trò chuyện với người bên đường bằng nút tên. Sau khi nhắn bác hoặc về bến trò chuyện mà chưa nhận chè, hiện “Dạo phố tự do”. Bỏ qua bà vẫn có thể quay lại xin nhận việc.
 
 ## Thứ tự triển khai
 

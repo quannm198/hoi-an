@@ -58,3 +58,9 @@ Anh duyệt [2A](phase-2-npc.md) cùng điều chỉnh đã đối chiếu với
 ## D16 · Chỉ đường tới NPC · 30/12/2026
 
 Sau [lượt đầu chưa đạt](qa/qa-hoian-64b63f196272403c.md), anh yêu cầu thêm mũi tên trên đầu người chơi và xử lý các điểm còn lại. Thay quy ước cũ về chỉ đường phụ của D15. Một mũi tên đi theo mục tiêu đang xem, không tự nhận việc. Giữ đường tắt và mốc đến cầu. [Nhật ký lựa chọn](design-log.md).
+
+## D17 · Chỉ đường 3D và trí nhớ trong chuyến · 30/12/2026
+
+Anh ưu tiên mũi tên 3D xoay trên đầu nhân vật, đồng bộ HUD, xử lý ngõ kẹt, camera và trí nhớ theo [brief Muse](qa/codex-brief-hoian-after-d26d1eed-20261230.md). Giữ năm lượt độc lập và đo bổ sung các mục Phase 1 còn thiếu. Chưa nghiệm thu 2A.
+
+Phương án Codex đưa vào kiểm thử dùng vạch trắng theo hướng nhân vật và kim vàng theo lối đi. Bác nhận ra khách cũ kể cả khi về sớm. Người chơi có thể kể cho bà biết mình đã giao chè. Việc báo bà không bắt buộc. Xem [nhật ký thiết kế](design-log.md).

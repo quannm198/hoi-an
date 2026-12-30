@@ -80,7 +80,8 @@ export function travel(x:number,z:number,dx:number,dz:number,obstacles:readonly 
   const radius=.40
   const clear=(px:number,pz:number)=>walkable(px,pz)&&!obstacles.some(({min,max})=>{
     const gapX=Math.max(min.x-px,0,px-max.x),gapZ=Math.max(min.z-pz,0,pz-max.z)
-    return gapX*gapX+gapZ*gapZ<radius*radius
+    // A transformed wall can put exact tangent contact a few ulps inside.
+    return gapX*gapX+gapZ*gapZ<radius*radius-1e-12
   })
   // Slide toward the open end only on contact with the east rail.
   if(!onDeck && x>=19.15 && x<=21.4 && z>14.6 && z<15.3 && dz>speed*.25 && !clear(x,z+Math.max(.16,dz))){
