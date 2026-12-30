@@ -31,7 +31,7 @@ const server=await createServer({server:{host:'127.0.0.1',port:4325,strictPort:t
      labels.push({physical:true,text:c.lines,box:bounds(corners.map(project))})
     }
     for(const c of document.querySelectorAll('#hud canvas'))if(!c.hidden)labels.push({text:c.lines,box:rect(c)})
-    const avoid=[...document.querySelectorAll('#place,.tools,#qa-position,#tip,#stick')].map(rect)
+    const avoid=[...document.querySelectorAll('#place,.tools,#qa-position,#tip,#stick,#wayfinder')].map(rect)
     if(player.group.visible){
      const points=[]
      player.group.traverse(m=>{

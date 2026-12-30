@@ -154,7 +154,10 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
     const u=w/2+point.x/units,v=h/2-point.y/units
     const cx=T.MathUtils.clamp(u,8+width/2,w-8-width/2)
     const cy=T.MathUtils.clamp(v,top+height/2,bottom-8-height/2)
-    const clear=cy+height/2<head || cx+width/2<left || cx-width/2>right
+    const marker=hud.querySelector('#wayfinder:not([hidden])')?.getBoundingClientRect()
+    const clearMarker=!marker || cx+width/2<marker.left || cx-width/2>marker.right ||
+      cy+height/2<marker.top || cy-height/2>marker.bottom
+    const clear=clearMarker && (cy+height/2<head || cx+width/2<left || cx-width/2>right)
     if(clear && cy-height/2>=top && cy+height/2<bottom &&
        Math.abs(cx-u)<width*.46 && Math.abs(cy-v)<height*.48){
      // Move just in front of the post, maintaining the projected size.

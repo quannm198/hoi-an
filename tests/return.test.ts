@@ -60,3 +60,23 @@ test('west quay keeps avatar in frame at all three Muse stops and restores first
     assert.deepEqual(camera.position.toArray(),[x,1.57,z])
   }
 })
+
+test('Phase 2A: follow the indicated keys from Muse stops to real NPCs, with or without visiting the west bank',()=>{
+ const nav=navigatorFor(blockers)
+ const failures=[]
+ for(const [target,tx,tz,starts] of [
+   ['maker',6.05,19.05,[[6.69,1.35],[9.92,17.53],[12.78,19.47],[16.96,18.83],[15.65,3.95],[2,0]]],
+   ['seller',6.05,3.8,[[18.09,2.67],[13,1],[14,2.8]]],
+   ['boat',1,-.8,[[7.5,17.5],[6,17.5]]]
+ ] as const)for(const [x,z] of starts)for(const heading of [0,22,33,90,258]) {
+  const yaw=Math.PI-heading*Math.PI/180
+  let p={x,z}
+  const done=()=>Math.hypot(p.x-tx,p.z-tz)<(target==='boat'?2.55:3)
+  for(let i=0;i<140&&!done();i++){
+   const a=nav(p.x,p.z,yaw,'arrived',false,target).key*Math.PI/4-yaw
+   for(let j=0;j<4;j++)p=travel(p.x,p.z,Math.sin(a)*.11,-Math.cos(a)*.11,blockers,1)
+  }
+  if(!done())failures.push([target,x,z,heading,p.x.toFixed(1),p.z.toFixed(1)])
+ }
+ assert.equal(failures.length,0,JSON.stringify(failures.slice(0,8)))
+})

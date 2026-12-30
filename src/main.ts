@@ -1,4 +1,4 @@
-import {navigatorFor,screenPrompt} from './world/navigation'
+import {navigatorFor,screenPrompt,screenIndex} from './world/navigation'
 import {districtName,neighbours} from './world/district'
 import {Neighbours} from './story/neighbours'
 import * as T from 'three'
@@ -50,8 +50,9 @@ function begin(){
  const shadow=new T.Mesh(new T.CircleGeometry(.47,20),new T.MeshBasicMaterial({color:0x715b46,transparent:true,opacity:.3,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow)
  const cameraMarker=el('cam-marker')
  const animateRiver=dressRiver(scene)
- const journey=new Journey()
- const visits=new Neighbours()
+ let journey=new Journey(),visits=new Neighbours()
+ const arrow=el('wayfinder'),head=new T.Vector3()
+ let offered=false
  let nearby:'boat'|keyof typeof neighbours|undefined
  let mainGuide=false
  guide.onclick=()=>{mainGuide=!mainGuide}
@@ -98,6 +99,7 @@ function begin(){
    }else if(visits.step==='done')text='À, cháu báo tin cái đèn cho bác đây rồi! Đi dạo thêm à?'
    else return listen()
   }else{
+   if(nearby==='seller'&&journey.stage==='arrived')offered=true
    const reply=visits.meet(nearby,journey.stage==='arrived')
    text=reply.text;action=reply.action
   }
@@ -135,7 +137,32 @@ function begin(){
    close()
  }
  input.enabled=true
- el('help').onclick=()=>show('help','Đi dạo phố cổ','Dùng các phím mũi tên hoặc cần tròn để đi. Kéo cảnh để nhìn quanh, nhấn V hoặc nút góc nhìn để đổi camera. Khi tới gần bác lái đò, nhấn E hoặc chạm Trò chuyện.','Tiếp tục','ĐIỀU KHIỂN')
+ el('help').onclick=()=>{
+  show('help','Đi dạo phố cổ','Đi theo mũi tên vàng bằng phím hoặc cần tròn. Kéo để nhìn quanh, V để đổi góc. Nhấn E hoặc chạm tên để nói chuyện. Chọn câu trả lời bằng nút hoặc Tab và Enter.','Tiếp tục','ĐIỀU KHIỂN')
+  other.hidden=false;other.textContent='Bắt đầu chuyến mới'
+  other.onclick=()=>{
+   show('restart','Trở về màn hình đầu?','Tiến độ và những lần gặp trong chuyến này sẽ được xóa.','Bắt đầu lại','CHUYẾN MỚI')
+   other.hidden=false;other.textContent='Giữ chuyến này';other.onclick=close;other.focus()
+   next.onclick=()=>{
+    close()
+    input.enabled=false;input.reset()
+    hud.hidden=true;cover.hidden=false
+    const start=el<HTMLButtonElement>('start')
+    start.disabled=false;start.focus()
+    start.onclick=()=>{
+     journey=new Journey();visits=new Neighbours()
+     offered=mainGuide=visitedWest=reachedPortal=framedTurn=false
+     sideApproach=approachPresses=forwardPresses=crossingDirection=revealYaw=0
+     player.group.position.set(route.spawn[0],0,route.spawn[1])
+     input.yaw=Math.PI-route.heading*Math.PI/180
+     input.pitch=-.24*Math.PI/180;player.group.rotation.y=input.yaw
+     if(first)toggle()
+     nearby=undefined;talk.hidden=true
+     cover.hidden=true;hud.hidden=false;input.enabled=true
+    }
+   }
+  }
+ }
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  resize();window.addEventListener('resize',resize)
  cover.hidden=true;hud.hidden=false
@@ -145,6 +172,7 @@ function begin(){
  let lastApproachInput=0, approachYaw=0
  let previous=performance.now(), framedTurn=false, revealYaw=0, previousLook=0
  function frame(now:number){
+  if(!input.enabled){requestAnimationFrame(frame);return}
   const dt=Math.min(.05,(now-previous)/1000);previous=now;time+=dt
   const p=player.group.position
   const motion=input.movement()
@@ -234,7 +262,8 @@ function begin(){
   player.group.visible=!first && eyeDistance>.95
   cameraMarker.hidden=first||inDialogue||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
-  const within=([x,z]:readonly number[])=>Math.hypot(p.x-x,p.z-z)<3
+  const within=([x,z]:readonly number[])=>Math.hypot(p.x-x,p.z-z)<4.3 &&
+    (Math.abs(p.z-z)<3.1 || (p.x>5.35&&p.x<9.95))
   const target=near?'boat':within(neighbours.seller)?'seller':within(neighbours.maker)?'maker':undefined
   if(nearby!==target){
    nearby=target
@@ -253,19 +282,33 @@ function begin(){
   }
   const arrived=journey.stage==='arrived'
   if(arrived && p.x>=deckEdges[1] && acrossBridge)visitedWest=true
-  const guidance=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest)
+  const passingSeller=arrived&&!offered&&p.x>=neighbours.seller[0]&&p.x<=18.5&&p.z<4.3
+  const task=visits.step==='tea'?'maker':visits.step==='news'?'boat':passingSeller?'seller':undefined
+  const destination=mainGuide?undefined:task
+  const guidance=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest,destination)
   const direction=camera.getWorldDirection(new T.Vector3())
-  const message=guidance.message,prompt=screenPrompt(guidance,Math.atan2(-direction.x,-direction.z))
-  const task=visits.step==='tea'?'Mang chè tới thợ đèn · Trần Phú':visits.step==='news'&&!visitedWest?'Nhắn bác lái đò · Bến sông':''
-  guide.hidden=!!modal||!task
+  const bearing=Math.atan2(-direction.x,-direction.z)
+  const message=guidance.message,prompt=screenPrompt(guidance,bearing)
+  guide.hidden=!!modal||!task||task==='seller'
   const guideLabel=mainGuide?'Xem lời nhờ':'Xem đường chính'
   if(guide.textContent!==guideLabel)guide.textContent=guideLabel
-  const hint=modal?'':task&&!mainGuide?task:near&&arrived&&!task?'':message+(near&&journey.stage==='exploring'?' · E':' · '+prompt)
+  const atGoal=destination?target===destination:near&&(journey.stage==='exploring'||visitedWest)
+  const hint=modal||near&&arrived&&!destination?'':message+(atGoal?' · E':' · '+prompt)
   if(tip.textContent!==hint)tip.textContent=hint
   if(qa){
    const heading=(dx:number,dz:number)=>(Math.atan2(-dx,dz)*180/Math.PI+360)%360
    const facing=player.group.rotation.y
    qa.textContent=`X ${p.x.toFixed(2)}  Z ${p.z.toFixed(2)}  Y ${p.y.toFixed(2)}\nNhân vật ${heading(-Math.sin(facing),-Math.cos(facing)).toFixed(0)}°  Camera ${heading(direction.x,direction.z).toFixed(0)}°  Phím ${heading(-Math.sin(input.yaw),-Math.cos(input.yaw)).toFixed(0)}°`
+  }
+  camera.updateMatrixWorld()
+  arrow.hidden=!!modal||atGoal||(!guidance.dx&&!guidance.dz)
+  if(!arrow.hidden){
+   head.copy(p);head.y+=1.9;head.project(camera)
+   const x=player.group.visible?(head.x+1)*innerWidth/2:innerWidth/2
+   const y=player.group.visible&&!atTurn?(1-head.y)*innerHeight/2-26:innerWidth<650?154:76
+   arrow.style.left=Math.round(T.MathUtils.clamp(x,24,innerWidth-24))+'px'
+   arrow.style.top=Math.round(T.MathUtils.clamp(y,26,innerHeight-50))+'px'
+   arrow.style.transform='translate(-50%,-50%) rotate('+screenIndex(guidance,bearing)*45+'deg)'
   }
   world.updateVisibility(camera,p,first)
   if(qa)qa.dataset.progress=[journey.stage,visitedWest?'west':'east',visits.step].join('/')

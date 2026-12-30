@@ -1,6 +1,6 @@
 type Offer = 'accept' | 'deliver'
 
-const directions = 'Cháu cứ theo Châu Thượng Văn, qua Nguyễn Thái Học tới Trần Phú là gặp chú thợ đèn.'
+const directions = 'Cháu cứ theo Châu Thượng Văn, qua Nguyễn Thái Học tới ngã tư Trần Phú. Nhìn chếch bên phải, chú mặc áo chàm, đứng cạnh đôi đèn đỏ.'
 const message = 'À, gặp bác lái đò thì nhắn giúp chú, cái đèn trên thuyền sửa xong rồi nhé.'
 
 export class Neighbours {
@@ -19,7 +19,7 @@ export class Neighbours {
       if (!arrived) return { text: familiar ? 'Cháu lại ghé đấy à?' : 'Chào cháu, đi dạo sớm thế?' }
       const greeting = familiar ? 'À, cháu lúc nãy! Bà' : 'Chào cháu, bà'
       this.offer = 'accept'
-      return { text: `${greeting} nhờ chút được không? Cháu mang giúp bà bát chè này cho chú thợ đèn ở phố Trần Phú nhé?`, action: this.offer }
+      return { text: `${greeting} nhờ chút được không? Cháu mang giúp bà bát chè này cho chú thợ đèn ở ngã tư Trần Phú và Châu Thượng Văn nhé?`, action: this.offer }
     }
 
     if (this.step === 'news') return { text: message }

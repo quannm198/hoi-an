@@ -38,3 +38,9 @@
  #card{padding:14px 18px}
  #card button:not(#close){font-size:14px;padding:12px}
 }
+
+#wayfinder{position:absolute;width:38px;height:38px;pointer-events:none;filter:drop-shadow(0 2px 2px #231b1666)}
+@media(max-width:650px){
+ #tip:has(#guide:not([hidden])) + #talk{bottom:136px}
+ #tip:has(#guide:not([hidden])){font-size:12px;padding:6px 9px}
+}

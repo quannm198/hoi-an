@@ -1,12 +1,17 @@
 import {travel,walkable} from './route.ts'
+import {streets} from './district.ts'
 
 type Obstacles=Parameters<typeof travel>[4]
 type Stage='exploring'|'guided'|'arrived'
+type Destination='seller'|'maker'|'boat'
 const keys=['W','W+D','D','S+D','S','S+A','A','W+A']
 const arrows=['↑','↗','→','↘','↓','↙','←','↖']
-export function screenPrompt(step:{key:number,dx:number,dz:number},viewYaw:number){
+export function screenIndex(step:{dx:number,dz:number},viewYaw:number){
  const angle=Math.atan2(step.dx,-step.dz)+viewYaw
- return arrows[(Math.round(angle*4/Math.PI)+8)%8]+' '+keys[step.key]
+ return (Math.round(angle*4/Math.PI)+8)%8
+}
+export function screenPrompt(step:{key:number,dx:number,dz:number},viewYaw:number){
+ return arrows[screenIndex(step,viewYaw)]+' '+keys[step.key]
 }
 const width=176, size=width*76
 const cell=(x:number,z:number)=>Math.round(2*x)+76+width*(Math.round(2*z)+4)
@@ -36,15 +41,20 @@ export function navigatorFor(bounds:Obstacles){
   maps.set(goal,d)
   return d
  }
- let previous:{x:number,z:number,yaw:number,stage:Stage,west:boolean,message:string,key:number,dx:number,dz:number}|undefined
- return (x:number,z:number,yaw:number,stage:Stage,west:boolean)=>{
-  if(previous && previous.stage===stage && previous.west===west && previous.yaw===yaw &&
+ let previous:{x:number,z:number,yaw:number,stage:Stage,west:boolean,target?:Destination,message:string,key:number,dx:number,dz:number}|undefined
+ return (x:number,z:number,yaw:number,stage:Stage,west:boolean,target?:Destination)=>{
+  if(previous && previous.target===target && previous.stage===stage && previous.west===west && previous.yaw===yaw &&
     Math.hypot(x-previous.x,z-previous.z)<.08)return previous
   const returning=stage==='arrived' && west
-  const boat=stage==='exploring'||returning
-  const goal=boat?(x>31.5 && z>3?cell(32.5,2):cell(1,0)):
+  const boat=target?target==='boat':stage==='exploring'||returning
+  // Aim at the open junction in front of the stall, never inside its collider.
+  const goal=target==='maker'?cell(streets.chau,streets.tran):target==='seller'?cell(streets.chau,streets.bach):
+   boat?(x>31.5 && z>3?cell(32.5,2):cell(1,0)):
    x<17 && z<4.3 && x> -3?cell(18,2):cell(34.5,17)
-  const message=stage==='exploring'?'Gặp bác lái đò ở bến sông':returning?'Về bến gặp bác lái đò':
+  const message=target==='maker'?'Mang chè tới thợ đèn · Trần Phú × Châu Thượng Văn':
+   target==='seller'?'Ghé bà bán chè · Bạch Đằng × Châu Thượng Văn':
+   target==='boat'?'Nhắn bác lái đò · Bến sông':
+   stage==='exploring'?'Gặp bác lái đò ở bến sông':returning?'Về bến gặp bác lái đò':
    stage==='guided'?'Đi dọc phố tới Chùa Cầu':'Qua cầu sang Nguyễn Thị Minh Khai'
   const d=distances(goal)
   // Score real key directions, including sliding, instead of the auto-framed view.
@@ -66,7 +76,7 @@ export function navigatorFor(bounds:Obstacles){
    cost-=progress*.3
    if(cost<best){best=cost;key=i;stepX=p.x-x;stepZ=p.z-z}
   }
-  previous={x,z,yaw,stage,west,message,key,dx:stepX,dz:stepZ}
+  previous={x,z,yaw,stage,west,target,message,key,dx:stepX,dz:stepZ}
   return previous
  }
 }

@@ -144,8 +144,9 @@ export function buildWorld(scene:T.Scene){
    for(const dx of [-.38,.38])
      put(new T.CylinderGeometry(r,r,h,24),0xaaa494,30+dx,h/2,24.18)
  }
- box(34,.45,23.93,3.55,.9,.34,0xd8a748)
- box(34,.93,23.93,3.63,.08,.42,0xb19969)
+ box(32.92,.45,23.93,1.38,.9,.34,0xd8a748)
+ box(32.92,.93,23.93,1.46,.08,.42,0xb19969)
+ const quayCap=parts.at(-1)!
  for(let i=0;i<8;i++){
    const x=24.4+i*2.85
    if(x<36 || Math.abs(x-42)<3.8)continue // Leave the opposite landing open.
@@ -359,7 +360,11 @@ export function buildWorld(scene:T.Scene){
    box(x,.32,z,w,.64,d,stone)
    box(x,.68,z,w+.05,.09,d+.05,dark)
  }
- const updateSigns=buildDistrict(scene,box,obstacle,house,lantern,(x,z)=>{
+ const updateSigns=buildDistrict(scene,box,obstacle,(x,z,w,c,n)=>{
+   house(x,z,w,c,n)
+   // The front edge of the projecting door posts is 2.25 + .21/2 from centre.
+   if(x>-36)cameraPieces.push(new T.BoxGeometry(w,2.1,.26).translate(x,1.05,z-2.225))
+ },lantern,(x,z)=>{
    box(x,1.11,z,.13,2.22,.13,0x543b2f)
    obstacle(x,z,.13,.13,2.22)
    softBounds.add(blockers.at(-1)!)
@@ -410,6 +415,21 @@ export function buildWorld(scene:T.Scene){
  // Static neighbours share the street's occlusion treatment and never push the camera.
  for(const role of ['seller','maker'] as const){
    const [x,z]=neighbours[role],start=parts.length
+   const stall=x-.69
+   if(role==='seller'){
+     box(stall,.38,z,.56,.76,.44,wood)
+     box(stall,.78,z,.68,.07,.54,0xb27440)
+     for(const dx of [-.16,.16]){
+       put(new T.CylinderGeometry(.14,.08,.11,12),0xffefcd,stall+dx,.87,z)
+       put(new T.CylinderGeometry(.12,.12,.012,12),0x983e27,stall+dx,.93,z)
+     }
+   }else{
+     box(stall,1.24,z,.065,2.48,.065,wood)
+     box(stall,2.45,z,.90,.07,.08,wood)
+     for(const dx of [-.24,.24])lantern(stall+dx,1.99,z,0xd43118)
+   }
+   obstacle(stall,z,.57,.42,role==='seller'?.95:2.48)
+   softBounds.add(blockers.at(-1)!)
    const {group}=person(false,role)
    group.position.set(x,.02,z);group.rotation.y=-.36
    group.updateMatrixWorld()
@@ -421,6 +441,8 @@ export function buildWorld(scene:T.Scene){
    softBounds.add(blockers.at(-1)!)
  }
  const cameraBounds=blockers.filter(b=>!softBounds.has(b)).concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
+ const wall=new T.Box3().setFromBufferAttribute(quayCap.getAttribute('position') as T.BufferAttribute)
+ wall.min.y=0;wall.max.y=2.2;cameraBounds.push(wall)
  // Low rails obscure the feet even when a chest-height ray clears them.
  for(const b of blockers){
    if(b.max.y===.55){
@@ -505,4 +527,3 @@ export function person(boatman=false,role?:keyof typeof neighbours){
  else{limb(group,new T.SphereGeometry(.21,10,8),0x3b302c,0,1.66,.025);limb(group,new T.BoxGeometry(.32,.41,.18),0x9c5b38,0,1.09,.22)}
  return {group,legs}
 }
-

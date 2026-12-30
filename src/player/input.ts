@@ -3,6 +3,7 @@ export class Input {
  quickTap=false; manualLook=false; strafingRight=false; forward=false; strafeLeft=false; tapped=false
  private unsampled=new Set<string>()
  private taps:string[]=[]
+ readonly reset:()=>void
  constructor(canvas:HTMLElement,stick:HTMLElement,action:(key:string)=>void){
   window.addEventListener('keydown',e=>{
    if(!this.enabled)return
@@ -14,7 +15,7 @@ export class Input {
   window.addEventListener('keyup',e=>{if(this.unsampled.delete(e.code))this.taps.push(e.code);this.keys.delete(e.code)})
   let look:number|null=null,thumb:number|null=null,prevX=0,prevY=0
   const knob=stick.querySelector('i')!
-  const reset=()=>{this.keys.clear();this.unsampled.clear();this.taps=[];this.x=this.z=0;look=thumb=null;knob.style.transform=''}
+  const reset=this.reset=()=>{this.keys.clear();this.unsampled.clear();this.taps=[];this.x=this.z=0;look=thumb=null;knob.style.transform=''}
   window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);window.addEventListener('resize',reset)
   canvas.onpointerdown=e=>{if(!this.enabled||look!==null)return;look=e.pointerId;prevX=e.clientX;prevY=e.clientY;canvas.setPointerCapture(look)}
   canvas.onpointermove=e=>{if(e.pointerId!==look)return;this.manualLook=true;this.yaw-=(e.clientX-prevX)*.006;this.pitch=Math.max(-.35,Math.min(.65,this.pitch+(e.clientY-prevY)*.003));prevX=e.clientX;prevY=e.clientY}

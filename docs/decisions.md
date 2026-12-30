@@ -54,3 +54,7 @@ Anh chọn C — khách du lịch dần trở thành người quen của khu ph�
 ## D15 · Duyệt và triển khai Phase 2A · 30/12/2026
 
 Anh duyệt [2A](phase-2-npc.md) cùng điều chỉnh đã đối chiếu với Muse. Chỉ thêm bà bán chè và thợ đèn. Mở sau khi nghe bác và đến cầu, kể cả quay đầu trước Minh Khai. Nêu rõ người nhận và phố trước khi chọn. Giấu chỉ dẫn chính khi mang chè, cho xem lại. E liên tiếp không xác nhận thay. Năm lượt QA độc lập, giữ chuẩn Phase 1. Chưa mở 2B hay Phase 3.
+
+## D16 · Chỉ đường tới NPC · 30/12/2026
+
+Sau [lượt đầu chưa đạt](qa/qa-hoian-64b63f196272403c.md), anh yêu cầu thêm mũi tên trên đầu người chơi và xử lý các điểm còn lại. Thay quy ước cũ về chỉ đường phụ của D15. Một mũi tên đi theo mục tiêu đang xem, không tự nhận việc. Giữ đường tắt và mốc đến cầu. [Nhật ký lựa chọn](design-log.md).

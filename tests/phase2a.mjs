@@ -13,6 +13,8 @@ try{
   const url=new URL(process.env.GAME_URL||'http://127.0.0.1:4196/')
   url.searchParams.set('qa','1')
   await page.goto(url.href)
+  let navigations=0
+  page.on('framenavigated',()=>navigations++)
   await page.clock.install()
   await page.clock.pauseAt(new Date(Date.now()+1000))
   const tick=()=>page.clock.runFor(40)
@@ -26,6 +28,7 @@ try{
    assert.ok(await page.isVisible('#card'))
   }
   const shot=name=>page.screenshot({path:'test-results/'+branch+'-'+name+'.jpg',quality:85})
+  const arrow=page.locator('#wayfinder')
   const pos=async()=> (await read('qa-position')).match(/-?\d+\.\d+/g).map(Number)
   async function go(axis,v){
    const delta=v-(await pos())[axis]
@@ -54,6 +57,9 @@ try{
   assert.equal(await read('speaker'),'Đã đến Chùa Cầu');await press('next')
   if(shortcut){await x(18);await z(2)}
   else{await x(34.6);await z(14.5);await x(32.7);await z(2)}
+  await x(14)
+  assert.match(await read('hint'),/bà bán chè/)
+  assert.ok(await arrow.isVisible())
   await x(7.5)
   if(branch==='skip'){
    await x(2);await z(0);await chat(boat);assert.equal(await step(),'arrived/west/idle')
@@ -69,11 +75,36 @@ try{
    assert.match(await step(),/idle$/)
    await press('other');await chat(seller);await press('next');await press('close')
    assert.match(await read('hint'),/Mang chè/)
+   assert.match(await read('hint'),/Châu Thượng Văn/)
+   assert.ok(await arrow.isVisible())
+   if(touch||branch==='full')await shot('guide')
    await press('guide');assert.match(await read('hint'),shortcut?/Minh Khai/:/Về bến/);await press('guide')
    if(branch==='maker-first'){
     await x(2);await z(0);await chat(boat);await press('close');await z(2);await x(7.5)
    }
-   await z(17);await key('v');if(branch==='full')await shot('maker')
+   await z(17);await key('v');if(branch==='full'){
+    await shot('maker')
+    await x(9.92);await z(17.53)
+    assert.ok(await page.isVisible('#talk'))
+    await chat(maker);await press('close')
+    await x(12.78);await z(19.47)
+    assert.ok(await page.isHidden('#talk'))
+    assert.ok(await arrow.isVisible())
+    await z(17)
+    await x(16.96)
+    await shot('lost')
+    // Use only the displayed bearings, not the known NPC position.
+    for(let i=0;i<30&&await arrow.isVisible();i++){
+     const keys=(await read('hint')).split(' ').at(-1).toLowerCase().split('+')
+     for(const k of keys)await page.keyboard.down(k)
+     await page.clock.runFor(160)
+     for(const k of keys)await page.keyboard.up(k)
+     await tick()
+    }
+    assert.ok(await arrow.isHidden())
+    assert.match(await read('talk'),/thợ đèn/)
+    await x(7.5)
+   }
    await chat(maker);if(branch==='full')await shot('deliver')
    await key();assert.match(await step(),/tea$/)
    await press('next');assert.match(await read('line'),/mái/);await press('close')
@@ -88,6 +119,13 @@ try{
   }
   assert.deepEqual(errors,[])
   console.log('PASS',branch,await step())
+  await press('close')
+  await press('help');await press('other');await press('next')
+  assert.ok(await page.isVisible('#start'))
+  await press('start')
+  assert.equal(await step(),'exploring/east/idle')
+  assert.equal(await page.locator('#stage canvas').count(),1)
+  assert.equal(navigations,0)
   await page.close()
  }
 }finally{await browser.close()}

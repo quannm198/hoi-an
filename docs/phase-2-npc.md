@@ -41,14 +41,14 @@ Trước khi chốt thoại, đối chiếu hướng nhìn và dáng mái với 
 - Hai NPC tĩnh mới. Chỉ hiện nút trò chuyện khi ở gần. Bà chỉ nhờ sau mốc đến cầu và khi người chơi mở thoại, không gọi từ xa. Chọn “Để cháu mang giúp” hoặc “Để lúc khác”. Không hiện hai nút E, không tự chọn khi bấm nhanh. Thoát giữa chừng không xác nhận thay người chơi.
 - Mỗi NPC nhớ riêng lần trò chuyện thực sự, không tính đi ngang. Bà không tự biết chuyện ở tiệm. Thợ không biết bác đã nhận tin. Lời chào nhận ra khách chỉ dùng khi từng gặp. Ghi nhớ trong một lượt chơi, bắt đầu lượt mới thì xóa. Chưa lưu qua phiên.
 - Tiến độ phụ tách khỏi tuyến chính. Chưa nhận → mang chè → mang lời nhắn → đã nhắn. Chỉ chuyển một lần khi xác nhận. Nếu đóng sau khi giao, có thể hỏi lại thợ. Đổi camera, đi lạc, ghé bến sớm hoặc quay lại cầu không làm mất bước.
-- Giữ biển và tên phố. Không có mũi tên phụ. Khi mang chè, ẩn toàn bộ hướng chính, cho xem lại. Nếu chưa qua Minh Khai, khi mang tin cũng không mặc định chỉ ngược ra cầu. Khi mang lời nhắn, tiếp tục dùng hướng về bến nếu tuyến chính đang ở bước đó. Không tự đánh dấu đã qua Minh Khai.
+- Giữ biển và tên phố. Theo D16, một mũi tên chỉ lối theo camera và đường đi thực tế. Khi quay về gần Châu Thượng Văn, gợi ý ghé bà, vẫn có thể bỏ qua. Khi mang chè, ẩn toàn bộ hướng chính, cho xem lại. Nếu chưa qua Minh Khai, khi mang tin cũng không mặc định chỉ ngược ra cầu. Khi mang lời nhắn, tiếp tục dùng hướng về bến nếu tuyến chính đang ở bước đó. Không tự đánh dấu đã qua Minh Khai.
 - Không thêm túi đồ, chụp ảnh, sưu tầm, điểm thân thiết, âm thanh, đường mới hoặc NPC Lê Lợi. Bà cầm bát chè, việc mang chè được thể hiện qua lời thoại và HUD. Không cần làm cả năm NPC để thử câu chuyện.
 
 ## Thứ tự triển khai
 
 1. Codex đối chiếu điểm đứng ở hai camera, thử cả đường sát sông và sát nhà. Bản thử đặt bà tại X6,05 Z3,80, thợ ở X6,05 Z19,05 thay cho X6 Z6. Tránh cột, biển, vùng E của bác và góc hé mái.
 2. Làm lời chào và lựa chọn E/chạm, sau đó nối các bước giao chè và nhắn bác. Kiểm tiến độ chính độc lập, chơi đơn offline.
-3. So bản gốc bằng ảnh và kiểm thử. Gửi Muse [phiếu QA](qa-handoff.md) với mã bản mới trên localhost. Mỗi nhánh độc lập đi một lượt liên tục, không tải lại, không dùng “Về đường đi” trong lượt. Ghi riêng phần chưa thử.
+3. So bản gốc bằng ảnh và kiểm thử. Gửi Muse [phiếu QA](qa-handoff.md) với mã bản mới trên localhost. Giữa các lượt chọn ? → Bắt đầu chuyến mới → Bắt đầu lại → Bắt đầu chuyến đi. Mỗi nhánh độc lập đi một lượt liên tục, không tải lại, không dùng “Về đường đi” trong lượt. Ghi riêng phần chưa thử.
 4. Anh chơi thử xem có tự tìm được bà, có nhớ vì sao ghé thợ và có muốn gặp lại bác không. Anh quyết định khép Phase 2 hay mở rộng. Chưa tự mở 2B hay Phase 3.
 
 ## Tiêu chí nghiệm thu
