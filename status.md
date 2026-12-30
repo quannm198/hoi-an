@@ -1,5 +1,14 @@
 # Trạng thái dự án Hội An
 
+## 30/12/2026 · Phase 2A · Đã gửi Muse kiểm lại năm lượt và phần còn thiếu của Phase 1
+
+**hoian-aad2ac7e3e3248b0** · [1c53940](https://github.com/quannm198/hoi-an/commit/1c53940) · [Mở game](http://localhost:4196/?qa=1) · [Phiếu QA](docs/qa/handoff-hoian-aad2ac7e3e3248b0.md) · [D17](docs/decisions.md) · [Nhật ký](docs/design-log.md)
+
+- [Muse vòng trước](docs/qa/qa-hoian-d26d1eed1f1644ac.md) đã chạy 5 lượt. Đợt sửa này đồng bộ kim vàng 3D và HUD, vạch trắng theo hướng nhân vật. Góc 1 đặt kim sát chỉ dẫn. Kim né biển cổng và mái ở khúc rẽ. Quay lại trước Minh Khai vẫn về được, không đánh dấu đã qua tây. Bác nhớ khách và bát chè. Có thể báo bà đã giao chè. Sau khi khép việc không tự bật lại hướng dẫn.
+- Đã sửa va chạm bậc thềm, tường và góc máy. Từ i154 X14,25 Z7,21 sau 30 nhịp S+D tới X14,25 Z5,47. Hai mốc 303° sau 10 A tới X20,00 và X19,80, cùng Z17 Y0,19. Đã theo phím HUD ở 33° từ thợ về bến. Chưa có đủ tọa độ để khẳng định đã tái hiện đúng i208.
+- Windows cục bộ đạt build, 37/37 kiểm thử và Playwright 5 lượt độc lập, 0 tải lại trong lượt, 0 phục hồi. Đạt đi về, A3/W8, 36 góc giao lộ, 750 tư thế biển, 90°, 258°, hai mốc 303°, offline và cảm ứng mô phỏng. Phím P trong tab QA mở chế độ ĐO RIÊNG cho chuyến bổ sung. Không tính thay lượt tự tìm. Chưa xác nhận thiết bị thật khác hoặc kết quả Actions.
+- Đã kiểm mã bản và trạng thái sẵn sàng offline trên tab trong ứng dụng. Đã gửi Muse yêu cầu 5 lượt tự nhiên và đo riêng Phase 1, lưu biên bản và brief trên GitHub. Chưa xác nhận Muse điều khiển được tab hoặc có kết quả. Phase 1 giữ nguyên quyết định đã duyệt, Phase 2A chưa nghiệm thu. Dừng sau bàn giao, không đặt lịch.
+
 ## 30/12/2026 · Sửa chỉ đường Phase 2A · Đã gửi Muse kiểm lại
 
 **hoian-d26d1eed1f1644ac** · [d24922e](https://github.com/quannm198/hoi-an/commit/d24922e) · [Mở game](http://localhost:4196/?qa=1) · [Phiếu 5 lượt](docs/qa/handoff-hoian-d26d1eed1f1644ac.md) · [D16](docs/decisions.md)
