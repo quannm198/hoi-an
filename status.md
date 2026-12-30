@@ -1,5 +1,13 @@
 # Trạng thái dự án Hội An
 
+## 30/12/2026 · Sửa chỉ đường Phase 2A · Đã gửi Muse kiểm lại
+
+**hoian-d26d1eed1f1644ac** · [d24922e](https://github.com/quannm198/hoi-an/commit/d24922e) · [Mở game](http://localhost:4196/?qa=1) · [Phiếu 5 lượt](docs/qa/handoff-hoian-d26d1eed1f1644ac.md) · [D16](docs/decisions.md)
+
+- [Lượt Muse trước](docs/qa/qa-hoian-64b63f196272403c.md) dừng khi mang chè, 4 lượt chưa thử. Đã thêm mũi tên theo lối đi, quầy chè, đôi đèn đỏ, tên ngã tư, tăng tầm tương tác và sửa tường/cột. Giữa lượt dùng ? → Bắt đầu chuyến mới → Bắt đầu lại → Bắt đầu chuyến đi.
+- Máy Windows · build đạt, 27/27 kiểm thử, gồm 55 tình huống dẫn đường và 4 góc camera. Playwright đạt 5 lượt và đặt lại không tải trang, 750 góc biển có kiểm chồng mũi tên, offline, mobile mô phỏng, đi về và A3/W8. i229 mở thoại, i268 chỉ đường. Chưa tái hiện chính xác i68/i133/i238 do thiếu hướng hoặc tọa độ. Chưa xác nhận máy thật khác hay kết quả CI.
+- Đã mở tab đúng hash và gửi Muse QA độc lập. Chưa xác nhận quyền điều khiển tab hay kết quả 5 lượt của Muse. Không chốt phase, không đặt lịch chờ.
+
 ## 30/12/2026 · Phase 2A đã triển khai và gửi Muse · Chờ QA
 
 Anh duyệt [D15](docs/decisions.md). Bản **hoian-64b63f196272403c** · [dcd05b9](https://github.com/quannm198/hoi-an/commit/dcd05b9) · [localhost](http://localhost:4196/?qa=1) · [Phiếu 5 lượt](docs/qa/handoff-hoian-64b63f196272403c.md) · [Nhật ký thiết kế](docs/design-log.md).
