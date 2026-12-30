@@ -140,3 +140,12 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 - Muse đề nghị thợ tự kể để người đi tắt không bị hỏi về cảnh chưa nhìn thấy, đặt bà trong tầm nhìn từ Z1–2,8 và kiểm lời chào bằng bảng trạng thái. Em tiếp thu và bỏ phương án yêu cầu chọn chi tiết trong đợt này.
 - Em đề xuất để thợ liên hệ đường cong mái ngói với nan đèn đang uốn. Lời chào dựa trên điều từng NPC trực tiếp biết, không giả định bà biết chè đã giao. Khi mang chè, tạm ẩn gợi ý về bến nếu nó chỉ ngược hướng, cho phép xem lại tuyến chính. Không thay đổi đích thật hay vẽ mũi tên phụ. Kiểm hỏi lại, đi tắt, bỏ qua, và về bến. Chờ anh duyệt.
 - Muse đã xác nhận không còn bất đồng về thời điểm mở, đi tắt, lời kể của thợ, vị trí bà, ghi nhớ riêng và các lượt QA. [Dự thảo 2A](phase-2-npc.md) ghi bảng lời chào và kiểm các nhánh độc lập. Lời thoại mẫu và cách tạm ẩn gợi ý ngược hướng là đề xuất của Codex, chưa được anh duyệt. Chưa có bản chơi mới.
+
+## 30/12/2026 · Phase 2A
+
+- Anh duyệt D15. Muse đề nghị tách năm lượt, ẩn hướng chính khi mang chè và chống E nhanh.
+- Lựa chọn triển khai của Codex · Dùng lại nhân vật low-poly, áo tím và nón cho bà, áo xanh chàm cho thợ, bát và đèn làm dấu nhận diện ven đường. Đặt ở rìa phố, tránh luồng đi và cổng. Tái dùng thẻ thoại, chọn bằng nút hoặc Tab/Enter, E chỉ đọc. Cho xem lại hướng chính ngay cạnh mục tiêu. Giảm che cảnh và tránh xác nhận nhầm. Cần kiểm hai góc, biển, E nhanh, khung hẹp và tuyến cũ. Đang thử.
+
+- Thử đầu tiên · Bà ở X6,05 Z3,80, thợ ở X6,05 Z19,05. Ảnh early-offer 390×844 cho thấy bà bị cắt mép phải khi mở thoại, nút giữa màn hình sát chân người chơi. Giữ vị trí vật lý để chừa trục đi. Thử hướng máy vào người đang nói chỉ khi người chơi chủ động mở thoại, trả hướng cũ khi đóng. Dời nút trò chuyện mới sang phải. Kiểm lại bằng ảnh và 5 lượt.
+
+- Bản hoian-64b63f196272403c · Giữ khung thoại mới và nút lệch phải. Ảnh Playwright test-results/early-offer.jpg thấy đủ bà và hai lựa chọn ở 390×844, full-deliver.jpg thấy thợ ở góc 1, full-seller.jpg không che chân khi đi. Thẻ thoại che một phần người chơi khi dừng nói, nhất là màn dọc. Khi đóng trả máy về người chơi. 5 lượt mô phỏng đạt, chờ Muse đánh giá độc lập độ dễ nhận ra NPC và nhịp thoại.

@@ -1,6 +1,6 @@
 # Hội An · Lộ trình dự án
 
-**29/12/2026 · Phase 1 đã hoàn thành.** Chủ dự án đã nghiệm thu bản hoian-989de04098386616. [Kế hoạch Phase 2](phase-2-npc.md) đang chờ duyệt đợt 2A. Chưa triển khai NPC mới hoặc âm thanh.
+**30/12/2026 · Phase 1 đã hoàn thành.** Chủ dự án đã nghiệm thu bản hoian-989de04098386616. [Kế hoạch Phase 2](phase-2-npc.md) đã có bản 2A chờ Muse kiểm thử theo D15. Chưa mở Phase 3.
 
 [Trạng thái bản dựng](../status.md) · [Quyết định](decisions.md) · [Backlog](backlog.md) · [Biên bản QA](qa/) · [Brief mở rộng Hoàng Văn Thụ](expansion-hoang-van-thu-20261224.md)
 
@@ -12,7 +12,7 @@ Mục tiêu là cho người chơi tự tìm đường bằng những gì họ t
 | --- | --- | --- |
 | 0 · Tuyến chính | Nghe bác lái đò, tìm Chùa Cầu rồi trở về bến | Đã đạt trên Chrome Windows |
 | 1 · Mở rộng một phần bản đồ | Rẽ vào lưới phố Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ và tự tìm đường về | Đã nghiệm thu ngày 29/12/2026 |
-| 2 · NPC và nhiệm vụ nhỏ | Gặp người phố cổ tại các điểm đã khoanh và làm một việc nhỏ | [Đợt 2A chờ duyệt](phase-2-npc.md) |
+| 2 · NPC và nhiệm vụ nhỏ | Gặp người phố cổ tại các điểm đã khoanh và làm một việc nhỏ | [Đợt 2A đã duyệt, chờ QA](phase-2-npc.md) |
 | 3 · Âm thanh | Nhận ra bến, bờ kênh, phố và cầu qua âm thanh | Anh đã cho phép tạo ngay khi Phase 2 hoàn thành |
 | 4 · Hình ảnh | Nhận ra Hội An từ màu tường, mái ngói, ánh sáng và cảnh xa | Đề xuất |
 | 5 · Thiết bị và offline | Chơi bằng bàn phím hoặc cảm ứng, mở lại khi mất mạng | Đề xuất kiểm chứng trên máy thật |
@@ -44,9 +44,9 @@ Mở lõi phố cổ chơi được gồm các đoạn **Trần Phú, Nguyễn T
 
 **Anh đã chọn hướng C — [Từ khách lạ đến người quen](phase-2-npc.md).** Giữ nguyên chỉ đường của bác và góc rẽ thấy một đoạn mái cùng hàng chậu rồi thấy trọn cầu. Chưa mời làm việc trên lượt đi. Người chơi vẫn được tự chọn đường.
 
-**Đợt 2A chờ duyệt.** Sau mốc đến Chùa Cầu, bà bán chè bên Bạch Đằng có thể nhờ người chơi ghé thợ đèn trên Trần Phú. Thợ tự kể chuyện mái ngói và nhờ nhắn bác. Mỗi NPC nhớ những lần đã trò chuyện trong lượt. Đi thẳng về bến vẫn hoàn thành tuyến chính.
+**Đợt 2A đã duyệt, chờ QA.** Sau mốc đến Chùa Cầu, bà bán chè bên Bạch Đằng có thể nhờ người chơi ghé thợ đèn trên Trần Phú. Thợ tự kể chuyện mái ngói và nhờ nhắn bác. Mỗi NPC nhớ những lần đã trò chuyện trong lượt. Đi thẳng về bến vẫn hoàn thành tuyến chính.
 
-**Nghiệm thu** bằng các lượt riêng cho bỏ qua, gặp sớm rồi trở lại, hoàn thành và đi khác thứ tự. Kiểm lời chào thay đổi, không lặp giao việc, không chiếm E, giữ hai góc hé mái và các tiêu chí Phase 1. Không chấm câu trả lời, sưu tầm hoặc chụp ảnh.
+**Nghiệm thu** bằng các lượt riêng cho bỏ qua, gặp sớm rồi trở lại, hoàn thành, đi tắt và gặp thợ trước bà trên đường về. Kiểm lời chào thay đổi, không lặp giao việc, không chiếm E, giữ hai góc hé mái và các tiêu chí Phase 1. Không chấm câu trả lời, sưu tầm hoặc chụp ảnh.
 
 Sau khi chơi thử, anh quyết định khép Phase 2 hoặc mở rộng với người gác cầu, cô bán vải và ông sửa xe đạp. Phương án chọn đáp án về mái cầu giữ ở [backlog](backlog.md). Chưa duyệt thêm NPC hay điểm treo đèn. Chỉ khởi động âm thanh sau khi Phase 2 hoàn thành.
 

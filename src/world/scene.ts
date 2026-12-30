@@ -1,4 +1,4 @@
-import {buildDistrict} from './district.ts'
+import {buildDistrict,neighbours} from './district.ts'
 import {deckEdges,deckHeight,deckHalfWidth,rampLength} from './route.ts'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -407,6 +407,19 @@ export function buildWorld(scene:T.Scene){
  box(boatX,-.83,boatZ,.78,.09,1.15,0x9d704a)
  spar(new T.Vector3(boatX+.31,.59,boatZ),new T.Vector3(boatX+1.18,-1.02,boatZ+.74),.04,0x805536)
  put(new T.SphereGeometry(1,8,5).scale(.115,.37,.055),0x976544,boatX+1.26,-1.16,boatZ+.8,-.37,0,.44)
+ // Static neighbours share the street's occlusion treatment and never push the camera.
+ for(const role of ['seller','maker'] as const){
+   const [x,z]=neighbours[role],start=parts.length
+   const {group}=person(false,role)
+   group.position.set(x,.02,z);group.rotation.y=-.36
+   group.updateMatrixWorld()
+   group.traverse(node=>{
+     if(node instanceof T.Mesh)put(node.geometry.applyMatrix4(node.matrixWorld),node.material.color.getHex(),0,0,0)
+   })
+   foreground.push(parts.slice(start))
+   obstacle(x,z,.46,.34,1.85)
+   softBounds.add(blockers.at(-1)!)
+ }
  const cameraBounds=blockers.filter(b=>!softBounds.has(b)).concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
  // Low rails obscure the feet even when a chest-height ray clears them.
  for(const b of blockers){
@@ -462,22 +475,33 @@ export function buildWorld(scene:T.Scene){
  return {blockers,cameraBounds,updateVisibility}
 }
 
-export function person(boatman=false){
+export function person(boatman=false,role?:keyof typeof neighbours){
  const group=new T.Group(), legs:T.Group[]=[]
  function limb(parent:T.Group,g:T.BufferGeometry,c:number,x:number,y:number,z:number){
    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:c,flatShading:true}));mesh.position.set(x,y,z);parent.add(mesh);return mesh
  }
- const skin=0xc88f64, shirt=boatman?0x9c8062:0xe8d9ac
+ const skin=0xc88f64, shirt=role==='seller'?0x85486b:role==='maker'?0x275565:boatman?0x9c8062:0xe8d9ac
  for(const s of [-1,1]){
    const leg=new T.Group();leg.position.set(s*.15,.77,s*.045);group.add(leg);legs.push(leg)
    limb(leg,new T.CylinderGeometry(.115,.09,.62,7),boatman?0x53443b:0x376963,0,-.29,0)
    limb(leg,new T.BoxGeometry(.19,.12,.31),dark,0,-.66,-.045)
    const arm=limb(group,new T.CapsuleGeometry(.075,.41,2,6),skin,s*.275,1.03,0);arm.rotation.z=s*.07
+   if(role && s===1){arm.rotation.x=.72;arm.position.z=-.15}
    limb(group,new T.CylinderGeometry(.105,.1,.24,7),shirt,s*.26,1.22,0)
  }
  limb(group,new T.CylinderGeometry(.22,.25,.63,8),shirt,0,1.06,0)
  limb(group,new T.SphereGeometry(.195,10,9),skin,0,1.58,0)
- if(boatman)limb(group,new T.ConeGeometry(.4,.26,18),0xdbb574,0,1.81,0)
+ if(role==='seller'){
+   limb(group,new T.ConeGeometry(.46,.27,18),0xeac482,0,1.81,0)
+   limb(group,new T.CylinderGeometry(.31,.23,.54,10),shirt,0,.66,0)
+   limb(group,new T.CylinderGeometry(.18,.09,.13,12),0xffefcd,.27,.91,-.36)
+   limb(group,new T.CylinderGeometry(.16,.16,.01,12),0x963821,.27,.98,-.36)
+ }else if(role==='maker'){
+   limb(group,new T.SphereGeometry(.205,10,7),dark,0,1.68,.025)
+   limb(group,new T.BoxGeometry(.38,.57,.06),wood,0,1,-.225)
+   limb(group,new T.CylinderGeometry(.06,.06,.59,8),0xf3b142,.28,.6,-.36)
+   limb(group,new T.SphereGeometry(.19,10,6).scale(1,1.25,1),0xd44124,.28,.6,-.36)
+ }else if(boatman)limb(group,new T.ConeGeometry(.4,.26,18),0xdbb574,0,1.81,0)
  else{limb(group,new T.SphereGeometry(.21,10,8),0x3b302c,0,1.66,.025);limb(group,new T.BoxGeometry(.32,.41,.18),0x9c5b38,0,1.09,.22)}
  return {group,legs}
 }

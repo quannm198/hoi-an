@@ -1,6 +1,6 @@
 # Phase 2A · Từ khách lạ đến người quen
 
-**29/12/2026 · Hướng C đã chốt. Kế hoạch chờ duyệt, chưa lập trình.** [D14](decisions.md) · [Bản đối chiếu 989de040](qa/qa-hoian-989de04098386616.md) · [Nhật ký thiết kế](design-log.md)
+**30/12/2026 · Đã duyệt triển khai hướng C theo D15.** [D14](decisions.md) · [Bản đối chiếu 989de040](qa/qa-hoian-989de04098386616.md) · [Nhật ký thiết kế](design-log.md)
 
 ## Một lần qua cầu, một lần ghé phố
 
@@ -15,11 +15,11 @@ Người chơi đến Hội An vì muốn tìm Chùa Cầu. Khi trở về, họ
 
 ### Lượt về · Một lời nhờ, không bắt buộc
 
-- **Bà bán chè** ở lề Bạch Đằng gần Châu Thượng Văn, nhìn thấy từ tuyến về dọc sông Z1–2,8. Dùng E hoặc chạm khi ở gần. Bà chỉ mời khi người chơi chủ động nói chuyện. Đi thẳng về bến là kết thúc hợp lệ, không nhắc nợ, không phạt. Quay lại vẫn có thể nhận.
+- **Bà bán chè** ở lề Bạch Đằng gần Châu Thượng Văn, nhìn thấy từ tuyến về dọc sông Z1–2,8. Dùng E hoặc chạm khi ở gần. Bà nói rõ người nhận và tên phố trước khi chọn. Bà chỉ mời khi người chơi chủ động nói chuyện. Đi thẳng về bến là kết thúc hợp lệ, không nhắc nợ, không phạt. Quay lại vẫn có thể nhận.
 - **Thợ đèn** ở lề Trần Phú gần Châu Thượng Văn. Bà chỉ người chơi đi theo Châu Thượng Văn, qua Nguyễn Thái Học tới Trần Phú. Người chơi dựa vào biển phố, có thể hỏi lại. Thợ nhận chè rồi tự kể về con kênh và chiếc đèn của bác. Không có câu đố hoặc điều kiện chọn đúng. Không giả định người chơi đã đi qua kênh.
 - **Bác lái đò** vẫn ở bến. Người chơi chọn nhắn bác chiếc đèn đã sửa xong hoặc nghe lại chỉ đường. Bác cảm ơn, sau đó nhớ lời nhắn trong các lần gặp tiếp theo. Không lặp cảnh kết hay báo đến cầu lần nữa.
 
-## Lời thoại thử và điều mỗi người nhớ
+## Lời thoại tham chiếu và điều mỗi người nhớ
 
 | Tình huống | Bà bán chè | Thợ đèn | Bác lái đò |
 | --- | --- | --- | --- |
@@ -36,17 +36,17 @@ Người chơi đến Hội An vì muốn tìm Chùa Cầu. Khi trở về, họ
 
 Trước khi chốt thoại, đối chiếu hướng nhìn và dáng mái với cảnh thực sự dựng trong game. Không biến ký ức nhân vật hư cấu thành tư liệu lịch sử.
 
-## Quy tắc tương tác đề nghị
+## Quy tắc tương tác đã duyệt
 
 - Hai NPC tĩnh mới. Chỉ hiện nút trò chuyện khi ở gần. Bà chỉ nhờ sau mốc đến cầu và khi người chơi mở thoại, không gọi từ xa. Chọn “Để cháu mang giúp” hoặc “Để lúc khác”. Không hiện hai nút E, không tự chọn khi bấm nhanh. Thoát giữa chừng không xác nhận thay người chơi.
 - Mỗi NPC nhớ riêng lần trò chuyện thực sự, không tính đi ngang. Bà không tự biết chuyện ở tiệm. Thợ không biết bác đã nhận tin. Lời chào nhận ra khách chỉ dùng khi từng gặp. Ghi nhớ trong một lượt chơi, bắt đầu lượt mới thì xóa. Chưa lưu qua phiên.
 - Tiến độ phụ tách khỏi tuyến chính. Chưa nhận → mang chè → mang lời nhắn → đã nhắn. Chỉ chuyển một lần khi xác nhận. Nếu đóng sau khi giao, có thể hỏi lại thợ. Đổi camera, đi lạc, ghé bến sớm hoặc quay lại cầu không làm mất bước.
-- Giữ biển và tên phố. Không có mũi tên phụ. Khi đang mang chè, đề xuất cho ẩn gợi ý chính nếu nó dẫn ngược về bến, có lựa chọn xem lại đường chính. Khi mang lời nhắn, tiếp tục dùng hướng về bến nếu tuyến chính đang ở bước đó. Không tự đánh dấu đã qua Minh Khai.
-- Không thêm túi đồ, chụp ảnh, sưu tầm, điểm thân thiết, âm thanh, đường mới hoặc NPC Lê Lợi. Bát chè được thể hiện qua lời thoại. Không cần làm cả năm NPC để thử câu chuyện.
+- Giữ biển và tên phố. Không có mũi tên phụ. Khi mang chè, ẩn toàn bộ hướng chính, cho xem lại. Nếu chưa qua Minh Khai, khi mang tin cũng không mặc định chỉ ngược ra cầu. Khi mang lời nhắn, tiếp tục dùng hướng về bến nếu tuyến chính đang ở bước đó. Không tự đánh dấu đã qua Minh Khai.
+- Không thêm túi đồ, chụp ảnh, sưu tầm, điểm thân thiết, âm thanh, đường mới hoặc NPC Lê Lợi. Bà cầm bát chè, việc mang chè được thể hiện qua lời thoại và HUD. Không cần làm cả năm NPC để thử câu chuyện.
 
-## Thứ tự sau khi anh duyệt
+## Thứ tự triển khai
 
-1. Codex đối chiếu điểm đứng ở hai camera, thử cả đường sát sông và sát nhà. Tọa độ người thợ trên Trần Phú cần chọn lại vì điểm dự kiến cũ X6 Z6 nằm gần Châu Thượng Văn. Tránh cột, biển, vùng E của bác và góc hé mái.
+1. Codex đối chiếu điểm đứng ở hai camera, thử cả đường sát sông và sát nhà. Bản thử đặt bà tại X6,05 Z3,80, thợ ở X6,05 Z19,05 thay cho X6 Z6. Tránh cột, biển, vùng E của bác và góc hé mái.
 2. Làm lời chào và lựa chọn E/chạm, sau đó nối các bước giao chè và nhắn bác. Kiểm tiến độ chính độc lập, chơi đơn offline.
 3. So bản gốc bằng ảnh và kiểm thử. Gửi Muse [phiếu QA](qa-handoff.md) với mã bản mới trên localhost. Mỗi nhánh độc lập đi một lượt liên tục, không tải lại, không dùng “Về đường đi” trong lượt. Ghi riêng phần chưa thử.
 4. Anh chơi thử xem có tự tìm được bà, có nhớ vì sao ghé thợ và có muốn gặp lại bác không. Anh quyết định khép Phase 2 hay mở rộng. Chưa tự mở 2B hay Phase 3.
@@ -58,8 +58,9 @@ Trước khi chốt thoại, đối chiếu hướng nhìn và dáng mái với 
 | Đi theo bác, bỏ qua bà | Cả góc 1 và 3 có ảnh vừa rẽ và sau vài bước, không xoay tay. Không có gợi ý phụ che mái hay hàng chậu. Qua Minh Khai, về bến hiện E dù chưa gặp bà |
 | Gặp sớm, trở lại | Trước cầu chỉ chào. Sau cầu bà nhận ra người đã nói chuyện. Người chỉ đi ngang nhận lời chào lần đầu. Thử từ chối, quay lại và nhận |
 | Nhận và hoàn thành | Gặp bà từ đường về, hỏi lại đường, giao chè, nghe thợ kể, đóng và hỏi lại, nhắn bác đúng một lần. Trò chuyện lại với cả ba và đối chiếu bảng trên |
-| Đi khác thứ tự | Ghé thợ trước, đi tắt, quay về khi chưa giao, đổi camera, sau đó tiếp tục. Không khóa tiến độ, không yêu cầu biết chi tiết ở kênh, không lặp mốc cầu |
-| Hồi quy và thiết bị | Giữ 9 nút × 2 hướng × 2 góc, 90° nhìn đông, hai mốc 303° sau 2×5 A, 258° qua hàng chậu và cầu nhỏ. Thử E, chạm và chơi lại. Ghi riêng kiểm thử mô phỏng, giữ phím thật và thiết bị thật |
+| Đi tắt lần đầu | Nghe bác, rẽ Châu Thượng Văn lên Trần Phú. Đến cầu rồi quay đầu trước Minh Khai, vẫn nhận được chè. Thử ẩn và xem lại hướng chính. |
+| Gặp thợ trước bà trên đường về | Chưa có chè thì chỉ chào. Nhận chè rồi ghé bến sớm, đổi camera, sau đó tiếp tục. Không khóa tiến độ, không yêu cầu biết chi tiết ở kênh, không lặp mốc cầu |
+| Kiểm kèm 5 lượt | Góc 1 không che tầm nhìn, góc 3 đủ đầu chân. E nhanh tại bà, thợ và bác không được tự nhận, giao, nhắn. Giữ 9 nút × 2 hướng × 2 góc, 90° nhìn đông, hai mốc 303° sau 2×5 A, 258° qua hàng chậu và cầu nhỏ. Thử E, chạm và chơi lại. Ghi riêng kiểm thử mô phỏng, giữ phím thật và thiết bị thật |
 
 Bằng chứng gồm ảnh trước/sau ở khúc rẽ và từng tương tác, tọa độ, góc máy, lựa chọn, bước chính và bước phụ. Lưu biên bản theo mã bản trên GitHub.
 

@@ -2,8 +2,9 @@ import * as T from 'three'
 
 // Existing world axes: east is -X, inland is +Z.
 export const streets={chau:7.5,le:-15.2,hoang:-33,bach:2,nguyen:10.5,tran:17.5}
+export const neighbours={seller:[6.05,3.8],maker:[6.05,19.05]} as const
 export const anchors={
- lantern:[6,6], assembly:[-22,18.9], oldHouse:[-5,9.3], lookout:[9,1]
+ lantern:[6.05,17.5], assembly:[-22,18.9], oldHouse:[-5,9.3], lookout:[9,1]
 } as const
 
 const connectors=[[streets.chau,'Châu Thượng Văn'],[streets.le,'Lê Lợi'],[streets.hoang,'Hoàng Văn Thụ']] as const

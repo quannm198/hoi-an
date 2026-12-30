@@ -1,5 +1,6 @@
 import {navigatorFor,screenPrompt} from './world/navigation'
-import {districtName} from './world/district'
+import {districtName,neighbours} from './world/district'
+import {Neighbours} from './story/neighbours'
 import * as T from 'three'
 import './style.css'
 import {buildWorld,person} from './world/scene'
@@ -12,7 +13,8 @@ import lines from './story/ferryman.vi.json'
 import {offline} from './offline/register'
 
 const el=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as E
-const cover=el('cover'),hud=el('hud'),card=el('card'),tip=el('tip'),talk=el<HTMLButtonElement>('talk'),next=el<HTMLButtonElement>('next')
+const cover=el('cover'),hud=el('hud'),card=el('card'),tip=el('hint'),talk=el<HTMLButtonElement>('talk'),next=el<HTMLButtonElement>('next')
+const other=el<HTMLButtonElement>('other'),guide=el<HTMLButtonElement>('guide')
 // Keep short taps responsive after joystick drags on touch browsers.
 for(const button of document.querySelectorAll('button')){
  let start:Touch|undefined
@@ -49,6 +51,10 @@ function begin(){
  const cameraMarker=el('cam-marker')
  const animateRiver=dressRiver(scene)
  const journey=new Journey()
+ const visits=new Neighbours()
+ let nearby:'boat'|keyof typeof neighbours|undefined
+ let mainGuide=false
+ guide.onclick=()=>{mainGuide=!mainGuide}
  const qa=new URLSearchParams(location.search).has('qa') ? document.createElement('output') : null
  if(qa){
   qa.id='qa-position'
@@ -68,12 +74,45 @@ function begin(){
  }
  el('sound').onclick=ambient;el('sound').textContent='Bật âm'
  const show=(kind:string,title:string,body:string,label:string,tag:string)=>{
+  other.hidden=true;other.onclick=null;next.onclick=advance
   modal=kind;card.hidden=false;el('speaker').textContent=title;el('line').textContent=body;next.textContent=label;el('count').textContent=tag;talk.hidden=true;next.focus()
  }
  const close=()=>{modal='';card.hidden=true;next.blur()}
  const dialogue=()=>show('story','Bác lái đò',lines[page],page===lines.length-1?'Cảm ơn bác':'Nghe tiếp →','BẾN SÔNG  ·  '+(page+1)+' / '+lines.length)
- const interact=()=>{if(!modal&&!talk.hidden){page=0;dialogue()}}
- next.onclick=()=>{if(modal==='story'&&page<lines.length-1){page++;dialogue();return}if(modal==='story')journey.listen();close()}
+ function advance(){
+  if(modal==='story'&&page<lines.length-1){page++;dialogue();return}
+  if(modal==='story')journey.listen()
+  close()
+ }
+ function listen(){page=0;dialogue()}
+ function interact(){
+  if(modal||!nearby)return
+  const boat=nearby==='boat'
+  const title=boat?'Bác lái đò':nearby==='seller'?'Bà bán chè':'Chú thợ đèn'
+  const tag=boat?'BẾN SÔNG':nearby==='seller'?'BẠCH ĐẰNG':'TRẦN PHÚ'
+  let text:string,action:'accept'|'deliver'|'report'|undefined
+  if(nearby==='boat'){
+   if(visits.step==='news'){
+    text='Cháu có chuyện gì kể bác nghe không?'
+    action='report'
+   }else if(visits.step==='done')text='À, cháu báo tin cái đèn cho bác đây rồi! Đi dạo thêm à?'
+   else return listen()
+  }else{
+   const reply=visits.meet(nearby,journey.stage==='arrived')
+   text=reply.text;action=reply.action
+  }
+  const label=action==='accept'?'Để cháu mang giúp':action==='deliver'?'Giao chè':action==='report'?'Nhắn bác đèn đã sửa xong':'Đóng'
+  show(action?'choice':'chat',title,text,label,tag)
+  if(boat||action){
+   other.hidden=false;other.textContent=boat?'Nghe lại chỉ đường':'Để lúc khác'
+   other.onclick=boat?listen:close
+  }
+  if(action)next.onclick=()=>{
+   const answer=visits.confirm(action)
+   mainGuide=false
+   if(answer)show('chat',title,answer,'Cảm ơn',tag)
+  }
+ }
  el('close').onclick=close;talk.onclick=interact
  const toggle=()=>{first=!first;player.group.visible=!first;el('view').textContent=first?'Góc 1 · V':'Góc 3 · V'}
  el('view').onclick=toggle
@@ -81,7 +120,7 @@ function begin(){
   if(key==='Escape')close()
   if(key==='KeyV')toggle()
   if(key==='KeyE'){
-   if(modal==='story')next.click()
+   if(modal==='story'||modal==='chat')next.click()
    else interact()
   }
  })
@@ -138,7 +177,8 @@ function begin(){
   if(moving && (directionX||directionZ))player.group.rotation.y=Math.atan2(-directionX,-directionZ)
   npc.group.rotation.z=Math.sin(time*1.2)*.012
   shadow.position.set(p.x,p.y+.025,p.z)
-  const inDialogue=modal==='story'
+  const inDialogue=modal==='story'||(nearby==='boat'&&(modal==='choice'||modal==='chat'))
+  const speaker=nearby && nearby!=='boat' && (modal==='choice'||modal==='chat')?neighbours[nearby]:null
   // Frame the guided turn even when the player turns by strafing with a
   // fixed view across the canal. A manual look immediately returns control.
   if(journey.stage==='guided' && p.z>=15)reachedPortal=true
@@ -152,7 +192,7 @@ function begin(){
   const sightline=atTurn && previousLook===input.yaw ?
    revealYaw + Math.atan2(26-p.x, 16-p.z) : 0
   const viewYaw=input.yaw+sightline*(1-T.MathUtils.smoothstep(p.z,13,15))
-  const yaw=inDialogue?Math.atan2(p.x-npc.group.position.x,p.z-npc.group.position.z):viewYaw
+  const yaw=speaker?Math.atan2(p.x-speaker[0],p.z-speaker[1]):inDialogue?Math.atan2(p.x-npc.group.position.x,p.z-npc.group.position.z):viewYaw
   const pitch=inDialogue?(first?.53:.57):input.pitch
   const deck=onBridgeDeck(p.x,p.z)
   const covered=bridgeView(p.x,p.z)
@@ -173,7 +213,8 @@ function begin(){
   const plantersYaw=Math.PI+Math.atan2(32.9-p.x,5.4-p.z)
   const delta=Math.atan2(Math.sin(plantersYaw-yaw),Math.cos(plantersYaw-yaw))
   const streetView=!inDialogue && !atTurn
-  const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered||streetView,turn,panorama)
+  const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:speaker?1.6:0,covered||streetView,turn,panorama)
+  if(speaker)camera.lookAt(speaker[0],first?1.21:.66,speaker[1])
   if(panorama>0){
    const eye=camera.position
    const nearEdge=Math.atan2(19.1-eye.x,16.9-eye.z)
@@ -193,7 +234,14 @@ function begin(){
   player.group.visible=!first && eyeDistance>.95
   cameraMarker.hidden=first||inDialogue||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
-  talk.hidden=!!modal||!near
+  const within=([x,z]:readonly number[])=>Math.hypot(p.x-x,p.z-z)<3
+  const target=near?'boat':within(neighbours.seller)?'seller':within(neighbours.maker)?'maker':undefined
+  if(nearby!==target){
+   nearby=target
+   talk.classList.toggle('street',!!target&&target!=='boat')
+   talk.textContent=target==='seller'?'Bà bán chè · E':target==='maker'?'Chú thợ đèn · E':'Trò chuyện · E'
+  }
+  talk.hidden=!!modal||!nearby
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
   const acrossBridge=p.x>=33.25&&p.z>=4.5 || p.x>=31.55&&(p.z>=18.15||p.z<=15.85&&p.z>=4.5)
@@ -208,7 +256,11 @@ function begin(){
   const guidance=navigate(p.x,p.z,input.yaw,journey.stage,visitedWest)
   const direction=camera.getWorldDirection(new T.Vector3())
   const message=guidance.message,prompt=screenPrompt(guidance,Math.atan2(-direction.x,-direction.z))
-  const hint=modal||(near&&arrived)?'':message+(near&&journey.stage==='exploring'?' · E':' · '+prompt)
+  const task=visits.step==='tea'?'Mang chè tới thợ đèn · Trần Phú':visits.step==='news'&&!visitedWest?'Nhắn bác lái đò · Bến sông':''
+  guide.hidden=!!modal||!task
+  const guideLabel=mainGuide?'Xem lời nhờ':'Xem đường chính'
+  if(guide.textContent!==guideLabel)guide.textContent=guideLabel
+  const hint=modal?'':task&&!mainGuide?task:near&&arrived&&!task?'':message+(near&&journey.stage==='exploring'?' · E':' · '+prompt)
   if(tip.textContent!==hint)tip.textContent=hint
   if(qa){
    const heading=(dx:number,dz:number)=>(Math.atan2(-dx,dz)*180/Math.PI+360)%360
@@ -216,6 +268,7 @@ function begin(){
    qa.textContent=`X ${p.x.toFixed(2)}  Z ${p.z.toFixed(2)}  Y ${p.y.toFixed(2)}\nNhân vật ${heading(-Math.sin(facing),-Math.cos(facing)).toFixed(0)}°  Camera ${heading(direction.x,direction.z).toFixed(0)}°  Phím ${heading(-Math.sin(input.yaw),-Math.cos(input.yaw)).toFixed(0)}°`
   }
   world.updateVisibility(camera,p,first)
+  if(qa)qa.dataset.progress=[journey.stage,visitedWest?'west':'east',visits.step].join('/')
   animateRiver(time);renderer.render(scene,camera);requestAnimationFrame(frame)
  }
  requestAnimationFrame(frame)

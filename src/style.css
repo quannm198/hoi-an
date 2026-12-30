@@ -24,3 +24,17 @@
  #hud canvas.street-board{top:3px;width:min(42vw,138px)}
  #hud:has(.street-board:not([hidden])) #place{top:70px;max-width:37vw}
 }
+
+#tip:has(#hint:empty){display:none}
+#guide,#other{border-radius:4px;background:#284638;color:#fff6df;padding:12px 15px}
+#guide{display:block;margin:4px auto 0;padding:6px 12px;border:1px solid #eee3}
+#tip:has(#guide:not([hidden])) + #talk{bottom:114px}
+#talk.street{right:12px;left:auto;transform:none}
+#card{max-height:94dvh;overflow:auto}
+#card button:not(#close){margin:3px 0}
+@media(max-width:650px){
+ #talk{left:auto;right:10px;transform:none;max-width:60vw;padding:10px 12px}
+ #tip{left:auto;right:8px;transform:none;max-width:60vw}
+ #card{padding:14px 18px}
+ #card button:not(#close){font-size:14px;padding:12px}
+}

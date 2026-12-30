@@ -50,3 +50,7 @@ Chủ dự án chốt hoàn thành Phase 1 trên bản `hoian-989de04098386616` 
 ## D14 · Hướng trải nghiệm Phase 2A · 29/12/2026
 
 Anh chọn C — khách du lịch dần trở thành người quen của khu phố. Giữ trải nghiệm hé mái Chùa Cầu. Đây là quyết định về định hướng. [Dự thảo 2A](phase-2-npc.md) chờ anh duyệt trước khi triển khai.
+
+## D15 · Duyệt và triển khai Phase 2A · 30/12/2026
+
+Anh duyệt [2A](phase-2-npc.md) cùng điều chỉnh đã đối chiếu với Muse. Chỉ thêm bà bán chè và thợ đèn. Mở sau khi nghe bác và đến cầu, kể cả quay đầu trước Minh Khai. Nêu rõ người nhận và phố trước khi chọn. Giấu chỉ dẫn chính khi mang chè, cho xem lại. E liên tiếp không xác nhận thay. Năm lượt QA độc lập, giữ chuẩn Phase 1. Chưa mở 2B hay Phase 3.
