@@ -1,5 +1,22 @@
 # Trạng thái dự án Hội An
 
+## 30/12/2026 · Đã QA đủ năm lượt 2A · Chưa đạt trọn vẹn · 2B đã duyệt, chưa triển khai
+
+**hoian-aad2ac7e3e3248b0** · [Biên bản Muse](docs/qa/qa-hoian-aad2ac7e3e3248b0.md) · [Brief](docs/qa/codex-brief-hoian-after-aad2ac7e-20261230.md) · [Tiêu chí 2A](docs/phase-2-npc.md) · [D19](docs/decisions.md)
+
+Muse xác nhận đúng mã bản, hoàn thành năm lượt tự nhiên không tải lại, không dùng “Về đường đi”, không bấm P. Phần đo riêng thực hiện sau đó. Lượt 2–5 đạt. Lượt 1 khép được việc giao chè và nhắn bác, nhưng mất nút hỏi lại thợ tại chỗ ở i62–i63 và khi trở lại ở i88. Tiêu chí đóng thoại rồi hỏi lại trong lượt 1 vẫn còn lỗi.
+
+### Đối chiếu với Muse sau biên bản fcb9b81
+
+- **Thợ nhớ đúng, tầm trò chuyện bị thu hẹp.** Playwright trên đúng bản 2A cho thấy tại X6,65 Z14,89 có E khi mang chè, sau giao ở nguyên chỗ thì nút biến mất và E không mở thoại. Đến X6,65 Z17,08 thợ nhắc đúng lời nhắn. Sau khi báo bác, ở X5,41 Z15,65 không có E, tới X5,41 Z17,13 thợ vẫn nhớ chè. Trong [hàm within](src/main.ts), bán kính đổi từ 4,3 xuống 2,95 khi đích chuyển từ thợ sang bác. Muse xác nhận lại qua chat và rút nhận định mất trí nhớ. Bài tự động cũ hỏi lại ở gần hơn nên chưa bắt được trường hợp này.
+- **Cổng đông 303°.** Sau 2 × 5 A, mốc 1 i246 X19,74 Z16,94 Y0,19 đã lên sàn. Mốc 2 i249 X19,41 Z16,43 Y0,14 đã đi lên dốc nhưng chưa tới mép sàn X19,64 theo [hình học cầu](src/world/route.ts). Muse đồng ý cách đọc này. Độ cao đúng với dốc. Chưa xác nhận đủ hai mốc đạt Y0,19 bằng nhịp bấm của Muse. Kiểm riêng lần xoay camera 33° → 352° ở mốc 2.
+- **La bàn.** Vạch trắng là khấc trên vành [la bàn 3D](src/player/compass.ts). Muse rút kết luận thiếu vạch sau khi nhận ra đã đối chiếu với vạch dưới chân. Khả năng phân biệt khấc với kim vàng khi quay và né biển còn cần kiểm.
+- **Giữ được** i107, i169, i219, mốc đến cầu một lần sau nghe bác, trượt tường i154, đi hai chiều ở 258°, đủ 36 ô biển đọc được và hướng đông 90°. Chưa tái hiện rõ i208. Còn lưu ý về biển Hết tuyến, góc cắt biển Chùa Cầu, camera B2/B5, nút trò chuyện khi NPC khuất và chỉ dẫn về bến dễ làm bỏ qua bà. Chưa kiểm giữ phím thật, chạm thật, mobile, offline và âm thanh trong lượt Muse này.
+
+### Điều kiện mở 2B
+
+Anh đã duyệt [ba lựa chọn và tốc độ chạy 150%](docs/phase-2b-controls.md). Đề xuất ưu tiên giữ được tương tác tại chỗ sau giao, đối chiếu lại góc khuất và mốc 303° thứ hai. Giữ việc ghé bà tự nguyện. Chưa thay mã game hoặc gửi bản 2B đi QA. Không đặt lịch kiểm tra.
+
 ## 30/12/2026 · Đã cập nhật roadmap và lập kế hoạch 2B · Chờ anh duyệt
 
 - Anh chọn D theo thứ tự điều khiển và camera → sinh hoạt khu phố → hình ảnh. [Roadmap](docs/roadmap.md) đã cập nhật trước ở [babc9af](https://github.com/quannm198/hoi-an/commit/babc9af). Xem [D18](docs/decisions.md).

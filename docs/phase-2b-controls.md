@@ -1,20 +1,20 @@
 # Phase 2B · Đi bộ, chạy và nhìn quanh Hội An
 
-**Dự thảo ngày 30/12/2026 · Chờ anh duyệt, chưa triển khai.** [Roadmap](roadmap.md) · [D18](decisions.md) · [Nhật ký thiết kế](design-log.md) · [Năm lượt 2A](qa/handoff-hoian-aad2ac7e3e3248b0.md)
+**30/12/2026 · Anh đã duyệt ba lựa chọn và chạy 150%. Chờ 2A đạt mới triển khai.** [Roadmap](roadmap.md) · [D19](decisions.md) · [Nhật ký thiết kế](design-log.md) · [Kết quả năm lượt 2A](qa/qa-hoian-aad2ac7e3e3248b0.md)
 
 ## Một phút chơi thử
 
 Đứng ở bến, kéo nhìn dọc sông rồi thả tay. Khung hình giữ nguyên để ngắm thuyền. Nghe bác lái đò chỉ đường, đi dọc phố, chạy một đoạn và dừng trước cầu nhỏ. Vừa rẽ thấy hàng chậu và một đoạn mái. Đi thêm vài bước thấy cả hai đầu Chùa Cầu. Bấm V để ngắm mái ở tầm mắt, trở về góc 3 rồi đi lùi ra khỏi cổng. Máy không vòng ra trước mặt. Trên đường về, chạy ngang quầy chè, dừng lại và tự chọn có bắt chuyện hay không.
 
-## Ba lựa chọn trình anh duyệt
+## Ba lựa chọn đã duyệt
 
-| Tình huống | Phương án Codex và Muse đề xuất | Lựa chọn khác và đánh đổi |
+| Tình huống | Phương án anh chọn | Lựa chọn khác và đánh đổi |
 | --- | --- | --- |
 | 1. Buông tay sau khi nhìn quanh | Đứng yên giữ góc. Chỉ căn nhẹ sau khi đi tới, giữ quyền kéo nhìn bất cứ lúc nào | Căn ngay sau khi buông tay dễ trở lại sau lưng, nhưng cắt ngang lúc ngắm sông hoặc đọc biển |
 | 2. Chạy qua NPC | Chỉ hiện tên khi chạy. Hết chạy và còn trong tầm thì hiện E hoặc nút chạm. Cần thao tác mới để trò chuyện | Cho E ngay khi chạy giúp nói chuyện nhanh hơn, dễ mở nhầm khi lướt ngang |
 | 3. Giữ phím lùi | Lùi thật ở 70% tốc độ tiến, giữ hướng mặt, gõ ngắn vẫn như 2A. Chỉ chạy khi có hướng tiến | Lùi bằng tốc độ tiến giữ thời gian đi về đối xứng, khó căn bước sát bờ kênh |
 
-**Đã chốt** thứ tự A → C → B. **Đang xin duyệt** ba lựa chọn trên và phạm vi thử dưới đây. Muse phản biện hai lượt qua chat khi vẫn QA 2A, thống nhất nguyên tắc và đề nghị các phép đo ở phần nghiệm thu. Các thông số do Codex đề xuất để thử, chưa có số đo trải nghiệm mới trên máy thật.
+**Đã chốt** thứ tự A → C → B, ba lựa chọn trên và tốc độ chạy bằng 150% tốc độ đi bộ. Muse phản biện hai lượt và đề nghị các phép đo ở phần nghiệm thu. Thời gian tăng giảm tốc, độ trôi và các ngưỡng cảm ứng là thông số Codex đề xuất để thử, chưa có số đo trải nghiệm mới trên máy thật.
 
 ## Cách điều khiển đề xuất
 
@@ -40,9 +40,9 @@
 3. **Ngoại lệ Chùa Cầu.** Sau khi nghe bác, tạm dừng chức năng căn sau lưng trên tuyến tới khi thấy trọn cầu. Giữ nguyên hai khung ngắm có chủ đích của 2A nếu người chơi đi tự nhiên. Nếu đã kéo trong đoạn ngắm, tôn trọng lựa chọn đó. Kiểm thêm kéo lệch trước khi rẽ để phát hiện máy giằng lại. Đi tắt qua Trần Phú thì kết thúc ngoại lệ khi tới cầu, không kéo máy về điểm ngắm cũ.
 4. **V và thoại.** Đổi từ góc máy thực đang thấy, không đổi X/Z/Y hoặc tự phát sinh bước. Ở chỗ trống, đổi V hai lần phải nhìn về cùng hướng. Nếu vướng mái thì ưu tiên vị trí an toàn. Đóng thoại trả góc đang dùng và giữ nguyên hướng phím. Giữ E từ lúc chạy không được mở thoại khi vừa giảm tốc. Trong tầm, thả chạy rồi bấm E mới phải mở được ngay, kể cả lúc còn hãm. Ra khỏi tầm thì tắt gợi ý, không tự kéo người chơi lại.
 
-## Trình tự thực hiện sau khi anh duyệt
+## Trình tự thực hiện sau khi 2A đạt
 
-Giữ TypeScript, Three.js, Vite, chơi đơn offline và cấu trúc hiện có. Không thêm thư viện, thay mô hình, dựng phố, tạo nhạc, thêm NPC, phương tiện hoặc minimap trong 2B. Đối chiếu bản 2A cuối cùng được anh chọn trước khi thay đổi. Hiện Muse đang kiểm `hoian-aad2ac7e3e3248b0` tại [1c53940](https://github.com/quannm198/hoi-an/commit/1c53940).
+Giữ TypeScript, Three.js, Vite, chơi đơn offline và cấu trúc hiện có. Không thêm thư viện, thay mô hình, dựng phố, tạo nhạc, thêm NPC, phương tiện hoặc minimap trong 2B. Bản `hoian-aad2ac7e3e3248b0` tại [1c53940](https://github.com/quannm198/hoi-an/commit/1c53940) còn lỗi hỏi lại thợ sau khi giao chè. Đối chiếu bản 2A đạt nghiệm thu trước khi thay đổi.
 
 | Chặng | Công việc và tệp dự kiến | Điều kiện đi tiếp |
 | --- | --- | --- |

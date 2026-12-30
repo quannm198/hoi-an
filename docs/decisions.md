@@ -70,3 +70,13 @@ Phương án Codex đưa vào kiểm thử dùng vạch trắng theo hướng nh
 Anh chọn D, ưu tiên **A điều khiển và camera → C sinh hoạt và tương tác tự do trong phố → B hình ảnh**. Cập nhật [roadmap](roadmap.md) trước, phối hợp với Muse lập kế hoạch 2B để anh duyệt. Giữ bản 2A đang QA. Chưa triển khai 2B hay nghiệm thu 2A.
 
 Giữ cam kết D12 về demo âm thanh sau khi anh khép Phase 2 và nghe duyệt trước tích hợp. Chưa chọn công nghệ mới, phương tiện hay phạm vi mở rộng. Không đổi hướng kể chuyện đã duyệt ở D14–D17.
+
+## D19 · Duyệt điều khiển 2B, triển khai khi 2A đạt · 30/12/2026
+
+Anh duyệt ba phương án trong [kế hoạch 2B](phase-2b-controls.md) và tốc độ chạy 150% tốc độ đi bộ.
+
+1. Đứng ngắm giữ nguyên góc, chỉ căn dần khi tiến. Căn máy không tự đổi hướng phím.
+2. Chạy qua NPC chỉ hiện tên. Hết chạy, còn trong tầm và chủ động nhấn mới thì có thể nói chuyện.
+3. Khi giữ phím, đi lùi thật ở 70% tốc độ tiến. Gõ ngắn giữ chuẩn hiện có.
+
+Chỉ triển khai sau khi 2A đạt. [Biên bản Muse](qa/qa-hoian-aad2ac7e3e3248b0.md) còn lỗi hỏi lại thợ đèn ở lượt 1. Việc duyệt thiết kế 2B không thay kết quả QA 2A.
