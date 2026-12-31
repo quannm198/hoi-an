@@ -76,11 +76,16 @@ try{
   for(const cross of ['Châu Thượng Văn','Lê Lợi','Hoàng Văn Thụ']){
    for(const key of ['j','k']){
     await press(key)
-    assert.match(await coords(),key==='j'?/Camera 90°.*Phím 90°/:/Phím 0°/)
     for(let view=0;view<2;view++){
+     assert.match(await coords(),key==='j'?/Camera 90°.*Phím 90°/:/Camera 0°.*Phím 0°/)
      assert.equal(await page.locator('#place strong').innerText(),street+' · '+cross)
      if(street==='Bạch Đằng'&&cross==='Hoàng Văn Thụ')assert.match(await page.locator('#place').innerText(),/Hết tuyến/i)
      await shot('junction-'+(++count));await press('v')
+    }
+    if(key==='k'&&street==='Bạch Đằng'){
+     await page.clock.runFor(320)
+     assert.match(await coords(),/Camera 0°.*Phím 0°/)
+     console.log('K',cross,await coords())
     }
    }
   }

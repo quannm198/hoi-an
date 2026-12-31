@@ -199,3 +199,15 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 - Ảnh full-after-delivery cho thấy vai còn che một phần thợ dù đã có chân dung. Codex bổ sung dịch ngang nhẹ khi hai người đứng thẳng hàng ở góc 3, có giới hạn theo bề rộng màn hình và va chạm. Không xoay hướng phím hay camera. Nếu NPC ngoài tầm nhìn thì ghi vị trí tương đối trên nút. Kiểm cùng hướng phím ở i62, thợ nằm bên phải ở X9,92 khi nhìn dọc +Z và bác sau lưng tại bến.
 - Bỏ bản edc025079f8dae39 trước bàn giao. Ở 390 × 844, X7,09 Z1,11 hướng 33°, mép la bàn chạm biển Bạch Đằng × Châu Thượng Văn và vai sát cạnh phải. Codex giảm giới hạn dịch trên màn dọc, chừa dải trên cho biển và công cụ. Nếu không còn chỗ trên đầu thì đưa la bàn về cạnh gợi ý như lúc sát mái. Kiểm lại sau khi camera dịch hết quãng.
 - **Đã kiểm cục bộ trên hoian-ed74f9e7805a093a.** Build, 42 kiểm thử, 5 nhánh, cả hai mốc 10 A, ngõ 30 nhịp, A3/W8 hai phía, 36 ô giao lộ, 750 tư thế biển, offline và chạm mô phỏng đạt. Hai mốc đều lên Y0,19. Đã xem ảnh cục bộ trong test-results gồm full-after-delivery.jpg, full-revisit-maker.jpg, full-boat-prompt.jpg, full-maker-side.jpg, phase1-poses/gate-2-10.jpg, phase1-poses/planters-eye.jpg, phase1-poses/crossing-eye.jpg và signs/390_7.09_1.11_33_3.jpg. Kim đã rời khỏi biển, thấy cả khách và bà. Ở 258° vẫn nhìn về nhà theo hướng phím. Chờ [Muse kiểm độc lập](qa/handoff-hoian-ed74f9e7805a093a.md) độ thoáng, độ rõ NPC và cảm giác dịch ngang. Chưa có bất đồng mới cần anh quyết định.
+
+## 31/12/2026 · Camera góc 3 dọc Bạch Đằng
+
+- Anh yêu cầu sửa hướng 299° ở ba giao lộ và giữ các mục đã đạt. Muse báo K ở ba nút đầu lệch hướng, sáu nút sau đúng. Trên bản ed74f9e7805a093a, Codex đo được 298,59° ở X7,50, −15,20 và −33,00 cùng Z0,60. Bỏ riêng hai khối cao 2,2 dành cho camera trong phép thử thì cả ba về 0°.
+- Codex chọn giữ nguyên kích thước, màu và va chạm đi bộ của lan can. Máy quay nhìn qua lan can thấp theo chiều cao thật của khối va chạm. Tách phần gỗ thành đoạn tối đa ba mét, dùng cơ chế làm mờ sẵn có khi che người, không làm biến mất toàn dải bờ sông. Giữ nguyên phím, góc 1, lối đi và mốc đo K. Kiểm tiến lùi sát lan can, đổi V hai lần, ảnh đầu và chân, biển và HUD trên ba tỷ lệ màn hình. Đang kiểm.
+- **Đã kiểm cục bộ trên hoian-d738b94c45c4f3fc.** Ba phép thử ban đầu cùng thất bại ở 298,59°. Sau sửa, cả ba giữ 0° tại K, kể cả sau V hai lần. 45 kiểm thử đơn vị, 36 ô giao lộ, 840 tư thế biển và 5 nhánh tự động đạt. Ảnh trước và sau do Codex chụp ở cùng tọa độ trong chế độ đo. Đã kiểm thêm ảnh dọc 390 × 844 và ngang 844 × 390 mô phỏng. Chờ [Muse kiểm độc lập](qa/handoff-hoian-d738b94c45c4f3fc.md). Chưa có quyết định thiết kế mới cần anh duyệt.
+
+| Giao lộ Bạch Đằng, Z0,60 | ed74f9e7 | d738b94c |
+| --- | --- | --- |
+| Châu Thượng Văn, X7,50 | [299°](qa/d738b94c/before-3.jpg) | [0°](qa/d738b94c/after-3.jpg) |
+| Lê Lợi, X−15,20 | [299°](qa/d738b94c/before-7.jpg) | [0°](qa/d738b94c/after-7.jpg) |
+| Hoàng Văn Thụ, X−33,00 | [299°](qa/d738b94c/before-11.jpg) | [0°](qa/d738b94c/after-11.jpg) |

@@ -3,10 +3,32 @@ import assert from 'node:assert/strict'
 import {Scene,PerspectiveCamera,Vector3} from 'three'
 import {buildWorld} from '../src/world/scene.ts'
 import {travel,walkable} from '../src/world/route.ts'
-import {anchors,districtName} from '../src/world/district.ts'
+import {anchors,districtName,streets} from '../src/world/district.ts'
 import {closeFov,follow} from '../src/player/camera.ts'
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},strokeRect(){},fillText(){}})})}
 const {blockers,cameraBounds}=buildWorld(new Scene())
+
+for(const x of [streets.chau,streets.le,streets.hoang]){
+ test(`Bach Dang at X${x} keeps the K heading alongside the river rail`,()=>{
+  const camera=new PerspectiveCamera(62,1,.045,160)
+  for(const aspect of [1.6,390/844,844/390]){
+   camera.aspect=aspect
+   camera.updateProjectionMatrix()
+   for(const z of [streets.bach-1.4,.2,-.35,.95,1.4,2]){
+    const p=new Vector3(x,0,z)
+    const distance=follow(camera,p,Math.PI,0,false,cameraBounds,0,true)
+    const d=camera.getWorldDirection(new Vector3())
+    const heading=(Math.atan2(-d.x,d.z)*180/Math.PI+360)%360
+    assert.ok(Math.abs(d.x)<.0001&&d.z>0,JSON.stringify({x,z,aspect,heading}))
+    assert.ok(distance>2.3)
+    for(const y of [0,1.8])assert.ok(Math.abs(new Vector3(x,y,z).project(camera).y)<.9)
+   }
+  }
+  // The camera can look over the railing but the player still cannot step through it.
+  assert.equal(travel(x,-.35,0,-.05,blockers).z,-.35)
+  assert.equal(travel(x,-.35,.1,0,blockers).x,x+.1)
+ })
+}
 test('three axes and three connectors in both directions with room to turn',()=>{
  const camera=new PerspectiveCamera()
  const edges=[[18,2,-33,2],[18,10.5,-33,10.5],[18,17.5,-33,17.5],[7.5,2,7.5,17],[-15.2,2,-15.2,17],[-33,2,-33,17]]

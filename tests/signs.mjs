@@ -68,6 +68,7 @@ try{
   [-17.84,.41,'Bạch Đằng','Lê Lợi'],[-17.84,2.33,'Bạch Đằng','Lê Lợi'],[-33.45,3.94,'Bạch Đằng','Hoàng Văn Thụ']
  ]
  for(const [x,cross] of [[7.5,'Châu Thượng Văn'],[-15.2,'Lê Lợi'],[-33,'Hoàng Văn Thụ']]){
+  nodes.push([x,.6,'Bạch Đằng',cross])
   for(const [z,axis] of [[2,'Bạch Đằng'],[10.5,'Nguyễn Thái Học'],[17.5,'Trần Phú']])nodes.push([x,z,axis,cross])
  }
  // Outside a junction neither the board nor the HUD should claim two streets.
@@ -108,7 +109,7 @@ try{
    await page.clock.runFor(settle?320:32)
    const {labels,avoid}=await page.evaluate(()=>window.readSigns())
    const name=[width,x,z,h,v?1:3].join('_')
-   if(settle || labels[0]?.physical || !v && (h===90||h===33) && (width===900||x===8.38))await page.screenshot({path:dir+'/'+name+'.jpg',quality:86})
+   if(settle || (z===.6&&h===0&&!v) || labels[0]?.physical || !v && (h===90||h===33) && (width===900||x===8.38))await page.screenshot({path:dir+'/'+name+'.jpg',quality:86})
    const msg=JSON.stringify({name,labels,avoid})
    if(labels[0]?.physical)physical++
    assert.equal(labels.length,1,msg)

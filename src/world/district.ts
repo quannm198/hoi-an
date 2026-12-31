@@ -90,11 +90,6 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
  }
  for(let i=0;i<5;i++)house(-39,1+i*4.55,4.4,colors[i],i%2+1)
  box(-36,2.51,9.4,1.35,.23,22,0x8d4d38)
- for(const [x,w] of [[-19,34],[8.1,9]]){
-  box(x,.39,-.88,w,.17,.22,wood)
-  block(x,-.88,w,.24,.55)
-  for(let i=0;i<=w;i++)box(x-w/2+i,.34,-.88,.16,.68,.18,wood)
- }
 
  const signs: {x:number,z:number,anchor:T.Vector3,face:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>,canvas:HTMLCanvasElement}[]=[]
  const plane=new T.PlaneGeometry(2.24,.88)

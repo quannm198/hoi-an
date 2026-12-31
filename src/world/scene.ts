@@ -384,6 +384,19 @@ export function buildWorld(scene:T.Scene){
    softBounds.add(blockers.at(-1)!)
    foreground.push([parts.at(-1)!])
  })
+ // Keep the continuous Bach Dang walking barriers low. Fade just the bays
+ // between the lens and the player's feet instead of swinging the camera.
+ for(const [x,width] of [[-19,34],[8.1,9]]){
+   obstacle(x,-.88,width,.24,.55)
+   const left=x-width/2
+   for(let i=0;i<width;i+=3){
+     const start=parts.length,end=Math.min(i+3,width)
+     box(left+(i+end)/2,.39,-.88,end-i,.17,.22,0x543b2f)
+     // Share the boundary post with the preceding bay.
+     for(let j=i===0?0:i+1;j<=end;j++)box(left+j,.34,-.88,.16,.68,.18,0x543b2f)
+     foreground.push(parts.slice(start))
+   }
+ }
  // Keep the corner steps on the storefront, not across the through alley.
  for(let i=0;i<3;i++)box(12.14,.06+i*.12,3.87+i*.1,2.68-i*.24,.12,.64-i*.2,0xaaa494)
  obstacle(12.14,3.87,2.68,.64,.36)
@@ -460,15 +473,6 @@ export function buildWorld(scene:T.Scene){
    softBounds.add(blockers.at(-1)!)
  }
  const cameraBounds=blockers.filter(b=>!softBounds.has(b)).concat(roofBounds.map(bounds=>bounds.applyMatrix4(bridgeTransform).applyMatrix4(canalTransform)))
- // Low rails obscure the feet even when a chest-height ray clears them.
- for(const b of blockers){
-   if(b.max.y===.55){
-    const rail=b.clone()
-    rail.max.y=2.2
-    cameraBounds.push(rail)
-   }
-
- }
  // Keep the lens inside the rails even when the eye ray clears the top bar.
  for(const rail of blockers.slice(bridgeBounds,bridgeBounds+2)){
    const screen=rail.clone()
