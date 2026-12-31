@@ -211,3 +211,9 @@ Anh chốt tiêu chí A/B, xem [cổng Phase 1](qa/phase1-exit-gate-ab-20261228.
 | Châu Thượng Văn, X7,50 | [299°](qa/d738b94c/before-3.jpg) | [0°](qa/d738b94c/after-3.jpg) |
 | Lê Lợi, X−15,20 | [299°](qa/d738b94c/before-7.jpg) | [0°](qa/d738b94c/after-7.jpg) |
 | Hoàng Văn Thụ, X−33,00 | [299°](qa/d738b94c/before-11.jpg) | [0°](qa/d738b94c/after-11.jpg) |
+
+## 31/12/2026 · Chuyển từ tranh 3D cách điệu sang 3D chân thực
+
+- **Chủ dự án** chọn mức chân thực cao nhất có thể cho Hội An sau khi xem [video tham khảo](https://www.facebook.com/100005626842962/videos/pcb.4573995529582638/1839292773790629). Giữ bố cục bến sông, hàng chậu và nhịp hé mái rồi thấy trọn cầu. Xem [D20](decisions.md).
+- **Đề xuất của Codex** là đối chiếu một đoạn ngắn tại bến trước khi làm cả phố. Cùng một góc có thể kiểm tỷ lệ bác và thuyền ở gần, chuyển động nước, bóng dưới mái hiên và chiều sâu của dãy nhà bên kia sông. Dùng ảnh thật để so tỷ lệ và chất liệu, dùng phác thảo cũ để so bố cục. Xem chuyển động khi đi ngang ở cả hai camera để phát hiện phông phẳng, chân trượt hoặc bóng rời vật.
+- **Trạng thái** đã ghi định hướng vào tài liệu. Đoạn thử là đề xuất cho Phase 4. Chưa dựng lại cảnh, chưa đo chi phí hiển thị hay thay tiêu chí của vòng QA 2A. Muse đang được giao kiểm bản d738b94c45c4f3fc với phạm vi cũ.

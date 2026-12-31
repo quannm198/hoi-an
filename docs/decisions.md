@@ -10,7 +10,7 @@
 | D06 · Công cụ | VS Code, Codex, Spec Kit, thiết bị có trình duyệt | Đề xuất Vite + TypeScript + Three.js, tài nguyên GLB đóng gói cùng game | Đã chốt VS Code, Spec Kit, TypeScript, Three.js và Vite |
 | D07 · Chơi cùng bạn | Người chơi cùng địa điểm thấy nhau, gửi lời mời đi cùng; khi có người nói với NPC, bạn đồng hành nhận lời mời | Người chấp nhận cùng nghe chuyện và nhận chỉ dẫn; người khác tiếp tục chuyến riêng | Để dành cho giai đoạn online |
 
-**Đầu vào khi sản xuất:** phác thảo trong `docs/art`, lời thoại tiếng Việt đã biên tập, hình tham chiếu kiến trúc có nguồn, mô hình và âm thanh có quyền sử dụng. Phác thảo xác định bố cục và phong cách; cần kiểm chứng tư liệu trước khi đưa chi tiết lịch sử vào lời bác.
+**Đầu vào khi sản xuất** gồm phác thảo trong `docs/art`, lời thoại tiếng Việt đã biên tập, hình tham chiếu kiến trúc có nguồn, mô hình và âm thanh có quyền sử dụng. Theo D20, phác thảo xác định bố cục. Đối chiếu tư liệu thực tế cho hình dáng, tỷ lệ và vật liệu. Kiểm chứng chi tiết lịch sử trước khi đưa vào lời bác.
 
 **Đầu ra khi bàn giao bản chơi:** bộ web tĩnh và link HTTPS, tuyến chơi trọn vẹn, bản ghi thử offline trên thiết bị thật, phản hồi về chỗ rẽ người thử dễ bỏ lỡ.
 
@@ -80,3 +80,9 @@ Anh duyệt ba phương án trong [kế hoạch 2B](phase-2b-controls.md) và t�
 3. Khi giữ phím, đi lùi thật ở 70% tốc độ tiến. Gõ ngắn giữ chuẩn hiện có.
 
 Chỉ triển khai sau khi 2A đạt. [Biên bản Muse](qa/qa-hoian-aad2ac7e3e3248b0.md) còn lỗi hỏi lại thợ đèn ở lượt 1. Việc duyệt thiết kế 2B không thay kết quả QA 2A.
+
+## D20 · Hội An 3D chân thực · 31/12/2026
+
+Anh chốt ưu tiên **3D chân thực nhất có thể** cho nhân vật, chuyển động và cảnh phố. Hướng này thay thế phong cách tranh 3D cách điệu. Giữ bố cục đã duyệt ở D04, dãy nhà vàng ven sông, góc rẽ thấy hàng chậu và một đoạn mái, rồi thấy đủ hai đầu Chùa Cầu sau vài bước.
+
+Giữ thứ tự D18, điều kiện mở 2B của D19, nền tảng Three.js, hai góc nhìn và khả năng chơi offline. Mức chi tiết trên từng thiết bị sẽ được quyết định sau khi đo thực tế. [Video anh gửi](https://www.facebook.com/100005626842962/videos/pcb.4573995529582638/1839292773790629) là tham khảo về chuyển động, góc máy và mật độ chi tiết. Kiến trúc, trang phục và sinh hoạt lấy Hội An thực tế làm chuẩn. Xem [lộ trình](roadmap.md) và [nhật ký thiết kế](design-log.md).
