@@ -23,7 +23,7 @@ Người chơi tự do khám phá Hội An, từ bước chân đầu tiên bên
 | 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Đã nhận QA, còn camera, chỉ dẫn và tầm nhìn NPC](qa/codex-brief-hoian-after-d738b94c-20261231.md) |
 | 2B · Điều khiển và camera (A) | Đi bộ, chạy, xoay nhìn, đổi góc và tương tác tự nhiên | [Đã duyệt, chờ 2A đạt](phase-2b-controls.md) |
 | 3 · Sinh hoạt khu phố (C) và âm thanh | Quan sát nhịp sống trên phố, nhận biết từng nơi bằng âm thanh | Sinh hoạt chờ brief. Âm thanh giữ mốc D12 sau khi khép Phase 2 |
-| 4 · Hình ảnh (B) | Thử bến sông 3D chân thực, sau đó mới xét nhân rộng | Đã chốt làm mẫu trước. [Kế hoạch 10 bước chờ anh duyệt](superpowers/plans/2026-12-31-ben-song.md) |
+| 4 · Hình ảnh (B) | Thử bến sông 3D chân thực, sau đó mới xét nhân rộng | [Đã duyệt ba lựa chọn cho mẫu](superpowers/plans/2026-12-31-ben-song.md), chưa dựng |
 | 5 · Phương tiện, tương tác và thiết bị | Khám phá theo cách khác đi bộ, kiểm chứng trên máy thật và offline | Chưa chọn phương tiện hoặc địa điểm |
 | 6 · Mở rộng tiếp theo | Đi xa hơn về Lê Lợi/chợ hoặc sang An Hội | Chưa chốt phạm vi |
 | 7 · Bạn đồng hành | Rủ bạn đi cùng và mời nghe chuyện NPC | Ý tưởng dài hạn, chưa triển khai online |
@@ -102,9 +102,9 @@ Muse kiểm thao tác và tuyến đi trên tab localhost trong ứng dụng. An
 
 Theo [D20](decisions.md), đối chiếu ảnh thật và Street View tại cùng điểm đứng. Ba phác thảo trong [thư mục mỹ thuật](art/) giữ vai trò xác định bố cục và thời điểm lộ mái. [Hai clip Hội An](qa/codex-brief-hoian-after-24589b2-20261223.md) giúp đối chiếu màu, ánh sáng và nhịp máy.
 
-### Bến sông mẫu · Đã chốt hướng, chờ duyệt kế hoạch
+### Bến sông mẫu · Đã duyệt ba lựa chọn
 
-Theo [D21](decisions.md), dựng bến trước khi áp dụng cho cả khu phố. [Kế hoạch 10 bước](superpowers/plans/2026-12-31-ben-song.md) chuyển các bước trong [video tham khảo](https://www.tiktok.com/@anndaynee/video/7725086178319355144) thành các lần kiểm trực tiếp trong game. Giữ thứ tự 2B → 3 → 4. Chỉ bắt đầu dựng khi anh duyệt kế hoạch.
+Theo [D21 và D22](decisions.md), dựng bến trước khi áp dụng cho cả khu phố. [Kế hoạch 10 bước](superpowers/plans/2026-12-31-ben-song.md) chuyển các bước trong [video tham khảo](https://www.tiktok.com/@anndaynee/video/7725086178319355144) thành các lần kiểm trực tiếp trong game. Anh duyệt ánh sáng cuối chiều, nhân vật GLB có khung xương và mục tiêu 60 hình/giây trên máy tính, 30 trên điện thoại. Giữ thứ tự 2B → 3 → 4.
 
 | Lần xem | Các bước | Anh có thể kiểm ngay trong game |
 | --- | --- | --- |

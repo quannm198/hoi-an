@@ -10,6 +10,22 @@ const scene=new Scene()
 const {cameraBounds,blockers,clearSight}=buildWorld(scene)
 scene.updateMatrixWorld()
 
+test('Le Loi keeps the selected heading while brushing the facade both ways',()=>{
+ const yaw=Math.PI-33.09*Math.PI/180,angle=3*Math.PI/4-yaw
+ for(const aspect of [1.6,390/844,844/390]){
+  const camera=new PerspectiveCamera(62,aspect,.045,160)
+  let p={x:-12.2,z:10.5}
+  for(const sign of [1,-1])for(let i=0;i<38;i++){
+   p=streetStep(p.x,p.z,sign*Math.sin(angle),-sign*Math.cos(angle),1/60,false,blockers,1)
+   const arm=follow(camera,new Vector3(p.x,0,p.z),yaw,0,false,cameraBounds,0,true)
+   const d=camera.getWorldDirection(new Vector3())
+   assert.ok(arm>2.3 && Math.abs(Math.atan2(-d.x,-d.z)-yaw)<.001,JSON.stringify({p,arm,d}))
+   assert.ok(p.z>=9.02)
+  }
+ }
+ assert.equal(clearSight(new Vector3(-12.5,0,9.06),-12.5,3),false)
+})
+
 test('sliding the camera at i62 separates the two faces without turning or hiding the visitor',()=>{
  for(const aspect of [1.6,390/844]){
   const camera=new PerspectiveCamera(62,aspect,.045,160)

@@ -67,7 +67,7 @@ export function makeCompass(plaques:T.Box3[]=[],talk?:HTMLElement){
    x=(box.left+box.right)/2;y=box.top-radius-7
    if(talk&&!talk.hidden){
     const button=talk.getBoundingClientRect()
-    if(y-23<button.bottom&&x+23>button.left)y=button.bottom+24
+    if(y-23<button.bottom&&x+23>button.left&&x-23<button.right)y=button.bottom+24
     if(y+23>box.top){x=button.left-25;y=box.top-radius-7}
    }
    group.position.set(2*x/w-1,1-2*y/h,0).unproject(camera)

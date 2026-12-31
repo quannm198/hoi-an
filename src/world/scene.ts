@@ -1,4 +1,4 @@
-import {buildDistrict,neighbours} from './district.ts'
+import {buildDistrict,neighbours,streets} from './district.ts'
 import {deckEdges,deckHeight,deckHalfWidth,rampLength} from './route.ts'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -374,10 +374,27 @@ export function buildWorld(scene:T.Scene){
    box(x,.32,z,w,.64,d,stone)
    box(x,.68,z,w+.05,.09,d+.05,dark)
  }
+ // The inner blocks can be between the lens and the walker. Their
+ // walls must still block walking and conversations when cut away.
+ const streetWalls:T.Box3[]=[]
+ const facades=new Set<T.BufferGeometry[]>()
  const updateSigns=buildDistrict(scene,box,obstacle,(x,z,w,c,n)=>{
+   const start=parts.length,firstPiece=cameraPieces.length
    house(x,z,w,c,n)
    // The front edge of the projecting door posts is 2.25 + .21/2 from centre.
-   if(x>-36)cameraPieces.push(new T.BoxGeometry(w,2.1,.26).translate(x,1.05,z-2.225))
+   if(x>-36&&z>streets.tran)cameraPieces.push(new T.BoxGeometry(w,2.1,.26).translate(x,1.05,z-2.225))
+   return ()=>{
+     if(z>streets.tran)return
+     const wall=blockers.at(-1)!
+     const solid=wall.clone()
+     solid.min.z=z-2.355
+     streetWalls.push(solid)
+     softBounds.add(wall)
+     cameraPieces.length=firstPiece
+     const facade=parts.slice(start)
+     facades.add(facade)
+     foreground.push(facade)
+   }
  },lantern,(x,z)=>{
    box(x,1.11,z,.13,2.22,.13,0x543b2f)
    obstacle(x,z,.13,.13,2.22)
@@ -494,15 +511,17 @@ export function buildWorld(scene:T.Scene){
    const item=new T.Mesh(g,material)
    item.castShadow=item.receiveShadow=true
    scene.add(item)
-   return {bounds:g.boundingBox!.clone().expandByScalar(.24),material}
+   const facade=facades.has(group)
+   return {bounds:g.boundingBox!.clone().expandByScalar(facade ? .08 : .24),material,facade}
  })
  const ray=new T.Ray(),hit=new T.Vector3()
+ const sightBounds=cameraBounds.concat(streetWalls)
  function clearSight(p:T.Vector3,x:number,z:number){
    ray.origin.set(p.x,p.y+1.5,p.z)
    ray.direction.set(x-p.x,0,z-p.z)
    const length=ray.direction.lengthSq()
    ray.direction.normalize()
-   return !cameraBounds.some(box=>ray.intersectBox(box,hit)&&hit.distanceToSquared(ray.origin)<length)
+   return !sightBounds.some(box=>ray.intersectBox(box,hit)&&hit.distanceToSquared(ray.origin)<length)
  }
  const projection=new T.Matrix4(),screen=new T.Box3()
  function updateVisibility(camera:T.Camera,p:T.Vector3,first:boolean){
@@ -512,18 +531,18 @@ export function buildWorld(scene:T.Scene){
      screen.copy(plaques[i]).applyMatrix4(projection)
      sign.visible=screen.min.z> -1 && screen.max.z<1 && screen.min.x> -1 && screen.max.x<1 && screen.min.y> -1 && screen.max.y<.99
    }
-   for(const {bounds,material} of masks){
+   for(const {bounds,material,facade} of masks){
      let blocked=false
      if(!first)for(const y of [.06,.75,1.6]){
        ray.origin.copy(camera.position)
        ray.direction.copy(p).sub(ray.origin);ray.direction.y+=y
        const distance=ray.direction.length()
        ray.direction.normalize()
-       if(bounds.containsPoint(ray.origin) || (ray.intersectBox(bounds,hit) && hit.distanceTo(ray.origin)<distance)){
+       if(bounds.containsPoint(ray.origin) || (ray.intersectBox(bounds,hit) && hit.distanceTo(ray.origin)<distance-(facade ? .6 : 0))){
          blocked=true;break
        }
      }
-     material.opacity=blocked?.09:1
+     material.opacity=blocked ? (facade ? 0 : .09) : 1
      material.depthWrite=!blocked
    }
  }

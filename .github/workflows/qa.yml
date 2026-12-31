@@ -32,7 +32,7 @@ jobs:
               catch { Start-Sleep -Seconds 1 }
             }
             Invoke-WebRequest $env:GAME_URL -TimeoutSec 1 | Out-Null
-            foreach ($testFile in @('offline','walk','east-qa','mobile','phase2a','phase1-poses')) {
+            foreach ($testFile in @('offline','walk','east-qa','mobile','phase2a','phase1-poses','phase2a-poses')) {
               node "tests/$testFile.mjs"
               if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             }

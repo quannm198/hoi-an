@@ -92,3 +92,7 @@ Giữ thứ tự D18, điều kiện mở 2B của D19, nền tảng Three.js, h
 Anh chốt mở đầu phần hình ảnh của Phase 4 bằng **một bến sông chơi được**, ưu tiên mức chân thực cao nhất có thể. Dùng [video 10 bước của An À Ha](https://www.tiktok.com/@anndaynee/video/7725086178319355144) để chia việc. Tỷ lệ, kiến trúc và sinh hoạt vẫn đối chiếu Hội An thực tế. Giữ thứ tự D18 và phạm vi âm thanh D12.
 
 Anh sẽ duyệt [kế hoạch chi tiết](superpowers/plans/2026-12-31-ben-song.md) trước khi triển khai, sau đó xem mẫu ở góc 1 và góc 3 trên máy tính và điện thoại trước khi quyết định nhân rộng. Ánh sáng, phạm vi chi tiết gần, công cụ dựng và mục tiêu hiệu năng đang ở mức đề xuất. Chưa có quyết định đổi công nghệ, mở rộng bản đồ hoặc tạo nhạc mới.
+
+## D22 · Duyệt ba lựa chọn cho bến mẫu · 31/12/2026
+
+Anh duyệt ánh sáng cuối chiều còn đủ nắng, mô hình GLB có khung xương cho người chơi và bác lái đò, mục tiêu 60 khung hình/giây trên máy tính và 30 trên điện thoại. Đây là mục tiêu cần đo trên thiết bị thật. Giữ thứ tự D18, xem mẫu trước khi nhân rộng và chưa chọn công cụ dựng. Công việc hiện tại là sửa và kiểm lại 2A.

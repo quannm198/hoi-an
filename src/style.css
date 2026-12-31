@@ -6,7 +6,7 @@
 
 #place.junction strong{font-size:16px;max-width:295px;line-height:1.35}
 @media(max-width:650px){
- #place.junction{top:64px;left:10px;padding:5px 8px}
+ #place{top:64px;left:10px;padding:5px 8px}
  #place.junction small{display:none}
  #place.junction strong{font-size:14px;max-width:80vw}
 }
@@ -30,6 +30,9 @@
 #guide{display:block;margin:4px auto 0;padding:6px 12px;border:1px solid #eee3}
 #tip:has(#guide:not([hidden])) + #talk{bottom:114px}
 #talk.street{right:12px;left:auto;transform:none}
+@media(min-width:651px){
+ #talk.street.left{right:auto;left:12px;bottom:114px}
+}
 #card{max-height:94dvh;overflow:auto}
 #card button:not(#close){margin:3px 0}
 @media(max-width:650px){

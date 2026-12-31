@@ -256,13 +256,15 @@ function begin(){
   const pos=entering?enterLanding(p.x,p.z,input.tapped?assistedStep:dt*3.7,side,world.blockers):streetStep(p.x,p.z,m.x,m.z,dt,railTap,world.blockers,crossingDirection)
   const directionX=entering&&guidingEast?pos.x-p.x:m.x
   const directionZ=entering&&guidingEast?pos.z-p.z:m.z
+  const alongBridge=pos.x-p.x
   p.set(pos.x,floorHeight(pos.x,pos.z),pos.z)
   const landed=(pos.x-threshold)*side>(side===1?1.85:1) && Math.abs(pos.z-17)<1.05
   if(landed){sideApproach=0;approachPresses=0}
   if(moving && (directionX||directionZ))player.group.rotation.y=Math.atan2(-directionX,-directionZ)
   npc.group.rotation.z=Math.sin(time*1.2)*.012
   shadow.position.set(p.x,p.y+.025,p.z)
-  const inDialogue=modal==='story'||(nearby==='boat'&&(modal==='choice'||modal==='chat'))
+  // A short return greeting or message should not take over the view.
+  const inDialogue=modal==='story'
   const speaker=nearby && nearby!=='boat' && (modal==='choice'||modal==='chat')?neighbours[nearby]:null
   // Frame the guided turn even when the player turns by strafing with a
   // fixed view across the canal. A manual look immediately returns control.
@@ -339,18 +341,23 @@ function begin(){
   }
   const arrived=journey.stage==='arrived'
   if(arrived && p.x>=deckEdges[1] && acrossBridge)visitedWest=true
-  if(arrived&&!visitedWest&&p.x<18.8&&!deck)turnedBack=true
+  if(arrived&&!visitedWest){
+   // Keep the chosen direction across pauses and V, until the walker
+   // actually reverses on the deck or leaves by the eastern ramp.
+   if(deck&&Math.abs(alongBridge)>.001)turnedBack=alongBridge<0
+   else if(p.x<deckEdges[0])turnedBack=true
+  }
   const returning=visitedWest||turnedBack
   const free=visits.step==='done'||(backAtDock&&visits.step==='idle')
-  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&(p.z<4.3||visitedWest&&p.x>=31.55)
+  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&(p.z<4.3||visitedWest&&!deck&&p.x>=31.55)
   const task=visits.step==='tea'?'maker':visits.step==='news'?'boat':passingSeller?'seller':undefined
   const destination=mainGuide?undefined:task
   const goal=destination??(!free&&(journey.stage==='exploring'||returning)?'boat':undefined)
   const within=(name:keyof typeof neighbours)=>{
    const [x,z]=neighbours[name]
-   const familiar=name==='seller'?offered:visits.step==='news'||visits.step==='done'
-   return Math.hypot(p.x-x,p.z-z)<(goal===name||familiar?4.3:2.95) &&
-    (Math.abs(p.z-z)<3.1 || (p.x>5.35&&p.x<9.95)) && world.clearSight(p,x,z)
+   // Both stalls face the street (-Z). Do not offer a conversation
+   // from the alley behind the counter or through a solid wall.
+   return p.z<=z+1 && Math.hypot(p.x-x,p.z-z)<5 && world.clearSight(p,x,z)
   }
   const target=near?'boat':within('seller')?'seller':within('maker')?'maker':undefined
   const atGoal=!!goal&&target===goal
@@ -374,6 +381,7 @@ function begin(){
     ahead< -Math.abs(across)?'Phía sau':across>0?'Bên phải':'Bên trái':''
    if(talk.dataset.side!==side)talk.dataset.side=side
    talk.classList.toggle('street',target!=='boat'||guiding)
+   talk.classList.toggle('left',first&&target!=='boat'&&!side&&face.x>.35)
    talk.classList.toggle('optional',guiding)
   }
   const guidance=navigate(p.x,p.z,input.yaw,journey.stage,returning,destination)

@@ -1,4 +1,4 @@
-import {travel,walkable} from './route.ts'
+import {travel,walkable,onBridgeDeck} from './route.ts'
 import {streets} from './district.ts'
 
 type Obstacles=Parameters<typeof travel>[4]
@@ -47,17 +47,24 @@ export function navigatorFor(bounds:Obstacles){
     Math.hypot(x-previous.x,z-previous.z)<.08)return previous
   const returning=stage==='arrived' && west
   const boat=target?target==='boat':stage==='exploring'||returning
-  const quay=(boat||target==='seller') && x>31.5 && z>3
+  const deck=onBridgeDeck(x,z)
+  const quay=(boat||target==='seller') && x>31.5 && z>3 && !deck
+  const riverside=x<17 && z<4.3 && x> -3
   // Aim at the open junction in front of the stall, never inside its collider.
   const goal=quay?cell(32.5,2):target==='maker'?cell(streets.chau,streets.tran):target==='seller'?cell(streets.chau,streets.bach):
    boat?cell(1,0):
-   x<17 && z<4.3 && x> -3?cell(18,2):cell(34.5,17)
+   riverside?cell(18,2):cell(34.5,17)
+  const boatCue=target==='boat'?'Nhắn bác lái đò':returning?'Về bến gặp bác lái đò':'Gặp bác lái đò ở bến sông'
   const message=target==='maker'?'Mang chè tới thợ đèn · Trần Phú × Châu Thượng Văn':
    target==='seller'?(quay?'Men hàng chậu qua cầu nhỏ · Ghé bà bán chè':
      x>18.5?'Qua cầu nhỏ · Ghé bà bán chè bên Bạch Đằng':'Ghé bà bán chè · Bạch Đằng × Châu Thượng Văn'):
-   target==='boat'?(z>3.1&&x>4?'Ra Bạch Đằng · Nhắn bác lái đò':'Nhắn bác lái đò · Bến sông'):
-   stage==='exploring'?'Gặp bác lái đò ở bến sông':returning?'Về bến gặp bác lái đò':
-   stage==='guided'?'Đi dọc phố tới Chùa Cầu':'Qua cầu sang Nguyễn Thị Minh Khai'
+   boat?(quay||(x>20.7&&z<=3)?'Qua cầu nhỏ · '+boatCue:
+    deck?'Ra cổng đông · '+boatCue:
+    z>4.3?'Ra Bạch Đằng · '+boatCue:
+    z<-.36&&x>12.6?'Tránh lan can · '+boatCue:boatCue):
+   stage==='guided'?(riverside?'Đi dọc bờ về phía tây tới cầu nhỏ':
+    x>=17&&x<=21.1&&z<4.3?'Rẽ trước cầu nhỏ · Đi dọc kênh tới Chùa Cầu':'Men theo phố tới Chùa Cầu'):
+   'Qua cầu sang Nguyễn Thị Minh Khai'
   const d=distances(goal)
   // Score real key directions, including sliding, instead of the auto-framed view.
   // Once clear of the small bridge the wharf is directly accessible.

@@ -29,7 +29,7 @@ export function districtName(x:number,z:number){
 
 type Box=(x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>void
 type Block=(x:number,z:number,w:number,d:number,h:number)=>void
-type House=(x:number,z:number,w:number,c:number,floors:number)=>void
+type House=(x:number,z:number,w:number,c:number,floors:number)=>()=>void
 export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lantern:(x:number,y:number,z:number)=>void,post:(x:number,z:number)=>void){
  const wood=0x543b2f,stone=0xb99875
  const colors=[0xd8a33f,0xe5ba65,0xc48648,0xe7c985,0xcc9846]
@@ -51,7 +51,7 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
  }
  function row(x:number,z:number,w:number,i:number){
   const floors=i%3===1?2:1
-  house(x,z,w,colors[i%colors.length],floors)
+  const finish=house(x,z,w,colors[i%colors.length],floors)
   // Open shopfronts on the river-facing elevation.
   for(const dx of [-.29,0,.29]){
    box(x+w*dx,1.05,z-2.12,w*.24,2.1,.09,wood)
@@ -66,6 +66,7 @@ export function buildDistrict(scene:T.Scene,box:Box,block:Block,house:House,lant
   }
   box(x,2.29,z-2.32,w,.14,.67,wood)
   lantern(x,2.05,z-2.46)
+  finish()
  }
  for(const [left,right,count] of [[-30.37,streets.le-2.5,3],[streets.le+2.5,4.97,4]]){
   const w=(right-left)/count

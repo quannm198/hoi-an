@@ -11,6 +11,27 @@ const {blockers,cameraBounds}=buildWorld(new Scene())
 
 const nav=navigatorFor(blockers)
 
+test('river directions distinguish the next walkable leg from the final destination',()=>{
+ const yaw=Math.PI-33*Math.PI/180
+ const start=nav(2,0,yaw,'guided',false)
+ assert.ok(start.dx>0)
+ assert.match(start.message,/Đi dọc.*cầu nhỏ/)
+ const bend=nav(18.8,8.9,yaw,'guided',false)
+ assert.match(bend.message,/Chùa Cầu/)
+ const junction=nav(8.76,11.61,yaw,'arrived',true)
+ assert.ok(junction.dz<0)
+ assert.match(junction.message,/Bạch Đằng.*bến/)
+ const rail=nav(12.86,-.45,yaw,'exploring',false)
+ assert.match(rail.message,/lan can.*bác/)
+ assert.ok(rail.dx<0&&rail.dz>0)
+ const crossing=nav(32.95,1.55,-78*Math.PI/180,'exploring',false)
+ assert.match(crossing.message,/cầu nhỏ/)
+ assert.equal(crossing.key,4)
+ const reverse=nav(21.1,17,yaw,'arrived',true)
+ assert.ok(reverse.dx<0)
+ assert.match(reverse.message,/Về bến/)
+})
+
 test('return HUD explains the west quay and the intermediate street before the boat',()=>{
  const quay=nav(34.89,16.98,Math.PI,'arrived',true,'seller')
  assert.match(quay.message,/hàng chậu.*cầu nhỏ.*bà bán chè/)
