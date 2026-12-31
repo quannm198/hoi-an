@@ -86,3 +86,9 @@ Chỉ triển khai sau khi 2A đạt. [Biên bản Muse](qa/qa-hoian-aad2ac7e3e3
 Anh chốt ưu tiên **3D chân thực nhất có thể** cho nhân vật, chuyển động và cảnh phố. Hướng này thay thế phong cách tranh 3D cách điệu. Giữ bố cục đã duyệt ở D04, dãy nhà vàng ven sông, góc rẽ thấy hàng chậu và một đoạn mái, rồi thấy đủ hai đầu Chùa Cầu sau vài bước.
 
 Giữ thứ tự D18, điều kiện mở 2B của D19, nền tảng Three.js, hai góc nhìn và khả năng chơi offline. Mức chi tiết trên từng thiết bị sẽ được quyết định sau khi đo thực tế. [Video anh gửi](https://www.facebook.com/100005626842962/videos/pcb.4573995529582638/1839292773790629) là tham khảo về chuyển động, góc máy và mật độ chi tiết. Kiến trúc, trang phục và sinh hoạt lấy Hội An thực tế làm chuẩn. Xem [lộ trình](roadmap.md) và [nhật ký thiết kế](design-log.md).
+
+## D21 · Làm mẫu tại bến sông trước khi nhân rộng · 31/12/2026
+
+Anh chốt mở đầu phần hình ảnh của Phase 4 bằng **một bến sông chơi được**, ưu tiên mức chân thực cao nhất có thể. Dùng [video 10 bước của An À Ha](https://www.tiktok.com/@anndaynee/video/7725086178319355144) để chia việc. Tỷ lệ, kiến trúc và sinh hoạt vẫn đối chiếu Hội An thực tế. Giữ thứ tự D18 và phạm vi âm thanh D12.
+
+Anh sẽ duyệt [kế hoạch chi tiết](superpowers/plans/2026-12-31-ben-song.md) trước khi triển khai, sau đó xem mẫu ở góc 1 và góc 3 trên máy tính và điện thoại trước khi quyết định nhân rộng. Ánh sáng, phạm vi chi tiết gần, công cụ dựng và mục tiêu hiệu năng đang ở mức đề xuất. Chưa có quyết định đổi công nghệ, mở rộng bản đồ hoặc tạo nhạc mới.

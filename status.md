@@ -1,5 +1,32 @@
 # Trạng thái dự án Hội An
 
+## 31/12/2026 · Đã nhận QA bổ sung 2A và lập kế hoạch bến sông mẫu
+
+**Bản đang kiểm vẫn là `hoian-d738b94c45c4f3fc`. Chưa chốt 2A, chưa mở 2B.** [Phiếu giao](docs/qa/handoff-hoian-d738b94c45c4f3fc.md) · [Biên bản Muse](docs/qa/qa-hoian-d738b94c45c4f3fc.md) · [Brief mới](docs/qa/codex-brief-hoian-after-d738b94c-20261231.md) · [Commit QA](https://github.com/quannm198/hoi-an/commit/15928bf8fb2cc4c1944a72967a5a917489ae3226)
+
+**Bến sông** · Anh đã chốt hướng làm mẫu trước theo [D21](docs/decisions.md). [Roadmap](docs/roadmap.md) và [kế hoạch 10 bước](docs/superpowers/plans/2026-12-31-ben-song.md) chờ anh duyệt phần chi tiết. Giữ thứ tự 2B → 3 → 4. Chưa dựng, chưa thay game, chưa thêm âm thanh.
+
+### Kết quả độc lập của Muse
+
+- Muse hoàn thành phần việc nhánh 1–4 trong hai phiên. Giao chè và hỏi lại thợ tại chỗ đạt. Bỏ qua bà rồi quay lại, gặp sớm, từ chối rồi nhận lại, E nhanh và đi tắt đều hoàn thành. Phiên đầu mất tab, phần còn lại của nhánh 3 chạy trong chuyến mới. Không tải lại hoặc dùng Về đường đi trong các chuyến. [Nhánh 5 đạt trên bản ed74f9e7](docs/qa/qa-hoian-ed74f9e7805a093a.md), không lặp trên bản này theo phiếu. Chi tiết ảnh nhánh 1 còn thiếu.
+- Ba nút Bạch Đằng giữ nhân vật, camera và phím cùng 0° ở K sau đổi V. Không còn 299°. Hai mốc 258° đúng hướng trước khi đi, S+D 30 nhịp di chuyển được. Kim vàng và khấc trắng quan sát khớp. Chưa có kiểm độc lập đủ 36 ô giao lộ trên bản này.
+- Cổng đông 303° **đạt cả hai mốc sau 10 A**. Kết thúc X22,63 Z17,51 và X22,63 Z17,50, cùng Y0,19. [Phiếu](docs/qa/handoff-hoian-d738b94c45c4f3fc.md) yêu cầu lên sàn sau 10 A. Sau 5 A ở mốc đầu, X19,61 Y0,18 là số đo trung gian, không phải lỗi nghiệm thu.
+- Muse báo có bốn ảnh i90–i93 hé mái và trọn cầu nhưng máy tự đổi góc. Commit QA chỉ có biên bản và brief. Chưa trực tiếp so được bốn ảnh hoặc ảnh chi tiết nhánh 1. Cảm ứng, giữ phím thật, thiết bị thật, offline và âm thanh chưa được Muse kiểm lượt này.
+
+### Đối chiếu của Codex sau khi đọc brief
+
+Chạy lại `npm test` đạt 45/45. Các phép đo dưới đây gọi trực tiếp hàm trong mã nguồn của bản đang kiểm, không phải lượt chơi mới của Muse. Chưa sửa mã.
+
+| Điểm cần phân biệt | Điều đã kiểm và việc còn lại |
+| --- | --- |
+| Camera ở Lê Lợi | **Tái hiện được hiện tượng.** Với cảnh thật trong `buildWorld`, camera góc 3 tỷ lệ 1,6, góc phím 33,09°, từ X−12,20 Z10,50 đi S+D qua `streetStep` và `follow`, mỗi bước 1/60 giây. Hướng máy lần lượt 33,09° → 73,59° → 94,50° → 116,21° tại bước 24 ở X−12,505 Z9,052. Bước 34 nhảy sang 309,98°. Đây là mốc Codex tìm được, chưa biết có trùng đường Muse đi. Ưu tiên kiểm lại lúc máy né tường bằng video trước khi sửa. |
+| Camera ở bến và lúc hé mái | Tại X2,44 Z0,02, mô phỏng mở/đóng thoại với bác cho 33,09° → 159,51° → 33,09°. Máy hướng về người nói trong thoại. [Kế hoạch 2A](docs/phase-2-npc.md) yêu cầu không cần xoay tay. [2B](docs/phase-2b-controls.md) giữ hai khung ngắm cầu có chủ đích. Cần tách chuyển cảnh đó khỏi giật máy, mất góc khi đổi V hoặc máy giằng lại sau khi kéo. |
+| HUD sau nghe bác và quay đầu | Hướng đông trong game là X giảm. Từ X2 Z0, hướng phím 33°, `navigatorFor` cho A làm X tăng về phía tây, cùng phía bác chỉ khi nhìn ra sông. Ở X12,86 Z−0,45, mô phỏng theo HUD bắt đầu bằng W rồi W+D vẫn tới vùng bác. X8,76 Z11,61 khi đã ở trạng thái về bến cũng tới bác. Chưa kết luận hình trên màn hình dễ hiểu. Trường hợp quay đầu trên cầu đáng kiểm riêng vì `turnedBack` chỉ bật khi đã đến, chưa sang tây, ra khỏi sàn và X < 18,8. Cần ghi ảnh, hướng phím, mục tiêu và trạng thái trước/sau khi quay. |
+| Nút Ghé và vật che | Tia từ người chơi tới bà tại X5,86 Z5,72 và X5,40 Z6,41 không gặp tường ở cao độ 1,5 trong phép đo. Máy nhìn bị che và nhân vật nói xuyên tường là hai phép kiểm khác nhau. Với thợ, hai mốc cách 4,87 và 4,43 vượt tầm tối đa 4,30. Mốc X8,70 Z15,80 cách 4,19 cần biết có đang mang chè hoặc đã quen thợ. Chụp cùng vị trí, trạng thái nhiệm vụ và hai góc trước khi đổi tầm. |
+| Lối cầu nhỏ ở 258° | Từ X32,95 Z1,55, A hướng về biên vùng đi bộ Z1,50. Mô phỏng một giây A ở 60 bước/giây tới X32,18 Z1,55. Một giây S từ mốc gốc qua cầu tới X29,33 Z2,32. Chưa thấy tắc đường qua cầu theo S/W. Tách cảm giác khó đọc hướng khỏi lỗi va chạm. |
+
+**Đề nghị trước khi chốt 2A** · Xử lý cú giật camera, đối chiếu chỉ dẫn lúc quay đầu và các mốc NPC theo cùng trạng thái, bổ sung bằng chứng ảnh còn thiếu. Giữ chuẩn 10 A, ba nút Bạch Đằng và góc hé mái. Không tự giao vòng mới hoặc mở giai đoạn tiếp theo.
+
 ## 31/12/2026 · Đã sửa camera Bạch Đằng và gửi Muse QA bổ sung 2A
 
 **hoian-d738b94c45c4f3fc** · [Mã nguồn](https://github.com/quannm198/hoi-an/commit/6c44b5709d21f1dc413423e370c526c4b2b7e325) · [Phiếu gửi Muse](docs/qa/handoff-hoian-d738b94c45c4f3fc.md) · [Nhật ký thiết kế](docs/design-log.md) · [Game trong ứng dụng](http://localhost:4196/?qa=1)

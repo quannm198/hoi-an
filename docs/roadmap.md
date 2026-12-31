@@ -1,6 +1,6 @@
 # Hội An · Lộ trình dự án
 
-**31/12/2026 · Anh chốt hướng 3D chân thực nhất có thể theo [D20](decisions.md).** Giữ thứ tự A → C → B. Phase 1 đã nghiệm thu. Đã gửi Muse [QA bổ sung 2A](qa/handoff-hoian-d738b94c45c4f3fc.md). Chỉ triển khai thiết kế 2B đã duyệt sau khi 2A đạt.
+**31/12/2026 · Anh chốt làm mẫu bến sông 3D chân thực trước khi nhân rộng theo [D20 và D21](decisions.md).** Giữ thứ tự A → C → B. Phase 1 đã nghiệm thu. Đã nhận [QA bổ sung 2A](qa/qa-hoian-d738b94c45c4f3fc.md). Chỉ triển khai thiết kế 2B đã duyệt sau khi 2A đạt.
 
 [Trạng thái bản dựng](../status.md) · [Quyết định](decisions.md) · [Backlog](backlog.md) · [Biên bản QA](qa/) · [Brief mở rộng Hoàng Văn Thụ](expansion-hoang-van-thu-20261224.md)
 
@@ -20,10 +20,10 @@ Người chơi tự do khám phá Hội An, từ bước chân đầu tiên bên
 | --- | --- | --- |
 | 0 · Tuyến chính | Nghe bác lái đò, tìm Chùa Cầu rồi trở về bến | Đã đạt trên Chrome Windows |
 | 1 · Mở rộng một phần bản đồ | Rẽ vào lưới phố Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ và tự tìm đường về | Đã nghiệm thu ngày 29/12/2026 |
-| 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Chờ QA bổ sung](qa/handoff-hoian-d738b94c45c4f3fc.md) |
+| 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Đã nhận QA, còn camera, chỉ dẫn và tầm nhìn NPC](qa/codex-brief-hoian-after-d738b94c-20261231.md) |
 | 2B · Điều khiển và camera (A) | Đi bộ, chạy, xoay nhìn, đổi góc và tương tác tự nhiên | [Đã duyệt, chờ 2A đạt](phase-2b-controls.md) |
 | 3 · Sinh hoạt khu phố (C) và âm thanh | Quan sát nhịp sống trên phố, nhận biết từng nơi bằng âm thanh | Sinh hoạt chờ brief. Âm thanh giữ mốc D12 sau khi khép Phase 2 |
-| 4 · Hình ảnh (B) | Nhân vật và phố cổ chân thực ở cả tầm gần lẫn toàn cảnh | Đã chốt hướng mỹ thuật. Mức chi tiết cần thử trên thiết bị thật |
+| 4 · Hình ảnh (B) | Thử bến sông 3D chân thực, sau đó mới xét nhân rộng | Đã chốt làm mẫu trước. [Kế hoạch 10 bước chờ anh duyệt](superpowers/plans/2026-12-31-ben-song.md) |
 | 5 · Phương tiện, tương tác và thiết bị | Khám phá theo cách khác đi bộ, kiểm chứng trên máy thật và offline | Chưa chọn phương tiện hoặc địa điểm |
 | 6 · Mở rộng tiếp theo | Đi xa hơn về Lê Lợi/chợ hoặc sang An Hội | Chưa chốt phạm vi |
 | 7 · Bạn đồng hành | Rủ bạn đi cùng và mời nghe chuyện NPC | Ý tưởng dài hạn, chưa triển khai online |
@@ -49,7 +49,7 @@ Mở lõi phố cổ chơi được gồm các đoạn **Trần Phú, Nguyễn T
 
 **Đã nghiệm thu ngày 29/12/2026.** [Muse xác nhận nhóm A đạt](qa/qa-hoian-989de04098386616.md) với 36 ô biển và HUD, hai lượt vào cổng đông 303° và hành trình về bến không tải lại. [Các ghi chú còn lại](qa/codex-brief-hoian-after-989de040-20261229.md) theo dõi ở Phase 4 và 5.
 
-## Phase 2A · NPC và nhiệm vụ nhỏ · Chờ QA bổ sung
+## Phase 2A · NPC và nhiệm vụ nhỏ · Chưa nghiệm thu
 
 **Anh đã chọn hướng C — [Từ khách lạ đến người quen](phase-2-npc.md).** Giữ nguyên chỉ đường của bác và góc rẽ thấy một đoạn mái cùng hàng chậu rồi thấy trọn cầu. Chưa mời làm việc trên lượt đi. Người chơi vẫn được tự chọn đường.
 
@@ -57,7 +57,7 @@ Sau mốc đến Chùa Cầu, bà bán chè bên Bạch Đằng có thể nhờ 
 
 **Nghiệm thu** bằng các lượt riêng cho bỏ qua, gặp sớm rồi trở lại, hoàn thành, đi tắt và gặp thợ trước bà trên đường về. Kiểm lời chào thay đổi, không lặp giao việc, không chiếm E, giữ hai góc hé mái và các tiêu chí Phase 1. Không chấm câu trả lời, sưu tầm hoặc chụp ảnh.
 
-Muse đã [hỏi lại thợ thành công sau giao chè](qa/qa-hoian-ed74f9e7805a093a.md). Cần bổ sung bằng chứng các lượt 1–4 và xác nhận sửa camera dọc Bạch Đằng. Xem [trạng thái](../status.md). Các vai mới và điểm treo đèn tiếp tục nằm trong [danh sách ý tưởng](phase-2-npc.md).
+Muse đã [hoàn thành nhánh 1–4 trên bản d738b94c](qa/qa-hoian-d738b94c45c4f3fc.md), xác nhận ba nút Bạch Đằng đã giữ hướng và cả hai mốc 303° lên sàn sau 10 A. [Nhánh 5 đạt trên bản trước](qa/qa-hoian-ed74f9e7805a093a.md). Còn cú giật camera gần Lê Lợi, chỉ dẫn lúc quay đầu, tình huống NPC khuất và bằng chứng ảnh cần đối chiếu. Xem [trạng thái](../status.md). Các vai mới và điểm treo đèn tiếp tục nằm trong [danh sách ý tưởng](phase-2-npc.md).
 
 ## Phase 2B · Điều khiển nhân vật và camera
 
@@ -102,7 +102,20 @@ Muse kiểm thao tác và tuyến đi trên tab localhost trong ứng dụng. An
 
 Theo [D20](decisions.md), đối chiếu ảnh thật và Street View tại cùng điểm đứng. Ba phác thảo trong [thư mục mỹ thuật](art/) giữ vai trò xác định bố cục và thời điểm lộ mái. [Hai clip Hội An](qa/codex-brief-hoian-after-24589b2-20261223.md) giúp đối chiếu màu, ánh sáng và nhịp máy.
 
-**Đề xuất thử trước tại bến sông.** Đi từ chỗ gặp bác ra sát mép nước, nhìn qua sông rồi đi ngang dọc bờ. So cùng đường đi ở góc 1 và góc 3.
+### Bến sông mẫu · Đã chốt hướng, chờ duyệt kế hoạch
+
+Theo [D21](decisions.md), dựng bến trước khi áp dụng cho cả khu phố. [Kế hoạch 10 bước](superpowers/plans/2026-12-31-ben-song.md) chuyển các bước trong [video tham khảo](https://www.tiktok.com/@anndaynee/video/7725086178319355144) thành các lần kiểm trực tiếp trong game. Giữ thứ tự 2B → 3 → 4. Chỉ bắt đầu dựng khi anh duyệt kế hoạch.
+
+| Lần xem | Các bước | Anh có thể kiểm ngay trong game |
+| --- | --- | --- |
+| Hình khối và chuyển động | 1. Phố và kè · 2. Người và thuyền · 3. Vật lý | Đi ngang thấy nhà có chiều sâu. Bác đứng vững, cầm chèo và trò chuyện được từ bờ. |
+| Chất liệu và ánh sáng | 4. Vật liệu · 5. Bóng đổ · 6. Ánh sáng dội | Đến gần thấy vân gỗ và vệt ẩm, dưới nón vẫn nhìn được mặt bác. |
+| Mặt sông và không khí | 7. Phản chiếu · 8. Hiệu ứng môi trường | Nhà phản chiếu đúng vị trí, gợn lan từ mạn thuyền, không che người hoặc bờ. |
+| Chuyến đi hoàn chỉnh | 9. Camera · 10. Âm thanh theo vùng | Đổi góc, nghe bác, đi tới cầu rồi về bến. Kiểm âm thanh đã duyệt ở Phase 3, offline và thiết bị thật. |
+
+**Quyết định nhân rộng.** Anh xem mẫu chạy trực tiếp trên máy tính và điện thoại cùng ảnh đối chiếu, số đo trước/sau và biên bản Muse. Nếu chưa đạt, giữ thay đổi trong phạm vi mẫu và sửa lớp có vấn đề. Chỉ áp dụng sang Chùa Cầu và các trục phố sau khi anh duyệt mẫu.
+
+### Tiêu chí hình ảnh cho bến và các khu vực tiếp theo
 
 - **Người và thuyền.** Kiểm tỷ lệ cơ thể so với mái chèo, tư thế giữ thăng bằng, bàn chân đặt trên ván, tay cầm chèo và bóng tiếp xúc. Khi đi, chạy, dừng hoặc rẽ, chân người chơi bám mặt đường.
 - **Nhà phố và cầu.** Cửa gỗ có hốc sâu, mái ngói có lớp, vôi vàng bạc màu khác nhau theo nắng và ẩm. Dựng cả dãy nhà đối diện bằng hình khối 3D để thấy góc cạnh thay đổi khi đi ngang. Không chèn ảnh nền thay nhà.
