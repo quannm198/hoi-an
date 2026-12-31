@@ -1,5 +1,27 @@
 # Trạng thái dự án Hội An
 
+## 31/12/2026 · Đã sửa camera Bạch Đằng và gửi Muse QA bổ sung 2A
+
+**hoian-d738b94c45c4f3fc** · [Mã nguồn](https://github.com/quannm198/hoi-an/commit/6c44b5709d21f1dc413423e370c526c4b2b7e325) · [Phiếu gửi Muse](docs/qa/handoff-hoian-d738b94c45c4f3fc.md) · [Nhật ký thiết kế](docs/design-log.md) · [Game trong ứng dụng](http://localhost:4196/?qa=1)
+
+**Chưa chốt 2A, chưa mở 2B.** Đã xác nhận màn đầu trong ứng dụng hiện đúng mã và sẵn sàng offline. Đã gửi liên kết cùng phiếu cho Muse qua chat. Chưa xác nhận Muse điều khiển được tab hoặc đã chơi bản mới. Nếu ứng dụng yêu cầu chia sẻ lại, dùng đúng tab Hội An ở trên. Dừng sau bàn giao, không hẹn giờ.
+
+### Kết quả kiểm cục bộ của Codex
+
+Khối chắn camera cao 2,2 ở lan can thấp đã làm camera xoay 298,59° tại K dù phím và nhân vật đều 0°. Giữ va chạm đi bộ và chiều cao lan can, chỉ làm mờ đoạn gỗ chắn tầm nhìn. Không thay hướng phím hay tư thế đo. Sau khi đổi góc 1 rồi quay về góc 3, camera vẫn giữ 0° ở cả ba nút.
+
+| Giao lộ Bạch Đằng ở Z0,60 | X | Ảnh trước | Ảnh sau |
+| --- | --- | --- | --- |
+| Châu Thượng Văn | 7,50 | [299°](docs/qa/d738b94c/before-3.jpg) | [0°](docs/qa/d738b94c/after-3.jpg) |
+| Lê Lợi | −15,20 | [299°](docs/qa/d738b94c/before-7.jpg) | [0°](docs/qa/d738b94c/after-7.jpg) |
+| Hoàng Văn Thụ | −33,00 | [299°](docs/qa/d738b94c/before-11.jpg) | [0°](docs/qa/d738b94c/after-11.jpg) |
+
+Build, 45 kiểm thử đơn vị và 7 bài Playwright đạt. Đã kiểm 36 ô giao lộ, 840 tư thế biển trên ba kích thước, 5 nhánh 2A, offline, chạm mô phỏng, đường đi về và A3/W8. Sau 10 A ở 303°, hai mốc đến X20,00 và X19,80, cùng Z17,00 Y0,19. Kiểm 258° và S+D 30 nhịp đạt. Chưa thử trên điện thoại thật. Vite vẫn cảnh báo tệp JavaScript vượt 500 kB trước nén.
+
+### Phần cần Muse xác nhận độc lập
+
+[Biên bản ed74f9e7](docs/qa/qa-hoian-ed74f9e7805a093a.md) và [brief](docs/qa/codex-brief-hoian-after-ed74f9e7-20261231.md) ghi nhận bốn lượt đầu hoàn thành nhưng thiếu ảnh chi tiết, lượt 5 chạy lại đạt. Lần này cần lưu bằng chứng theo từng nhánh 1–4, nhất là NPC trong cảnh khi hiện E/Ghé, i62–63 và i88, HUD sau cầu và bốn ảnh hé mái rồi thấy trọn cầu ở cả hai góc. Đo riêng ba giao lộ Bạch Đằng, 258°, ngõ sát tường và đúng hai điểm xuất phát 303°. Y0,14 là độ cao dốc, không bắt buộc dừng tại đó.
+
 ## 30/12/2026 · 2A đã sửa sau QA aad2ac7e · Đã gửi Muse kiểm lại năm lượt
 
 **hoian-ed74f9e7805a093a** · [Phiếu kiểm](docs/qa/handoff-hoian-ed74f9e7805a093a.md) · [Mã nguồn](https://github.com/quannm198/hoi-an/commit/b952d806f7e0bb791ffbc0b043e5cdd6822064d4) · [Nhật ký thiết kế](docs/design-log.md) · [Chơi trong ứng dụng](http://localhost:4196/?qa=1)
