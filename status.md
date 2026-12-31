@@ -1,5 +1,22 @@
 # Trạng thái dự án Hội An
 
+## 31/12/2026 · Đã gửi Muse kiểm lại đủ năm lượt Phase 2A
+
+**Bản đang kiểm `hoian-dd726808e0217b0a` · Chờ biên bản độc lập. Chưa chốt 2A, chưa mở 2B.** [Chơi trong ứng dụng](http://localhost:4196/?qa=1) · [Mã nguồn 2bd370a](https://github.com/quannm198/hoi-an/commit/2bd370ae86b746920a25aaa1fcd194ea038af8ca) · [Brief trước](docs/qa/codex-brief-hoian-after-d738b94c-20261231.md) · [Phiếu mới](docs/qa/handoff-hoian-dd726808e0217b0a.md) · [Nhật ký thiết kế](docs/design-log.md)
+
+### Đã sửa và kiểm cục bộ
+
+- **Camera góc 3** · Từ X−12,20 Z10,50 ở Nguyễn Thái Học × Lê Lợi, đi S+D từng làm máy nhảy từ 33° đến [116°](docs/qa/dd726808/le-5-before.jpg) rồi [310°](docs/qa/dd726808/le-6-before.jpg). Cả sáu ảnh sau sửa giữ 33°, gồm [nhịp 5](docs/qa/dd726808/le-5.jpg) và [nhịp 6](docs/qa/dd726808/le-6.jpg). Khi nhà giữa phố chắn góc 3, tạm ẩn căn chắn máy, giữ tường va chạm và đường nhìn tương tác. [Nhắn bác](docs/qa/dd726808/report.jpg) giữ hướng đã chọn. Nghe chuyện ba trang và ngắm Chùa Cầu vẫn có khung riêng.
+- **HUD** · Chỉ về phía tây dọc sông sau lời bác, ghi rõ chặng qua [cầu nhỏ](docs/qa/dd726808/small-bridge.jpg), [đổi chiều ngay trên sàn](docs/qa/dd726808/reverse.jpg) và [đường về bến](docs/qa/dd726808/return-junction.jpg). Quay đầu sớm không đánh dấu đã sang Minh Khai. Ở 258°, S đi qua, W trở lại, A dọc biên.
+- **NPC** · Hai quầy dùng cùng điều kiện khoảng cách và tầm nhìn. Không hiện Ghé khi [đứng sâu sau quầy](docs/qa/dd726808/seller-back-3.jpg) hoặc bị tường ngăn. Đã kiểm thợ [góc 3](docs/qa/dd726808/maker-1-3.jpg), [góc 1](docs/qa/dd726808/maker-3-1.jpg) và [màn dọc mô phỏng](docs/qa/dd726808/phone-maker.jpg). Nút tránh che chân người nói và nhãn đường tránh thanh công cụ.
+- **Hồi quy** · Build đạt, 47/47 kiểm thử đơn vị và 8/8 bài Playwright trên Edge đạt. Năm chuyến tự động không tải lại hay dùng Về đường đi. Đã kiểm 36 góc giao lộ, các mốc Bạch Đằng, ngõ, 258°, A3/W8 hai đầu và cổng đông 303° sau 10 A ở cả hai mốc (Y0,19). Mốc 5 A chỉ ghi số. Có ảnh [hé mái góc 1](docs/qa/dd726808/corner-glimpse.jpg), [góc 3](docs/qa/dd726808/corner-glimpse-third.jpg), [trọn cầu góc 1](docs/qa/dd726808/corner-reveal.jpg) và [góc 3](docs/qa/dd726808/corner-reveal-third.jpg). Chưa đo trên điện thoại thật. Vite còn cảnh báo tệp JS 575,25 kB trước nén.
+
+### Bàn giao
+
+Tab mới ban đầu hiện bản offline d738b94c. Đã cập nhật trước khi chơi, xác minh màn đầu hiện đúng `hoian-dd726808e0217b0a` và “Sẵn sàng chơi offline”. Đã gửi phiếu trong cuộc trò chuyện Muse, yêu cầu chơi lại **cả năm lượt** trên cùng bản, lưu bằng chứng từng lượt, chỉ đo riêng sau đó và ghi biên bản lên GitHub. Chưa có kết luận của Muse ở thời điểm bàn giao. Dừng tại đây, không hẹn giờ.
+
+**Bến sông mẫu** · Đã ghi [D22](docs/decisions.md) và [lộ trình](docs/roadmap.md). Anh duyệt ánh sáng cuối chiều, mô hình GLB có khung xương cho người chơi và bác lái đò, mục tiêu 60 khung hình/giây trên máy tính và 30 trên điện thoại. Chưa dựng mẫu Phase 4.
+
 ## 31/12/2026 · Đã nhận QA bổ sung 2A và lập kế hoạch bến sông mẫu
 
 **Bản đang kiểm vẫn là `hoian-d738b94c45c4f3fc`. Chưa chốt 2A, chưa mở 2B.** [Phiếu giao](docs/qa/handoff-hoian-d738b94c45c4f3fc.md) · [Biên bản Muse](docs/qa/qa-hoian-d738b94c45c4f3fc.md) · [Brief mới](docs/qa/codex-brief-hoian-after-d738b94c-20261231.md) · [Commit QA](https://github.com/quannm198/hoi-an/commit/15928bf8fb2cc4c1944a72967a5a917489ae3226)

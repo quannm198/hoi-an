@@ -1,6 +1,6 @@
 # Hội An · Lộ trình dự án
 
-**31/12/2026 · Anh chốt làm mẫu bến sông 3D chân thực trước khi nhân rộng theo [D20 và D21](decisions.md).** Giữ thứ tự A → C → B. Phase 1 đã nghiệm thu. Đã nhận [QA bổ sung 2A](qa/qa-hoian-d738b94c45c4f3fc.md). Chỉ triển khai thiết kế 2B đã duyệt sau khi 2A đạt.
+**31/12/2026 · Anh đã duyệt ba lựa chọn cho bến sông mẫu theo [D22](decisions.md).** Giữ thứ tự A → C → B. Phase 1 đã nghiệm thu. Đã gửi Muse [năm lượt QA 2A trên bản dd726808](qa/handoff-hoian-dd726808e0217b0a.md). Chỉ triển khai thiết kế 2B đã duyệt sau khi 2A đạt.
 
 [Trạng thái bản dựng](../status.md) · [Quyết định](decisions.md) · [Backlog](backlog.md) · [Biên bản QA](qa/) · [Brief mở rộng Hoàng Văn Thụ](expansion-hoang-van-thu-20261224.md)
 
@@ -20,7 +20,7 @@ Người chơi tự do khám phá Hội An, từ bước chân đầu tiên bên
 | --- | --- | --- |
 | 0 · Tuyến chính | Nghe bác lái đò, tìm Chùa Cầu rồi trở về bến | Đã đạt trên Chrome Windows |
 | 1 · Mở rộng một phần bản đồ | Rẽ vào lưới phố Trần Phú – Nguyễn Thái Học – Bạch Đằng tới Hoàng Văn Thụ và tự tìm đường về | Đã nghiệm thu ngày 29/12/2026 |
-| 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Đã nhận QA, còn camera, chỉ dẫn và tầm nhìn NPC](qa/codex-brief-hoian-after-d738b94c-20261231.md) |
+| 2A · Người quen trong phố | Gặp bà bán chè, thợ đèn và bác lái đò | [Đã sửa camera, HUD và tầm nhìn NPC, chờ Muse kiểm lại năm lượt](qa/handoff-hoian-dd726808e0217b0a.md) |
 | 2B · Điều khiển và camera (A) | Đi bộ, chạy, xoay nhìn, đổi góc và tương tác tự nhiên | [Đã duyệt, chờ 2A đạt](phase-2b-controls.md) |
 | 3 · Sinh hoạt khu phố (C) và âm thanh | Quan sát nhịp sống trên phố, nhận biết từng nơi bằng âm thanh | Sinh hoạt chờ brief. Âm thanh giữ mốc D12 sau khi khép Phase 2 |
 | 4 · Hình ảnh (B) | Thử bến sông 3D chân thực, sau đó mới xét nhân rộng | [Đã duyệt ba lựa chọn cho mẫu](superpowers/plans/2026-12-31-ben-song.md), chưa dựng |
@@ -57,7 +57,7 @@ Sau mốc đến Chùa Cầu, bà bán chè bên Bạch Đằng có thể nhờ 
 
 **Nghiệm thu** bằng các lượt riêng cho bỏ qua, gặp sớm rồi trở lại, hoàn thành, đi tắt và gặp thợ trước bà trên đường về. Kiểm lời chào thay đổi, không lặp giao việc, không chiếm E, giữ hai góc hé mái và các tiêu chí Phase 1. Không chấm câu trả lời, sưu tầm hoặc chụp ảnh.
 
-Muse đã [hoàn thành nhánh 1–4 trên bản d738b94c](qa/qa-hoian-d738b94c45c4f3fc.md), xác nhận ba nút Bạch Đằng đã giữ hướng và cả hai mốc 303° lên sàn sau 10 A. [Nhánh 5 đạt trên bản trước](qa/qa-hoian-ed74f9e7805a093a.md). Còn cú giật camera gần Lê Lợi, chỉ dẫn lúc quay đầu, tình huống NPC khuất và bằng chứng ảnh cần đối chiếu. Xem [trạng thái](../status.md). Các vai mới và điểm treo đèn tiếp tục nằm trong [danh sách ý tưởng](phase-2-npc.md).
+Muse đã [hoàn thành nhánh 1–4 trên bản d738b94c](qa/qa-hoian-d738b94c45c4f3fc.md), xác nhận ba nút Bạch Đằng đã giữ hướng và cả hai mốc 303° lên sàn sau 10 A. [Nhánh 5 đạt trên bản trước](qa/qa-hoian-ed74f9e7805a093a.md). Sau [brief của Muse](qa/codex-brief-hoian-after-d738b94c-20261231.md), bản dd726808 đã qua kiểm tra cục bộ về camera gần Lê Lợi, HUD lúc quay đầu và tương tác khi NPC bị khuất. Đang chờ Muse kiểm lại cả năm lượt và các mốc Phase 1 trên cùng bản. Xem [trạng thái](../status.md). Các vai mới và điểm treo đèn tiếp tục nằm trong [danh sách ý tưởng](phase-2-npc.md).
 
 ## Phase 2B · Điều khiển nhân vật và camera
 
