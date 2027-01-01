@@ -46,7 +46,7 @@ try{
   }
  }
  await go(0,2);await go(1,0)
- for(let i=0;i<4;i++)await page.keyboard.press('e')
+ for(let i=0;i<4;i++){await page.keyboard.press('e');await page.clock.runFor(300)}
  await go(1,2);await go(0,7.5);await shot('chau-bach')
  await go(1,10.5);await shot('chau-nguyen')
  await go(1,17.5);await shot('chau-tran')

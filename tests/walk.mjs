@@ -37,6 +37,9 @@ try{
  for(let i=1;i<=3;i++){
   assert.ok((await page.locator('#count').innerText()).includes(i+' / 3'))
   await page.keyboard.press('e')
+  assert.ok((await page.locator('#count').innerText()).includes(i+' / 3'),'burst skipped page '+i)
+  await page.clock.runFor(300)
+  await page.keyboard.press('e')
  }
  assert.equal(await page.locator('#card').isVisible(),false)
  await page.clock.runFor(32);assert.match(await page.locator('#tip').innerText(),/Đi dọc/)

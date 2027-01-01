@@ -47,6 +47,29 @@ export function closeFov(distance:number){
  return 62+30*(1-T.MathUtils.smoothstep(distance,1,2.6))
 }
 
+// Keep the paving in view when looking straight at a shopfront.
+// Ease away from the wall without changing the bearing or crossing a solid.
+export function streetLens(camera:T.PerspectiveCamera,world:readonly T.Box3[]){
+ const origin=camera.position
+ camera.getWorldDirection(view)
+ view.y=0
+ view.normalize()
+ let amount=0
+ for(const box of world){
+  if(box.max.y<2.4||Math.max(box.max.x-box.min.x,box.max.z-box.min.z)<3)continue
+  box.clampPoint(origin,hit).sub(origin)
+  const distance=hit.length()
+  if(distance>=3.8||!distance)continue
+  const facing=T.MathUtils.smoothstep(view.dot(hit)/distance,.55,.94)
+  amount=Math.max(amount,facing*(1-T.MathUtils.smoothstep(distance,.5,3.8)))
+ }
+ if(amount>0){
+  offset.copy(view).multiplyScalar(-1.65*amount)
+  origin.addScaledVector(view,-clearance(origin,offset,world))
+ }
+ return 62+36*amount
+}
+
 export function westQuayView(p:T.Vector3){
  return p.x>=31.55 && p.x<=36 && p.z>=1.5 && p.z<15.29
 }
@@ -129,7 +152,7 @@ export function follow(camera:T.PerspectiveCamera,p:T.Vector3,yaw:number,pitch:n
  if(panorama>0){
   candidate.copy(eye)
   candidate.y+=.80
-  candidate.addScaledVector(direction,-2.1)
+  candidate.addScaledVector(direction,-2.5)
   offset.copy(candidate).sub(anchor)
   const safe=clearance(anchor,offset,world)
   candidate.copy(anchor).addScaledVector(offset.normalize(),safe)

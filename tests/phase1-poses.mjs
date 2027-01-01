@@ -71,6 +71,20 @@ try{
  assert.ok(z<5.7&&x>=14.24,JSON.stringify({x,z}))
  console.log('wall after 30',x,z)
  await shot('wall-after')
+ await press('6')
+ assert.deepEqual(await position(),[35.14,20.74,0])
+ await press('v');await shot('west-eye');await press('v')
+ for(let i=0;i<3;i++)await press('a')
+ await shot('west-a3')
+ await page.clock.fastForward(1200)
+ for(let i=0;i<8;i++){
+  await press('w')
+  if(i===0)assert.equal((await position())[2],0)
+ }
+ const [wx,wz,wy]=await position()
+ await shot('west-w8')
+ assert.ok(wx<33.32&&wy===.19&&Math.abs(wz-17)<1.05,await coords())
+ console.log('west A3 pause W8',wx,wz,wy)
  let count=0
  for(const street of ['Bạch Đằng','Nguyễn Thái Học','Trần Phú']){
   for(const cross of ['Châu Thượng Văn','Lê Lợi','Hoàng Văn Thụ']){

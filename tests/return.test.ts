@@ -107,3 +107,19 @@ test('Phase 2A: follow the indicated keys from Muse stops to real NPCs, with or 
  }
  assert.equal(failures.length,0,JSON.stringify(failures.slice(0,8)))
 })
+
+test('return across the alley does not chatter between two key chords every other step',()=>{
+ const guide=navigatorFor(blockers)
+ const yaw=Math.PI-33*Math.PI/180
+ for(const [x,z] of [[6.65,14.9],[8.76,11.61],[14.25,7.21]]){
+  let p={x,z},last=-1,switches=0
+  for(let i=0;i<90;i++){
+   const {key}=guide(p.x,p.z,yaw,'arrived',false,'boat')
+   if(last>=0&&key!==last)switches++
+   last=key
+   const a=key*Math.PI/4-yaw
+   p=travel(p.x,p.z,.06*Math.sin(a),-.06*Math.cos(a),blockers,1)
+  }
+  assert.ok(switches<=5 && p.z<z-3,JSON.stringify({x,z,switches,p}))
+ }
+})

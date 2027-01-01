@@ -56,3 +56,7 @@
  #hud:has(#talk:not([hidden])) #qa-position{left:4px!important;font-size:10px!important}
  #place:has(small.context){left:8px;top:66px;padding:5px 8px}
 }
+
+@media(max-width:650px) and (min-height:660px){
+ #hud:has(#place:not(.junction)):has(+ #card[hidden]) #qa-position{top:138px;bottom:auto!important;font-size:10px!important}
+}

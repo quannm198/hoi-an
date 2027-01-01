@@ -8,7 +8,7 @@ import {buildWorld,person} from './world/scene'
 import {dressRiver} from './world/river'
 import {bridgeView,route,deckEdges,onBridgeDeck,floorHeight,streetStep,enterLanding,nearEastShrine,landingStart} from './world/route'
 import {Input} from './player/input'
-import {closeFov,follow,frameNeighbour,westQuayView} from './player/camera'
+import {closeFov,follow,frameNeighbour,streetLens,westQuayView} from './player/camera'
 import {Journey} from './story/journey'
 import lines from './story/ferryman.vi.json'
 import {offline} from './offline/register'
@@ -82,7 +82,11 @@ function begin(){
   modal=kind;card.hidden=false;el('speaker').textContent=title;el('line').textContent=body;next.textContent=label;el('count').textContent=tag;talk.hidden=true;next.focus()
  }
  const close=()=>{modal='';card.hidden=true;next.blur()}
- const dialogue=()=>show('story','Bác lái đò',lines[page],page===lines.length-1?'Cảm ơn bác':'Nghe tiếp →','BẾN SÔNG  ·  '+(page+1)+' / '+lines.length)
+ let pageShown=0
+ const dialogue=()=>{
+  pageShown=performance.now()
+  show('story','Bác lái đò',lines[page],page===lines.length-1?'Cảm ơn bác':'Nghe tiếp →','BẾN SÔNG  ·  '+(page+1)+' / '+lines.length)
+ }
  function advance(){
   if(modal==='story'&&page<lines.length-1){page++;dialogue();return}
   if(modal==='story')journey.listen()
@@ -131,6 +135,7 @@ function begin(){
   if(key==='Escape')close()
   if(key==='KeyV')toggle()
   if(key==='KeyE'){
+   if(modal==='story'&&performance.now()-pageShown<250)return
    if(modal==='story'||modal==='chat')next.click()
    else interact()
   }
@@ -218,6 +223,7 @@ function begin(){
   if(key==='Digit3')place(32.88,8.28,258)
   if(key==='Digit4')place(32.95,1.55,258)
   if(key==='Digit5')place(14.25,7.21,33,123)
+  if(key==='Digit6')place(35.14,20.74,0)
   if(key==='KeyJ')junction=(junction+1)%9
   if(junction>=0&&(key==='KeyJ'||key==='KeyK')){
    const x=[streets.chau,streets.le,streets.hoang][junction%3]
@@ -238,7 +244,10 @@ function begin(){
   const side=p.x<23?1:-1
   const threshold=side===1?deckEdges[0]:deckEdges[1]
   const atEastShrine=nearEastShrine(p.x,p.z)
-  if(now-lastApproachInput>800 || input.yaw!==approachYaw || (!nearGate && !atEastShrine) || (side!==crossingDirection && side!==1) || modal || (!input.forward && !input.strafeLeft && moving)){sideApproach=0;approachPresses=0}
+  // The west landing sequence must survive a pause for a look or a photo.
+  // A turn, another movement or leaving the landing still cancels it.
+  const expired=side===1?now-lastApproachInput>800:p.x>deckEdges[1]+2.5
+  if(expired || input.yaw!==approachYaw || (!nearGate && !atEastShrine) || (side!==crossingDirection && side!==1) || modal || (!input.forward && !input.strafeLeft && moving)){sideApproach=0;approachPresses=0}
   if(!sideApproach || input.strafeLeft || input.strafingRight)forwardPresses=0
   if(input.strafingRight){sideApproach=0;approachPresses=0}
   if(input.strafeLeft && input.tapped && !input.forward){
@@ -263,9 +272,8 @@ function begin(){
   if(moving && (directionX||directionZ))player.group.rotation.y=Math.atan2(-directionX,-directionZ)
   npc.group.rotation.z=Math.sin(time*1.2)*.012
   shadow.position.set(p.x,p.y+.025,p.z)
-  // A short return greeting or message should not take over the view.
   const inDialogue=modal==='story'
-  const speaker=nearby && nearby!=='boat' && (modal==='choice'||modal==='chat')?neighbours[nearby]:null
+  const speaker=(modal==='choice'||modal==='chat')?nearby:undefined
   // Frame the guided turn even when the player turns by strafing with a
   // fixed view across the canal. A manual look immediately returns control.
   if(journey.stage==='guided' && p.z>=15)reachedPortal=true
@@ -279,7 +287,7 @@ function begin(){
   const sightline=atTurn && previousLook===input.yaw ?
    revealYaw + Math.atan2(26-p.x, 16-p.z) : 0
   const viewYaw=input.yaw+sightline*(1-T.MathUtils.smoothstep(p.z,13,15))
-  const yaw=speaker?Math.atan2(p.x-speaker[0],p.z-speaker[1]):inDialogue?Math.atan2(p.x-npc.group.position.x,p.z-npc.group.position.z):viewYaw
+  const yaw=inDialogue?Math.atan2(p.x-npc.group.position.x,p.z-npc.group.position.z):viewYaw
   const pitch=inDialogue?(first?.53:.57):input.pitch
   const deck=onBridgeDeck(p.x,p.z)
   const covered=bridgeView(p.x,p.z)
@@ -300,27 +308,52 @@ function begin(){
   const plantersYaw=Math.PI+Math.atan2(32.9-p.x,5.4-p.z)
   const delta=Math.atan2(Math.sin(plantersYaw-yaw),Math.cos(plantersYaw-yaw))
   const streetView=!inDialogue && !atTurn
-  const eyeDistance=follow(camera,p,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:speaker?1.6:0,covered||streetView,turn,panorama)
-  if(speaker)camera.lookAt(speaker[0],first?1.21:.66,speaker[1])
-  if(panorama>0){
+  // Lean away from the L-shaped screen only during the guided glimpse.
+  // Moving the eye never changes the player's collision or control bearing.
+  const lean=first&&atTurn&&previousLook===input.yaw?
+   T.MathUtils.smoothstep(p.z,2,4.5)*(1-T.MathUtils.smoothstep(p.z,5,7.4)):0
+  const eyeBase=lean?p.clone():p
+  if(lean){
+   eyeBase.x-=Math.max(0,p.x-19.12)*lean
+   eyeBase.z-=Math.max(0,p.z-2.9)*.48*lean
+  }
+  const eyeDistance=speaker?0:follow(camera,eyeBase,yaw+.45*firstTurn*delta,pitch,first,world.cameraBounds,inDialogue?1.65:0,covered||streetView,turn,panorama)
+  // A close-up in the actual scene keeps the speaker above the card.
+  // At the dock keep the selected bearing, even when the boat is behind us.
+  if(speaker){
+   const boat=npc.group.position
+   const [x,z]=speaker==='boat'?[boat.x,boat.z]:neighbours[speaker]
+   const y=speaker==='boat'?boat.y:0
+   const angle=speaker==='boat'?input.yaw:Math.PI-.28
+   camera.position.set(x+Math.sin(angle)*3,y+1.7,z+Math.cos(angle)*3)
+   camera.lookAt(x,y+(camera.aspect<.8?1.16:.91),z)
+  }else if(panorama>0){
    const eye=camera.position
    const nearEdge=Math.atan2(19.1-eye.x,16.9-eye.z)
    const farEdge=Math.atan2(34-eye.x,16.9-eye.z)
    const bearing=(nearEdge+farEdge)/2
    const view=new T.Vector3()
    camera.getWorldDirection(view)
-   view.lerp(new T.Vector3(Math.sin(bearing),.035,Math.cos(bearing)),panorama)
+   view.lerp(new T.Vector3(Math.sin(bearing),first?.035:-.27,Math.cos(bearing)),panorama)
    camera.lookAt(view.add(eye))
   }
   const bankView=first&&westQuayView(p)?T.MathUtils.smoothstep(-Math.sin(yaw),.55,.95)*T.MathUtils.smoothstep(p.x,31.55,32.65):0
-  const fov=atTurn && previousLook===input.yaw?78+14*panorama+12*firstTurn:!first&&(covered||streetView)?closeFov(eyeDistance):62+16*bankView
+  let fov=62+16*bankView
+  if(speaker)fov=46
+  else if(atTurn && previousLook===input.yaw){
+   // A fixed vertical FOV crops the planters and bridge ends on portrait phones.
+   const halfWidth=T.MathUtils.lerp(first?.93:1.15,first?.75:.85,panorama)
+   fov=Math.max(78+14*panorama+12*firstTurn,T.MathUtils.radToDeg(2*Math.atan(halfWidth/camera.aspect)))
+  }else if(!first&&(covered||streetView))fov=closeFov(eyeDistance)
+  else if(first&&streetView&&!covered&&!bankView)fov=streetLens(camera,world.blockers)
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   // Shift stance along local depth only when the two feet overlap in profile.
   const sideView=Math.sin(player.group.rotation.y-Math.atan2(camera.position.x-p.x,camera.position.z-p.z))
   const stride=moving?Math.sin(time*9)*.38:.22*sideView**4
   player.legs.forEach((leg,i)=>leg.rotation.x=i===0?stride:-stride)
   player.group.visible=!first && eyeDistance>.95
-  cameraMarker.hidden=first||inDialogue||player.group.visible
+  shadow.visible=!speaker
+  cameraMarker.hidden=first||inDialogue||!!speaker||player.group.visible
   const near=Math.hypot(p.x-route.ferryman[0],p.z-route.ferryman[1])<2.55
   const atBridge=deck && p.x>=deckEdges[0]+1.85 && p.x<=deckEdges[1]-1.85
   if(!modal&&atBridge&&journey.arrive())show('end','Đã đến Chùa Cầu','Anh có thể qua cầu sang Nguyễn Thị Minh Khai, men theo bờ kênh và trở về bằng cầu nhỏ.','Dạo thêm một lúc','NHẬT KÝ LỮ HÀNH')
@@ -344,8 +377,8 @@ function begin(){
   if(arrived&&!visitedWest){
    // Keep the chosen direction across pauses and V, until the walker
    // actually reverses on the deck or leaves by the eastern ramp.
-   if(deck&&Math.abs(alongBridge)>.001)turnedBack=alongBridge<0
-   else if(p.x<deckEdges[0])turnedBack=true
+   if(p.y>0&&Math.abs(alongBridge)>.001)turnedBack=alongBridge<0
+   else if(p.y===0&&p.x<deckEdges[0])turnedBack=true
   }
   const returning=visitedWest||turnedBack
   const free=visits.step==='done'||(backAtDock&&visits.step==='idle')
@@ -357,7 +390,7 @@ function begin(){
    const [x,z]=neighbours[name]
    // Both stalls face the street (-Z). Do not offer a conversation
    // from the alley behind the counter or through a solid wall.
-   return p.z<=z+1 && Math.hypot(p.x-x,p.z-z)<5 && world.clearSight(p,x,z)
+   return p.z<=z && Math.hypot(p.x-x,p.z-z)<5 && world.clearSight(p,x,z)
   }
   const target=near?'boat':within('seller')?'seller':within('maker')?'maker':undefined
   const atGoal=!!goal&&target===goal
@@ -401,7 +434,7 @@ function begin(){
   camera.updateMatrixWorld()
   arrow.hidden=!guiding||(!guidance.dx&&!guidance.dz)
   compass.update(camera,player.group,guidance,bearing,arrow,tipBox,atTurn,turn,place.includes('·'))
-  world.updateVisibility(camera,p,first)
+  world.updateVisibility(camera,p,first||!!speaker)
   if(qa)qa.dataset.progress=[journey.stage,visitedWest?'west':'east',visits.step].join('/')
   animateRiver(time);renderer.render(scene,camera);requestAnimationFrame(frame)
  }

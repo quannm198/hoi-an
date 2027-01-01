@@ -43,8 +43,9 @@ export function navigatorFor(bounds:Obstacles){
  }
  let previous:{x:number,z:number,yaw:number,stage:Stage,west:boolean,target?:Destination,message:string,key:number,dx:number,dz:number}|undefined
  return (x:number,z:number,yaw:number,stage:Stage,west:boolean,target?:Destination)=>{
-  if(previous && previous.target===target && previous.stage===stage && previous.west===west && previous.yaw===yaw &&
-    Math.hypot(x-previous.x,z-previous.z)<.08)return previous
+  const sameRoute=previous && previous.target===target && previous.stage===stage && previous.west===west && previous.yaw===yaw
+  const moved=previous?Math.hypot(x-previous.x,z-previous.z):Infinity
+  if(previous && sameRoute && moved<.08)return previous
   const returning=stage==='arrived' && west
   const boat=target?target==='boat':stage==='exploring'||returning
   const deck=onBridgeDeck(x,z)
@@ -83,6 +84,8 @@ export function navigatorFor(bounds:Obstacles){
    }
    if(wharf)cost=Math.hypot(p.x-1,p.z+.8)
    cost-=progress*.3
+   // Keep the current chord through grid rounding, never through a blocked step.
+   if(sameRoute&&moved<.65&&previous?.key===i)cost-=.18
    if(cost<best){best=cost;key=i;stepX=p.x-x;stepZ=p.z-z}
   }
   previous={x,z,yaw,stage,west,target,message,key,dx:stepX,dz:stepZ}

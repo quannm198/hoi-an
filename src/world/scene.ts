@@ -476,6 +476,10 @@ export function buildWorld(scene:T.Scene){
      for(const dx of [-.24,.24])lantern(stall+dx,1.99,z,0xd43118)
    }
    obstacle(stall,z,.57,.42,role==='seller'?.95:2.48)
+   // A counter blocks a handoff even when the two faces can see over it.
+   const counter=blockers.at(-1)!.clone()
+   counter.max.y=2.48
+   streetWalls.push(counter)
    softBounds.add(blockers.at(-1)!)
    foreground.push(parts.slice(start))
    const actorStart=parts.length

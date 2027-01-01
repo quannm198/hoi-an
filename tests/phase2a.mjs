@@ -66,7 +66,14 @@ try{
    await shot('boat-prompt')
   }
   await chat(boat)
-  for(let i=0;i<3;i++)await key()
+  const finishStory=async()=>{
+   for(let i=1;i<=3;i++){
+    assert.ok((await read('count')).includes(i+' / 3'))
+    await page.clock.runFor(300)
+    await key()
+   }
+  }
+  await finishStory()
   assert.equal(await step(),'guided/east/idle')
   await z(2)
   const shortcut=branch==='shortcut'
@@ -160,7 +167,7 @@ try{
    await chat(boat)
    for(let i=0;i<4;i++)await key()
    assert.equal(await step(),shortcut?'arrived/east/news':'arrived/west/news')
-   await press('other');for(let i=0;i<3;i++)await key()
+   await press('other');await finishStory()
    await chat(boat);await press('next');await key();await chat(boat)
    assert.match(await read('line'),/báo tin/)
    assert.match(await step(),/done$/)

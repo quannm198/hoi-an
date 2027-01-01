@@ -14,12 +14,37 @@ const server=await createServer({server:{host:'127.0.0.1',port:4326,strictPort:t
     player.group.rotation.y=input.yaw
     journey.stage=stage
     visits.step=step
-    turnedBack=visitedWest=backAtDock=offered=false
+    turnedBack=visitedWest=backAtDock=offered=framedTurn=reachedPortal=false
     slide=0
    }
    window.facePoint=(x,y,z)=>{
     const v=new T.Vector3(x,y,z).project(camera)
     return [(v.x+1)*innerWidth/2,(1-v.y)*innerHeight/2]
+   }
+   const firstSurface=ray=>ray.intersectObjects(scene.children).find(h=>h.object.visible&&h.object.parent.visible&&h.object.material.opacity>.9)
+   window.paving=()=>{
+    const ray=new T.Raycaster()
+    ray.setFromCamera({x:0,y:-.85},camera)
+    const hit=firstSurface(ray)
+    return hit?.point.y
+   }
+   window.landmarks=()=>{
+    const seen=(x,y,z,minZ)=>{
+     const point=new T.Vector3(x,y,z)
+     const projected=point.clone().project(camera)
+     if(Math.abs(projected.x)>.99||Math.abs(projected.y)>.98||projected.z>1)return false
+     const ray=new T.Raycaster(camera.position,point.sub(camera.position).normalize(),0,25)
+     const hit=firstSurface(ray)
+     return !!hit&&(minZ?hit.point.z>=minZ&&hit.point.z<19.3&&hit.point.y>2.7:hit.point.x>30&&hit.point.x<32)
+    }
+    return {roof:[20.5,23,26,29,32.8].map(x=>seen(x,3.6,16.55,14.6)),pots:[3.8,5.4,7,8.6,10.2].filter(z=>seen(31.02,.55,z,0)).length}
+   }
+   window.visibleFace=(x,y,z)=>{
+    const eye=new T.Vector3(x,y,z)
+    const line=eye.clone().sub(camera.position)
+    const ray=new T.Raycaster(camera.position,line.normalize(),0,camera.position.distanceTo(eye)+.1)
+    const hit=firstSurface(ray)
+    return hit?hit.point.distanceTo(eye):null
    }
    input.enabled=true`)
  }
@@ -51,6 +76,13 @@ try{
   await page.screenshot({path:dir+'/'+name+'.jpg',quality:91})
   return info
  }
+ const checkFace=async(name,x,y,z)=>{
+  const [sx,sy,hit]=await page.evaluate(([x,y,z])=>[...window.facePoint(x,y,z),window.visibleFace(x,y,z)],[x,y,z])
+  const card=await page.locator('#card').boundingBox()
+  const width=page.viewportSize().width
+  check(card&&sx>40&&sx<width-40&&sy>65&&sy<card.y-30&&hit!==null&&hit<.32,
+   name+' speaker hidden '+JSON.stringify({sx,sy,hit,card}))
+ }
  await pose(-12.2,10.5)
  await page.keyboard.down('s');await page.keyboard.down('d')
  for(const i of [1,2,3,4,5,6]){
@@ -62,6 +94,8 @@ try{
  await page.keyboard.up('s');await page.keyboard.up('d')
  for(const [name,x,z,h,who] of [
   ['seller-back',5.86,5.72,33,''],['seller-corner',5.4,6.41,33,''],
+  ['behind-seller',7.1,4.48,33,''],['through-counter',4,3.53,180,''],
+  ['behind-maker',7.25,19.34,33,''],['through-lamp',4.6,18.9,90,''],
   ['seller',7.09,1.11,33,'bán chè'],['maker-1',8.22,14.69,33,'thợ đèn'],
   ['maker-2',8.70,15.80,33,'thợ đèn'],['maker-3',10.10,17.25,33,'thợ đèn'],
   ['wall',4,8.9,180,''],['maker-front',6.65,14.9,0,'thợ đèn']
@@ -77,9 +111,53 @@ try{
     check(box && (x<box.x||x>box.x+box.width||y<box.y||y>box.y+box.height),'button overlaps artisan')
    }
    if(!who){await key('e');check(await page.locator('#card').isHidden(),'interaction behind stall');await key('Escape')}
+   if(who){
+    await key('e')
+    const seller=name==='seller'
+    await checkFace(name+view,6.05,1.60,seller?3.8:19.05)
+    if(name==='maker-1'||seller)await shot(name+'-chat-'+view)
+    await key('Escape')
+   }
    await key('v')
   }
  }
+ for(const width of [960,390]){
+  if(width===390){
+   await page.setViewportSize({width,height:844})
+   await page.locator('#stage canvas[width="390"]').waitFor({timeout:3000})
+   await tick(64)
+  }
+  for(const [name,x,z] of [['early',18,2],['near-wall',20.35,4.32],['by-wall',19.44,4.87],['full',18.8,8.9]]){
+   await pose(x,z,33,'guided')
+   const bearing=async()=> (await read('qa-position')).match(/Camera (\d+)/)[1]
+   const before=await bearing()
+   for(const view of [3,1]){
+    const state=await shot((width===390?'phone-':'')+name+'-'+view)
+    const {roof,pots}=await page.evaluate(()=>window.landmarks())
+    console.log('view',name,view,roof,pots)
+    check(name==='full'?roof[0]&&roof.at(-1):roof.some(Boolean)&&!roof.every(Boolean)&&pots>=2,
+     'landmarks '+state+' '+JSON.stringify({roof,pots}))
+    if(view===3&&name==='full'){
+     const [foot,head]=await page.evaluate(([x,z])=>[window.facePoint(x,.02,z),window.facePoint(x,1.75,z)],[x,z])
+     const qa=await page.locator('#qa-position').boundingBox()
+     const tip=await page.locator('#tip').boundingBox()
+     check(foot[1]<tip.y&& (qa.y+qa.height<head[1]||qa.y>foot[1]||qa.x+qa.width<foot[0]-25),'avatar covered by HUD at '+width)
+    }
+    await key('v')
+   }
+   check(await bearing()===before,'bearing drift '+name)
+  }
+ }
+ await page.setViewportSize({width:960,height:600})
+ await page.locator('#stage canvas[width="960"]').waitFor({timeout:3000})
+ await key('v')
+ for(const [name,x,z,h] of [['tran',-33,19.4,0],['le-loi',-12.2,9.06,180],['west',36.1,15.11,180]]){
+  await pose(x,z,h,'arrived')
+  const floor=await page.evaluate(()=>window.paving())
+  const info=await shot('facade-'+name)
+  check(floor<.1&&info.includes('Camera '+h+'°'),'no paving at '+name+' '+floor)
+ }
+ await key('v')
  await pose(8.76,11.61,33,'arrived')
  check((await shot('return-junction')).includes('Bạch Đằng'),'intermediate street')
  await pose(12.86,-.45,33)
@@ -89,6 +167,13 @@ try{
  await pose(2.44,.02,33,'arrived','news')
  await key('e')
  check(/Camera 33°/.test(await shot('report')),'camera turns for report')
+ await checkFace('boat',1.65,.81,-5.1)
+ await key('Escape')
+ check(/Camera 33°/.test(await read('qa-position')),'report changed heading')
+ await pose(2,0)
+ await key('e')
+ await key('e');await key('e')
+ check((await read('count')).includes('1 / 3'),'rapid E skipped the opening page')
  await key('Escape')
  await pose(2,0,33,'guided')
  check((await shot('guided')).includes('cầu nhỏ'),'riverside cue')
@@ -100,6 +185,22 @@ try{
  await page.keyboard.down('a');await tick(250);await page.keyboard.up('a')
  check((await shot('resume')).includes('Minh Khai'),'resume crossing')
  await key('v')
+ // Reverse before reaching Minh Khai, walk down onto the stone ramp, then change course.
+ await pose(21.50,16.37,0,'arrived')
+ await page.keyboard.down('d');await tick(608);await page.keyboard.up('d')
+ check((await shot('east-ramp')).includes('Về bến'),'eastbound ramp')
+ await key('v')
+ await key('a')
+ check((await shot('east-ramp-turn')).includes('Minh Khai'),'westbound ramp after V')
+ await key('v')
+ await pose(35.14,20.74,0,'arrived')
+ for(let i=0;i<3;i++)await key('a')
+ await shot('west-a3')
+ await page.clock.fastForward(1200)
+ for(let i=0;i<8;i++)await key('w')
+ await shot('west-w8')
+ const [wx,wz,wy]=(await read('qa-position')).match(/-?\d+\.\d+/g).map(Number)
+ check(wx<33.32&&Math.abs(wz-17)<1.05&&wy===.19,'west A3 paused W8 '+wx+' '+wz+' '+wy)
  await page.setViewportSize({width:390,height:844})
  await pose(8.22,14.69,33,'arrived','tea')
  await tick(320)
@@ -110,6 +211,16 @@ try{
  check(street.y>=toolbar.y+toolbar.height,'street name intersects tools')
  await key('v')
  await shot('phone-maker-first')
+ await key('e')
+ await checkFace('phone',6.05,1.60,19.05)
+ await shot('phone-chat')
+ await key('Escape')
+ await page.setViewportSize({width:844,height:390})
+ await pose(7.5,2,33,'arrived')
+ await key('e')
+ await checkFace('landscape',6.05,1.60,3.8)
+ await shot('landscape-chat')
+ await key('Escape')
  assert.deepEqual(errors,[])
  console.log('PASS Le Loi, neighbours, dock, bridge reversal')
 }finally{await browser?.close();await server.close()}
