@@ -224,6 +224,7 @@ function begin(){
   if(key==='Digit4')place(32.95,1.55,258)
   if(key==='Digit5')place(14.25,7.21,33,123)
   if(key==='Digit6')place(35.14,20.74,0)
+  if(key==='Digit7')place(35.93,15.09,33)
   if(key==='KeyJ')junction=(junction+1)%9
   if(junction>=0&&(key==='KeyJ'||key==='KeyK')){
    const x=[streets.chau,streets.le,streets.hoang][junction%3]
@@ -246,12 +247,13 @@ function begin(){
   const atEastShrine=nearEastShrine(p.x,p.z)
   // The west landing sequence must survive a pause for a look or a photo.
   // A turn, another movement or leaving the landing still cancels it.
-  const expired=side===1?now-lastApproachInput>800:p.x>deckEdges[1]+2.5
+  const canStart=landingStart(p.x,p.z,side)
+  const expired=side===1?now-lastApproachInput>800:forwardPresses<2&&!canStart
   if(expired || input.yaw!==approachYaw || (!nearGate && !atEastShrine) || (side!==crossingDirection && side!==1) || modal || (!input.forward && !input.strafeLeft && moving)){sideApproach=0;approachPresses=0}
   if(!sideApproach || input.strafeLeft || input.strafingRight)forwardPresses=0
   if(input.strafingRight){sideApproach=0;approachPresses=0}
   if(input.strafeLeft && input.tapped && !input.forward){
-    approachPresses=landingStart(p.x,p.z,side)?approachPresses+1:0
+    approachPresses=canStart?approachPresses+1:0
     sideApproach=approachPresses>=3?side:0
   }
   if(input.strafeLeft || input.forward){lastApproachInput=now;approachYaw=input.yaw}
@@ -382,7 +384,8 @@ function begin(){
   }
   const returning=visitedWest||turnedBack
   const free=visits.step==='done'||(backAtDock&&visits.step==='idle')
-  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&(p.z<4.3||visitedWest&&!deck&&p.x>=31.55)
+  const eastExit=returning&&p.x<deckEdges[0]
+  const passingSeller=arrived&&!free&&!offered&&p.x>=4&&(eastExit||p.z<4.3||visitedWest&&!deck&&p.x>=31.55)
   const task=visits.step==='tea'?'maker':visits.step==='news'?'boat':passingSeller?'seller':undefined
   const destination=mainGuide?undefined:task
   const goal=destination??(!free&&(journey.stage==='exploring'||returning)?'boat':undefined)

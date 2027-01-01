@@ -4,6 +4,15 @@
 
 Khi có thay đổi, thêm dòng ngay lúc quyết định. Ghi ngày hoặc mã bản, chi tiết đã chọn, lý do, đánh đổi, bằng chứng và trạng thái. Nếu đổi ý, giữ dòng cũ và dẫn tới dòng thay thế.
 
+## 01/01/2027 · Phase 2A · Dốc tây và đường đến quầy chè
+
+- **Chủ dự án** yêu cầu A3 rồi W8 tại dốc tây cho cùng kết quả khi đi liền hoặc nghỉ 2 giây, W ngoài đường không bị kéo và chỉ dẫn qua cổng đông dẫn tới bà bán chè. Chỉ kiểm lại hai cách đi và một chuyến trọn việc. Các mục khác để 2B theo [brief](qa/codex-brief-hoian-after-7cd45751-20270101.md).
+- **Muse** ghi nhận [điểm lỗi](qa/qa-hoian-7cd457518d34cc8f.md) ở X35,92 Z20,07, khác điểm 6 X35,14 Z20,74. W từ X35,93 Z15,09 lên mép dốc ở Y0,07. Biên bản không ghi hướng phím của phép đo W.
+- **Codex chọn thử** dùng mép sân lát và ranh đường hiện có để nhận diện bước ngang vào cầu. Giữ ý định qua cầu khi đứng yên. Khi đi chéo dọc đường, thử trượt theo chân dốc thay vì bước lên mép đá. Hướng 33° cho W là suy luận từ độ dịch chuyển X−2,08 Z+3,20. Kiểm thêm hướng đi thẳng vào cầu để tránh chặn lối. Dùng điểm 7 trong chế độ đo riêng để lặp đúng phép thử đường phố.
+- **Codex chọn thử** đổi cả đích của kim và chữ ngay khi rời sàn về phía đông. Tránh nhắc qua cầu nhỏ ở bờ đông. Giữ quyền đổi ý đi Minh Khai, từ chối lời nhờ và các chặng sau khi nhận chè.
+- **Kết quả cục bộ · hoian-c431942ce9ad0db6** · Trước sửa, điểm 6 đã lên được sàn cả hai cách nhưng mốc lệch của Muse hụt cả hai. Loại bỏ hai ngưỡng X khác nhau để bắt đầu và duy trì bước vào cổng. Trên bản mới, cả [đi liền](qa/c431942c/west-w8-0.jpg) và [nghỉ 2 giây](qa/c431942c/west-w8-2000.jpg) đều lên sàn. Ở mốc lệch, thử chạm nhanh và giữ từng nhịp 112 ms, gồm [A3](qa/c431942c/offset-112-2000-a3.jpg) và [W8](qa/c431942c/offset-112-2000-w8.jpg). Sai số làm tròn ở chân dốc từng cho Y lớn hơn 0 rất nhỏ dù HUD ghi 0. Đã dùng cùng biên chân dốc cho va chạm và cao độ. W ở 33° từ [mốc 7](qa/c431942c/street-before.jpg) từng [leo mép](qa/c431942c/old-street.jpg), nay [đi dọc đường ở Y0](qa/c431942c/street-after.jpg). Vẫn chủ động đi thẳng lên cầu được.
+- **Kết quả chỉ đường** · So [dốc đông cũ](qa/c431942c/old-east-ramp.jpg) với [dốc mới](qa/c431942c/east-ramp.jpg) và lúc [đổi ý sang Minh Khai](qa/c431942c/east-ramp-turn.jpg). Theo các phím gợi ý từ [đường bên cổng đông](qa/c431942c/shortcut-east-exit.jpg) đến [bà bán chè](qa/c431942c/shortcut-seller-by-hud.jpg). Chờ [Muse kiểm độc lập](qa/handoff-hoian-c431942ce9ad0db6.md) và chủ dự án chốt 2A. Không đổi bố cục hoặc mỹ thuật.
+
 ## Phase 1 · hoian-c52962cff061c0ad
 
 Ghi hồi cứu từ mã và ảnh thử. [Brief](expansion-hoang-van-thu-20261224.md) quy định năm đường, ranh giới và khả năng đi vòng. Các chi tiết dưới đây là cách diễn giải tạm thời cho bản dựng thô, chưa duyệt.

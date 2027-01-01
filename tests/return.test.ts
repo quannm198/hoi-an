@@ -93,7 +93,7 @@ test('Phase 2A: follow the indicated keys from Muse stops to real NPCs, with or 
  const failures=[]
  for(const [target,tx,tz,starts] of [
    ['maker',6.05,19.05,[[6.69,1.35],[9.92,17.53],[12.78,19.47],[16.96,18.83],[15.65,3.95],[2,0]]],
-   ['seller',6.05,3.8,[[18.09,2.67],[13,1],[14,2.8],[34.89,16.98],[32.88,8.28]]],
+   ['seller',6.05,3.8,[[19.25,16.37],[18,17],[18.09,2.67],[13,1],[14,2.8],[34.89,16.98],[32.88,8.28]]],
    ['boat',1,-.8,[[7.5,17.5],[6,17.5]]]
  ] as const)for(const [x,z] of starts)for(const heading of [0,22,33,90,258]) {
   const yaw=Math.PI-heading*Math.PI/180

@@ -58,7 +58,7 @@ export function navigatorFor(bounds:Obstacles){
   const boatCue=target==='boat'?'Nhắn bác lái đò':returning?'Về bến gặp bác lái đò':'Gặp bác lái đò ở bến sông'
   const message=target==='maker'?'Mang chè tới thợ đèn · Trần Phú × Châu Thượng Văn':
    target==='seller'?(quay?'Men hàng chậu qua cầu nhỏ · Ghé bà bán chè':
-     x>18.5?'Qua cầu nhỏ · Ghé bà bán chè bên Bạch Đằng':'Ghé bà bán chè · Bạch Đằng × Châu Thượng Văn'):
+     x>20.7&&z<=3?'Qua cầu nhỏ · Ghé bà bán chè bên Bạch Đằng':'Ghé bà bán chè · Bạch Đằng × Châu Thượng Văn'):
    boat?(quay||(x>20.7&&z<=3)?'Qua cầu nhỏ · '+boatCue:
     deck?'Ra cổng đông · '+boatCue:
     z>4.3?'Ra Bạch Đằng · '+boatCue:

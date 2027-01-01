@@ -1,6 +1,7 @@
 export const route = {spawn:[21,2], heading:33.09, ferryman:[1,-0.8], cornerA:[18,2], revealB:[18.8,8.9], entrance:[20,17]} as const
 // Riverfront, east quay, covered bridge, mouth crossing, west quay.
-const ground = [[-35.8,16.3,-.45,19.95],[-12,20.4,-.45,4.5],[16.2,21.1,0,34],[20.7,31.9,1.3,2.7],[31.6,33.0,1.5,33],[4,20.5,15.9,19],[31.55,36.0,12.8,21.2],[31.55,46,14.75,19.25],[15.8,21.4,12.8,21.2]]
+const westLanding=[31.55,36,12.8,21.2], westStreet=[31.55,46,14.75,19.25]
+const ground = [[-35.8,16.3,-.45,19.95],[-12,20.4,-.45,4.5],[16.2,21.1,0,34],[20.7,31.9,1.3,2.7],[31.6,33.0,1.5,33],[4,20.5,15.9,19],westLanding,westStreet,[15.8,21.4,12.8,21.2]]
 export function walkable(x:number,z:number) {
   return floorHeight(x,z)>0 || ground.some(([l,r,n,s])=>x>=l && x<=r && z>=n && z<=s)
 }
@@ -11,13 +12,14 @@ const bridgeCenter = 17
 export const deckEdges = [19.64,33.32] as const
 const [eastEntrance,westEntrance]=deckEdges
 export const rampLength = .8
+const westFoot=westEntrance+rampLength
 export const deckHeight = .19
 export const deckHalfWidth = 1.702
 export function onBridgeDeck(x:number,z:number){
   return x>=eastEntrance && x<=westEntrance && Math.abs(z-bridgeCenter)<=deckHalfWidth
 }
 export function floorHeight(x:number,z:number){
-  if(Math.abs(z-bridgeCenter)>deckHalfWidth)return 0
+  if(x>=westFoot || Math.abs(z-bridgeCenter)>deckHalfWidth)return 0
   const outside=Math.max(deckEdges[0]-x,x-deckEdges[1],0)
   return deckHeight*Math.max(0,1-outside/rampLength)
 }
@@ -30,9 +32,9 @@ export function nearEastShrine(x:number,z:number) {
 // A3 may start an assisted entry at the approach, but strafing along the
 // surrounding streets must not arm a later forward step.
 export function landingStart(x:number,z:number,side:number) {
-  if(side===1 && nearEastShrine(x,z))return true
-  const outside=side===1?eastEntrance-x:x-westEntrance
-  return outside>=0 && outside<=2.3 && Math.abs(z-bridgeCenter)<(side===1?2:4.4)
+  if(side===1)return nearEastShrine(x,z) || (x<=eastEntrance && eastEntrance-x<=2.3 && Math.abs(z-bridgeCenter)<2)
+  return x>=westEntrance && x<=westLanding[1] && z>=westLanding[2] && z<=westLanding[3]
+    && (z<westStreet[2] || z>westStreet[3])
 }
 
 // Only centre movement when the player is actually walking toward a portal.
@@ -76,6 +78,10 @@ export function travel(x:number,z:number,dx:number,dz:number,obstacles:readonly 
     }
   }else if(onDeck || assistedEntry || (onRamp && dx*inward>speed*.75)){
     dz=bridgeApproach(x,z,dx,dz)
+  }
+  // A shallow diagonal along the street slides past the foot of the west ramp.
+  if(!assistedEntry && x>=westFoot && x+dx<westFoot && -dx<speed*.75 && Math.abs(gap-dz)<=deckHalfWidth){
+    dx=westFoot-x
   }
   const radius=.40
   const clear=(px:number,pz:number)=>walkable(px,pz)&&!obstacles.some(({min,max})=>{

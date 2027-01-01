@@ -71,20 +71,32 @@ try{
  assert.ok(z<5.7&&x>=14.24,JSON.stringify({x,z}))
  console.log('wall after 30',x,z)
  await shot('wall-after')
- await press('6')
- assert.deepEqual(await position(),[35.14,20.74,0])
- await press('v');await shot('west-eye');await press('v')
- for(let i=0;i<3;i++)await press('a')
- await shot('west-a3')
- await page.clock.fastForward(1200)
- for(let i=0;i<8;i++){
-  await press('w')
-  if(i===0)assert.equal((await position())[2],0)
+ for(const pause of [0,2000]){
+  await press('6')
+  assert.deepEqual(await position(),[35.14,20.74,0])
+  assert.match(await coords(),/Phím 0°/)
+  if(!pause){await press('v');await shot('west-eye');await press('v')}
+  await shot('west-start-'+pause)
+  for(let i=0;i<3;i++)await press('a')
+  await shot('west-a3-'+pause)
+  if(pause)await page.clock.fastForward(pause)
+  for(let i=0;i<8;i++){
+   await press('w')
+   if(i===0)assert.equal((await position())[2],0)
+  }
+  const [wx,wz,wy]=await position()
+  await shot('west-w8-'+pause)
+  assert.ok(wx<33.32&&wy===.19&&Math.abs(wz-17)<1.05,await coords())
+  console.log('west A3',pause,'W8',wx,wz,wy)
  }
- const [wx,wz,wy]=await position()
- await shot('west-w8')
- assert.ok(wx<33.32&&wy===.19&&Math.abs(wz-17)<1.05,await coords())
- console.log('west A3 pause W8',wx,wz,wy)
+ await press('7')
+ assert.deepEqual(await position(),[35.93,15.09,0])
+ assert.match(await coords(),/Phím 33°/)
+ await shot('street-before')
+ await walk('w',1024)
+ const [streetX,streetZ,streetY]=await position()
+ await shot('street-after')
+ assert.ok(streetX>=34.12&&streetZ>18.15&&streetY===0,await coords())
  let count=0
  for(const street of ['Bạch Đằng','Nguyễn Thái Học','Trần Phú']){
   for(const cross of ['Châu Thượng Văn','Lê Lợi','Hoàng Văn Thụ']){

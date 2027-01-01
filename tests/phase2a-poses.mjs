@@ -188,19 +188,30 @@ try{
  // Reverse before reaching Minh Khai, walk down onto the stone ramp, then change course.
  await pose(21.50,16.37,0,'arrived')
  await page.keyboard.down('d');await tick(608);await page.keyboard.up('d')
- check((await shot('east-ramp')).includes('Về bến'),'eastbound ramp')
+ const eastHint=await shot('east-ramp')
+ check(eastHint.includes('bà bán chè')&&!/cầu nhỏ|Về bến/.test(eastHint),'eastbound ramp')
  await key('v')
  await key('a')
  check((await shot('east-ramp-turn')).includes('Minh Khai'),'westbound ramp after V')
  await key('v')
- await pose(35.14,20.74,0,'arrived')
- for(let i=0;i<3;i++)await key('a')
- await shot('west-a3')
- await page.clock.fastForward(1200)
- for(let i=0;i<8;i++)await key('w')
- await shot('west-w8')
- const [wx,wz,wy]=(await read('qa-position')).match(/-?\d+\.\d+/g).map(Number)
- check(wx<33.32&&Math.abs(wz-17)<1.05&&wy===.19,'west A3 paused W8 '+wx+' '+wz+' '+wy)
+ // Reproduce Muse's offset with both short taps and presses spanning several frames.
+ for(const hold of [0,112]){
+  const press=async k=>{
+   if(!hold)return key(k)
+   await page.keyboard.down(k);await tick(hold);await page.keyboard.up(k);await tick(16)
+  }
+  for(const pause of [0,2000]){
+   const name='offset-'+hold+'-'+pause
+   await pose(35.92,20.07,33,'arrived')
+   for(let i=0;i<3;i++)await press('a')
+   await shot(name+'-a3')
+   if(pause)await tick(pause)
+   for(let i=0;i<8;i++)await press('w')
+   await shot(name+'-w8')
+   const [wx,wz,wy]=(await read('qa-position')).match(/-?\d+\.\d+/g).map(Number)
+   check(wx<33.32&&Math.abs(wz-17)<1.05&&wy===.19,name+' W8 '+wx+' '+wz+' '+wy)
+  }
+ }
  await page.setViewportSize({width:390,height:844})
  await pose(8.22,14.69,33,'arrived','tea')
  await tick(320)

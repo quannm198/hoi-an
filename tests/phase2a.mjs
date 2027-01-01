@@ -82,8 +82,15 @@ try{
   }else{await x(18);await z(17)}
   await x(21.64)
   assert.equal(await read('speaker'),'Đã đến Chùa Cầu');await press('next')
-  if(shortcut){await x(18);await z(2)}
-  else{
+  if(shortcut){
+   await x(18)
+   await shot('east-exit')
+   assert.match(await read('hint'),/bà bán chè/)
+   assert.doesNotMatch(await read('hint'),/cầu nhỏ|Về bến/)
+   await followHUD(seller)
+   await shot('seller-by-hud')
+   await z(2)
+  }else{
    await x(34.6)
    assert.match(await read('hint'),/hàng chậu.*cầu nhỏ.*bà bán chè/)
    assert.ok(await arrow.isVisible())

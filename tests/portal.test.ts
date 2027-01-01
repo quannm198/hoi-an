@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Scene,Raycaster,Vector3} from 'three'
 import {buildWorld} from '../src/world/scene.ts'
-import {travel,enterLanding,nearEastShrine,landingStart} from '../src/world/route.ts'
+import {travel,enterLanding,nearEastShrine,landingStart,floorHeight} from '../src/world/route.ts'
 
 test('west rail pocket and both offset landings use the rendered world colliders',()=>{
   const ink={fillRect(){},strokeRect(){},fillText(){}}
@@ -46,6 +46,28 @@ test('west rail pocket and both offset landings use the rendered world colliders
     for(let i=0;i<8;i++)p=enterLanding(p.x,p.z,1.65,1,blockers)
     assert.ok(p.x>20.64 && Math.abs(p.z-17)<1.1,JSON.stringify({x,z,p}))
   }
+})
+
+test('west side entry starts on the paved approach, never on the through street',()=>{
+  for(const [x,z] of [[35.14,20.74],[35.92,20.07],[35.97,20.71]])assert.ok(landingStart(x,z,-1),JSON.stringify({x,z}))
+  for(const x of [34.7,35.5,35.93,36.77])for(const z of [15.09,17,19.2]){
+    assert.ok(!landingStart(x,z,-1),JSON.stringify({x,z}))
+  }
+})
+
+test('W along the street at 33 degrees slides past the west ramp, deliberate entry stays open',()=>{
+  const ink={fillRect(){},strokeRect(){},fillText(){}}
+  globalThis.document={createElement:()=>({getContext:()=>ink})}
+  const {blockers}=buildWorld(new Scene())
+  let p={x:35.93,z:15.09}
+  for(let i=0;i<64;i++){
+    p=travel(p.x,p.z,-2.08/64,3.20/64,blockers,-1)
+    assert.ok(p.x>=34.12,JSON.stringify(p))
+    assert.equal(floorHeight(p.x,p.z),0)
+  }
+  assert.ok(Math.abs(p.z-18.29)<.01,JSON.stringify(p))
+  for(let i=0;i<22;i++)p=travel(p.x,p.z,-.06,0,blockers,-1)
+  assert.ok(p.x<33.32,JSON.stringify(p))
 })
 
 test('street movement keeps its requested direction outside both ramps',()=>{
