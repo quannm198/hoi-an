@@ -1,5 +1,20 @@
 # Trạng thái dự án Hội An
 
+## 01/01/2027 · Đã gửi Muse kiểm lại 5 lượt Phase 2A trên hoian-7cd457518d34cc8f
+
+**Chờ biên bản độc lập. Chưa chốt 2A, chưa mở 2B.** [Chơi trên máy](http://localhost:4196/?qa=1) · [Mã nguồn aeea041](https://github.com/quannm198/hoi-an/commit/aeea0416cdeef234ea34c4fd0ce7c30724144d80) · [Phiếu Muse](docs/qa/handoff-hoian-7cd457518d34cc8f.md) · [Nhật ký](docs/design-log.md) · [Ảnh kiểm cục bộ](docs/qa/7cd45751/)
+
+Muse đã hoàn thành cả năm chuỗi nhiệm vụ trên [bản dd726808](docs/qa/qa-hoian-dd726808e0217b0a.md), không tải lại hoặc phục hồi. [Brief sau đợt đó](docs/qa/codex-brief-hoian-after-dd726808-20261231.md) còn những lỗi sau, đã sửa và kiểm cục bộ trong bản mới.
+
+- **NPC** · Chặn E và Ghé khi tường hoặc quầy chắn lối, kể cả phía sau và góc bên quầy. So [trước](docs/qa/7cd45751/through-counter-before.jpg) và [sau](docs/qa/7cd45751/through-counter-1.jpg). Khi giao, báo và nhắn, dùng cận cảnh người thật trong cảnh 3D. Đã kiểm [bà](docs/qa/7cd45751/seller-chat-1.jpg), [thợ](docs/qa/7cd45751/maker-1-chat-3.jpg), [bác](docs/qa/7cd45751/report.jpg) và hỏi lại ngay sau giao.
+- **Camera** · Ở X20,35 Z4,32 và X19,44 Z4,87, [tường che góc 1](docs/qa/7cd45751/near-wall-before.jpg) đã nhường chỗ cho [mái hé và chậu](docs/qa/7cd45751/near-wall-1.jpg). X18,8 Z8,9 thấy đủ hai đầu cầu ở [góc 1](docs/qa/7cd45751/full-1.jpg) và [góc 3 có cả chân](docs/qa/7cd45751/full-3.jpg), gồm [màn dọc mô phỏng](docs/qa/7cd45751/phone-full-3.jpg). Góc 1 sát mặt tiền nới tầm nhìn để thấy đường. Chưa tái hiện được trôi 8° khi đứng yên đổi V hai lần. Muse cần so ảnh và hướng trước/sau ở cùng vị trí.
+- **HUD và E** · [Quay về](docs/qa/7cd45751/east-ramp.jpg) rồi [đổi ý trên dốc đông](docs/qa/7cd45751/east-ramp-turn.jpg) cập nhật đích trước khi trở lên sàn. Giảm đổi phím liên tục trong ngõ. E không lướt qua trang bác vừa mở trong 250 ms đầu. Kiểm chuyển từng trang, Esc và các lựa chọn nhiệm vụ.
+- **Cổng tây** · Đã tái hiện [mất chuỗi](docs/qa/7cd45751/west-w8-before.jpg) khi dừng 1,2 giây [sau A3](docs/qa/7cd45751/west-a3.jpg). Từ X35,14 Z20,74 hướng 0°, sau W8 tới [X31,33 Z17,12 Y0,19](docs/qa/7cd45751/west-w8.jpg). Lượt không dừng cũng lên sàn. W ngoài đường tại X36,77 Z15,09 không tự kéo lên cầu. P rồi 6 đặt đúng mốc dốc tây để đo riêng. J/K chỉ đặt ở giao lộ.
+
+**Kiểm cục bộ** · Build đạt, 48/48 kiểm thử đơn vị và 8/8 bài Playwright trên Edge đạt. Đã chạy năm nhánh tự động, đi về, kiểm 36 góc giao lộ, 840 vị trí biển, ba nút Bạch Đằng, Lê Lợi, 258°, hai mốc 303° sau A10, A3/W8 hai đầu, offline và cảm ứng mô phỏng. Chưa thử điện thoại thật. Vite còn cảnh báo gói JS 576,47 kB trước nén.
+
+**Bàn giao** · Đã làm mới bộ nhớ offline trước chuyến, xác minh màn đầu trong ứng dụng đúng mã và sẵn sàng chơi offline. Đã gửi Muse phiếu trong cuộc trò chuyện, yêu cầu chơi đủ năm lượt trong cùng tab, không tải lại, không phục hồi, chỉ đo riêng sau đó và lưu bằng chứng trên GitHub. Dừng sau khi cập nhật trạng thái, không đặt hẹn.
+
 ## 31/12/2026 · Đã gửi Muse kiểm lại đủ năm lượt Phase 2A
 
 **Bản đang kiểm `hoian-dd726808e0217b0a` · Chờ biên bản độc lập. Chưa chốt 2A, chưa mở 2B.** [Chơi trong ứng dụng](http://localhost:4196/?qa=1) · [Mã nguồn 2bd370a](https://github.com/quannm198/hoi-an/commit/2bd370ae86b746920a25aaa1fcd194ea038af8ca) · [Brief trước](docs/qa/codex-brief-hoian-after-d738b94c-20261231.md) · [Phiếu mới](docs/qa/handoff-hoian-dd726808e0217b0a.md) · [Nhật ký thiết kế](docs/design-log.md)
