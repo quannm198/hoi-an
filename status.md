@@ -1,5 +1,20 @@
 # Trạng thái dự án Hội An
 
+## 01/01/2027 · Đã gửi Muse kiểm hai điều kiện chốt 2A · hoian-c431942ce9ad0db6
+
+**Chờ QA độc lập và anh duyệt. Chưa chốt 2A, chưa mở 2B.** [Chơi trên máy](http://localhost:4196/?qa=1) · [Mã nguồn 9ef1156](https://github.com/quannm198/hoi-an/commit/9ef1156cc720b27f4a9db010ad50b083589e472c) · [Phiếu Muse](docs/qa/handoff-hoian-c431942ce9ad0db6.md) · [Nhật ký thiết kế](docs/design-log.md)
+
+Muse đã hoàn thành [5/5 lượt trên bản 7cd45751](docs/qa/qa-hoian-7cd457518d34cc8f.md) trong cùng tab, không tải lại hay phục hồi. Theo [phạm vi anh đã chốt](docs/qa/codex-brief-hoian-after-7cd45751-20270101.md), chỉ còn dốc tây kèm W ngoài đường và HUD sau cổng đông cần đạt. Các mục còn lại chuyển sang 2B.
+
+### Kết quả cục bộ trên bản mới
+
+- **Dốc tây** · Trước sửa, điểm 6 chuẩn lên sàn được cả hai cách. Điểm lệch X35,92 Z20,07 hụt cả hai do giới hạn vị trí. Đã tách sân vào cầu khỏi đường phố và giữ chuỗi khi đứng yên. Trên bản mới, đặt lại X35,14 Z20,74 phím 0° trước từng lần, [A3/W8 đi liền](docs/qa/c431942c/west-w8-0.jpg) tới X31,33 và [nghỉ 2 giây](docs/qa/c431942c/west-w8-2000.jpg) tới X31,27. Cả hai Z17,12 Y0,19. Từ mốc lệch, thử bấm nhanh và [giữ từng nhịp 112 ms](docs/qa/c431942c/offset-112-2000-w8.jpg), cả hai cách đều lên sàn.
+- **W ngoài đường** · Thêm phím 7 sau P để lặp từ [X35,93 Z15,09](docs/qa/c431942c/street-before.jpg). Hướng 33° suy ra từ quãng dịch chuyển của Muse. Giữ W 1,024 giây tới [X34,12 Z18,27 Y0,00](docs/qa/c431942c/street-after.jpg). Đã kiểm đi dọc qua chân dốc và chủ động đi thẳng lên cầu.
+- **Cổng đông** · Khi chưa nhận hay từ chối việc, vừa rời sàn về đông, [HUD và kim](docs/qa/c431942c/east-ramp.jpg) chỉ bà bán chè. Từ [đường sau dốc](docs/qa/c431942c/shortcut-east-exit.jpg), Playwright đi theo phím trên HUD tới [đúng quầy](docs/qa/c431942c/shortcut-seller-by-hud.jpg) rồi hoàn thành nhiệm vụ. Đổi ý trên dốc trước khi sang tây vẫn chỉ Minh Khai.
+- **Hồi quy** · Build đạt, 50/50 kiểm thử đơn vị và 8/8 bài Playwright trên Edge đạt, gồm năm nhánh 2A, cổng đông, 36 góc giao lộ, 840 vị trí biển, offline và cảm ứng mô phỏng. Chưa thử máy điện thoại thật. Vite còn cảnh báo gói JS 576,64 kB trước nén.
+
+**Bàn giao** · Đã xác nhận đúng mã và trạng thái sẵn sàng offline ở màn đầu trong ứng dụng. Đã gửi phiếu cho Muse yêu cầu một chuyến trọn việc qua cổng đông, sau đó đo riêng hai lần từ cùng điểm 6 và W ở điểm 7. Cùng tab, không tải lại, không Về đường đi. Lưu biên bản và bằng chứng trên GitHub. Dừng sau bàn giao, không đặt hẹn.
+
 ## 01/01/2027 · Đã gửi Muse kiểm lại 5 lượt Phase 2A trên hoian-7cd457518d34cc8f
 
 **Chờ biên bản độc lập. Chưa chốt 2A, chưa mở 2B.** [Chơi trên máy](http://localhost:4196/?qa=1) · [Mã nguồn aeea041](https://github.com/quannm198/hoi-an/commit/aeea0416cdeef234ea34c4fd0ce7c30724144d80) · [Phiếu Muse](docs/qa/handoff-hoian-7cd457518d34cc8f.md) · [Nhật ký](docs/design-log.md) · [Ảnh kiểm cục bộ](docs/qa/7cd45751/)
